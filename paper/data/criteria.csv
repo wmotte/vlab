@@ -4,10 +4,10 @@ Relaxation and contrast phantoms,"System phantoms, T1 and T2","1.5T, 3T",,Unseen
 Relaxation and contrast phantoms,"System phantoms, T1 and T2","1.5T, 3T",,T2 against reference,met,6.0,10,%
 Relaxation and contrast phantoms,"System phantoms, T1 and T2","1.5T, 3T",,T2 better than one exponential,met,,,
 Relaxation and contrast phantoms,"System phantoms, T1 and T2","1.5T, 3T",,Unseen echo in 8 of 10 vials,met,,,
-Relaxation and contrast phantoms,T1 mapping at several centers,3T,,Signal at unseen settings,met,1.5,2,%
-Relaxation and contrast phantoms,T1 mapping at several centers,3T,,Better than with full recovery in 80% of values,met,,,
-Relaxation and contrast phantoms,T1 mapping at several centers,3T,,T1 against label,met,1.7,5,%
-Relaxation and contrast phantoms,T1 mapping at several centers,3T,,T1 at two repetition times,met,2.1,3,%
+Relaxation and contrast phantoms,T1 mapping at several centres,3T,,Signal at unseen settings,met,1.5,2,%
+Relaxation and contrast phantoms,T1 mapping at several centres,3T,,Better than with full recovery in 80% of values,met,,,
+Relaxation and contrast phantoms,T1 mapping at several centres,3T,,T1 against label,met,1.7,5,%
+Relaxation and contrast phantoms,T1 mapping at several centres,3T,,T1 at two repetition times,met,2.1,3,%
 Relaxation and contrast phantoms,T1 phantom on 27 scanners,"1.5T, 3T",,T1 from inversion recovery,met,1.9,5,%
 Relaxation and contrast phantoms,T1 phantom on 27 scanners,"1.5T, 3T",,"Curve shape, vendor 1",not judged,,,
 Relaxation and contrast phantoms,T1 phantom on 27 scanners,"1.5T, 3T",,"Curve shape, other vendors",not judged,,,
@@ -118,10 +118,10 @@ Human brain in vivo,Multi-echo spin echo,3T,,Early echoes,met,1.3,2,%
 Human brain in vivo,Multi-echo spin echo,3T,,Late echoes,missed,6.6,6,%
 Human brain in vivo,Multi-echo spin echo,3T,,Better than one exponential in 70% of voxels,met,,,
 Human brain in vivo,Multi-echo spin echo,3T,,T2 at retest,missed,4.5,3,%
-Human brain in vivo,Quantitative magnetization transfer,3T,,"Gray matter, mean",missed,5.6,3,%
-Human brain in vivo,Quantitative magnetization transfer,3T,,"Gray matter, per block",missed,7.0,5,%
-Human brain in vivo,Quantitative magnetization transfer,3T,,Lesions,met,2.1,5,%
-Human brain in vivo,Quantitative magnetization transfer,3T,,Measured pool better in 70% of comparisons,met,,,
+Human brain in vivo,Quantitative magnetisation transfer,3T,,"Grey matter, mean",missed,5.6,3,%
+Human brain in vivo,Quantitative magnetisation transfer,3T,,"Grey matter, per block",missed,7.0,5,%
+Human brain in vivo,Quantitative magnetisation transfer,3T,,Lesions,met,2.1,5,%
+Human brain in vivo,Quantitative magnetisation transfer,3T,,Measured pool better in 70% of comparisons,met,,,
 Human brain in vivo,Diffusion in cortex,3T,,Against separate calculation,met,0.00005,0.0005,
 Human brain in vivo,Diffusion in cortex,3T,,Signal level,met,0.007,0.02,
 Human brain in vivo,Diffusion in cortex,3T,,Late fall within 50 to 150% of measured,missed,,,

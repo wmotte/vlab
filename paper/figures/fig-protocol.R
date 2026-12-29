@@ -5,7 +5,7 @@ scans <- tribble(
   "mp2rage", "*T*<sub>1</sub>, MP2RAGE",              "0.8",  "2.6 s", "0.6 s",
   "flash",   "*T*<sub>1</sub>, two flip angles",      "0.8",  "2.6 s", "0.6 s",
   "t2star",  "*T*<sub>2</sub>*, multi-echo",          "10",   "60 ms", "20 ms",
-  "mt",      "Magnetization transfer",                "0",    "0.35",  "0.2") |>
+  "mt",      "Magnetisation transfer",                "0",    "0.35",  "0.2") |>
   mutate(title = str_replace(title, "sub>\\*", "sub>&#42;"))
 w <- 35
 h <- image_height("protocol-1-flash-measured", w)

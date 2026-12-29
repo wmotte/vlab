@@ -20,7 +20,7 @@ a <- ggplot(cdf, aes(dist, pct, colour = name, linetype = name)) +
   looks +
   scale_x_continuous(breaks = seq(0, 40, 10), expand = expansion(c(0, 0.02))) +
   scale_y_continuous(breaks = seq(0, 100, 25), limits = c(0, 101), expand = expansion(0)) +
-  labs(title = panel("A", "All 216 curves"), x = "Normalized shape distance",
+  labs(title = panel("A", "All 216 curves"), x = "Normalised shape distance",
        y = "Curves up to this distance (%)")
 worst <- read_data("keenan_worst.csv")
 fits <- worst |>
@@ -37,7 +37,7 @@ b <- ggplot(fits, aes(angle, signal)) +
   scale_x_continuous(breaks = c(5.48, 9.65, 17.02, 30), labels = c("5.5", "9.7", "17", "30")) +
   scale_y_continuous(breaks = seq(0.2, 0.7, 0.1), limits = c(0.2, 0.72)) +
   labs(title = panel("B", "Largest miss, at the edge of the slab"), x = "Flip angle (\u00b0)",
-       y = "Normalized signal")
+       y = "Normalised signal")
 p <- (a | b) + plot_layout(guides = "collect") &
   guides(colour = guide_legend(nrow = 2), linetype = guide_legend(nrow = 2)) &
   theme(legend.key.width = unit(7, "mm"))

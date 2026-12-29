@@ -2,7 +2,7 @@
 # Nothing is computed.
 checks <- c("Second grid", "Phase check of\nthe gradients", "Second\nsimulator", "Measurement")
 faults <- c("A gradient rephases one grid", "A gradient rephases both grids",
-            "A sign or time is wrong in the solver", "Both programs simplify the tissue alike")
+            "A sign or time is wrong in the solver", "Both programmes simplify the tissue alike")
 keys <- c("Can reveal the error", "Blind to it")
 d <- expand_grid(fault = 1:4, check = 1:4) |>
   mutate(key = keys[c(1, 1, 1, 1,  2, 1, 1, 1,  2, 2, 1, 1,  2, 2, 2, 1) |> as.integer()])

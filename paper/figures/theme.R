@@ -87,7 +87,7 @@ rich <- function(x, y, label, size = small, colour = ink, fill = NA, ...) {
 
 # ---- Numbers -------------------------------------------------------------------
 number <- function(x) {
-  out <- str_replace(format(x, trim = TRUE, drop0trailing = TRUE, big.mark = "\u00a0",
+  out <- str_replace(format(x, trim = TRUE, drop0trailing = TRUE, big.mark = ",",
                             scientific = FALSE), "^-", "\u2212")
   replace(out, is.na(x), "")
 }

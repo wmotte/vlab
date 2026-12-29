@@ -31,7 +31,7 @@ b <- ggplot(angle, aes(angle, asymmetry)) +
   scale_colour_manual(values = colours, guide = "none") +
   scale_x_continuous(breaks = seq(0, 90, 30), labels = degrees, expand = expansion(0)) +
   scale_y_continuous(breaks = seq(0, 25, 5), labels = degrees, limits = c(0, 25), expand = expansion(0)) +
-  labs(title = panel("B", "Balanced echo"), x = "Fiber to main field", y = "Asymmetry")
+  labs(title = panel("B", "Balanced echo"), x = "Fibre to main field", y = "Asymmetry")
 
 models <- c("Measured", "Published values", "with noise floor", "with cell bodies", "with both")
 fall <- read_data("tissue_fall.csv") |> mutate(model = factor(models, levels = rev(models)))

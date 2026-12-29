@@ -1,6 +1,6 @@
 # vlab on the 7T MP2RAGE reference sequence. data/mp2rage_b1.csv is written by
 # tools/extract_data.py from stored output.
-tissues <- c(WM = "White matter", GM = "Gray matter", CSF = "CSF")
+tissues <- c(WM = "White matter", GM = "Grey matter", CSF = "CSF")
 # three shades of the colour of vlab
 colours <- set_names(c("#003B5C", col_vlab, "#7FB9DA"), tissues)
 d <- read_data("mp2rage_b1.csv") |>

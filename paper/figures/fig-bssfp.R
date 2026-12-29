@@ -30,7 +30,7 @@ strength <- function(which, title) {
     labs(title = title, x = "Fourier component", y = "Relative strength")
 }
 e <- strength("white", panel("E", "White matter"))
-f <- strength("grey", panel("F", "Gray matter")) + labs(y = NULL)
+f <- strength("grey", panel("F", "Grey matter")) + labs(y = NULL)
 turn <- read_data("bssfp_asymmetry.csv")
 g <- ggplot(turn, aes(y)) +
   geom_hline(yintercept = 0, colour = "gray70", linewidth = 0.4) +
@@ -40,7 +40,7 @@ g <- ggplot(turn, aes(y)) +
              aes(y = predicted, colour = keys[2], shape = keys[2], size = keys[2])) +
   geom_point(aes(x = y + 0.15, y = one, colour = keys[3], shape = keys[3], size = keys[3]), stroke = 0.8) +
   looks + guides(colour = "none", shape = "none", size = "none") +
-  scale_x_continuous(breaks = 0:1, labels = c("White\nmatter", "Gray\nmatter"), limits = c(-0.5, 1.5)) +
+  scale_x_continuous(breaks = 0:1, labels = c("White\nmatter", "Grey\nmatter"), limits = c(-0.5, 1.5)) +
   scale_y_continuous(breaks = seq(0, 20, 5), labels = degrees) +
   labs(title = panel("G", "Asymmetry"), x = NULL, y = NULL)
 low <- (e | f | g) + plot_layout(guides = "collect", widths = c(1, 1, 0.8)) & theme(legend.position = "bottom")

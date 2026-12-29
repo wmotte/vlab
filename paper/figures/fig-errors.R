@@ -3,10 +3,10 @@
 runs <- tribble(
   ~key,             ~i, ~name,                              ~colour,                     ~type,
   "own",            0,  "vlab",                             col_program[["vlab"]],       "solid",
-  "jemris_even",    6,  "JEMRIS, 16\u00a0384 even",         col_program[["JEMRIS"]],     "62",
-  "koma_fine_even", 1,  "KomaMRI.jl, fine, 16\u00a0384 even", col_program[["KomaMRI.jl"]], "solid",
+  "jemris_even",    6,  "JEMRIS, 16,384 even",         col_program[["JEMRIS"]],     "62",
+  "koma_fine_even", 1,  "KomaMRI.jl, fine, 16,384 even", col_program[["KomaMRI.jl"]], "solid",
   "mrz_16",         9,  "MRzero, 16 parts",                 col_program[["MRzero"]],     "6212",
-  "koma_default",   5,  "KomaMRI.jl, default, 1\u00a0024 random", col_program[["KomaMRI.jl"]], "22") |>
+  "koma_default",   5,  "KomaMRI.jl, default, 1,024 random", col_program[["KomaMRI.jl"]], "22") |>
   inner_join(read_data("comparison.csv") |> select(i, within), by = "i") |>
   mutate(label = fct_inorder(sprintf("%s (**%d**)", mono(name), within)))
 d <- runs |>

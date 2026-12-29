@@ -1,7 +1,7 @@
 # Two spin grids under two spoilers. data/spins_*.csv are written by
 # tools/extract_data.py from the lattice steps of the simulator (Grid 1: 1 024
 # spins with steps 1, 19, 49; Grid 2: 1 021 spins with steps 1, 987, 555).
-grids <- c("Grid 1 (1\u00a0024 spins)", "Grid 2 (1\u00a0021 spins)")
+grids <- c("Grid 1 (1,024 spins)", "Grid 2 (1,021 spins)")
 looks <- list(scale_colour_manual(values = set_names(c(col_vlab, col_alt), grids), limits = grids),
               scale_shape_manual(values = set_names(c(16, 1), grids), limits = grids))
 points <- bind_rows(read_data("spins_points_second.csv") |> mutate(grid = grids[2]),
@@ -17,7 +17,7 @@ a <- ggplot(points, aes(x, y)) +
   scale_x_continuous(breaks = seq(-2, 2) / 20, labels = number) +
   scale_y_continuous(breaks = seq(-2, 2) / 20, labels = number) +
   coord_equal(xlim = c(-0.12, 0.12), ylim = c(-0.15, 0.15), expand = FALSE) +
-  labs(title = panel("A", "Center of the voxel, spoiler (19, \u22121, 0)"),
+  labs(title = panel("A", "Centre of the voxel, spoiler (19, \u22121, 0)"),
        x = "*x* / voxel", y = "*y* / voxel")
 
 coherence <- read_data("spins_coherence.csv")

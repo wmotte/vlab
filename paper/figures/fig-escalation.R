@@ -12,7 +12,7 @@ p <- canvas(full_width, y[1] + h + 1) +
   step(1, 2, "**Frequency contribution and<br>shift response both \u2264 2%?**", fill = "gray95") +
   step(2, 2, "One frequency per spin<br>for a non-zero spread") +
   step(1, 3, "**All grids agree within 1%<br>for every echo?**", fill = "gray95") +
-  step(2, 3, "Finer grids, up to 65\u00a0536 spins, then<br>up to 1\u00a0048\u00a0576 while the runs converge") +
+  step(2, 3, "Finer grids, up to 65,536 spins, then<br>up to 1,048,576 while the runs converge") +
   step(1, 4, "**Signal**: mean of the first two<br>estimates and largest discrepancy", fill = "#EEF5FA",
        colour = col_vlab, linewidth = 1.2) +
   step(2, 4, "**No signal**: reported<br>as unresolved", fill = "#FBEFE6", colour = col_wrong,

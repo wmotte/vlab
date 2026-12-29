@@ -44,7 +44,7 @@ b <- ggplot(d, aes(y = y)) +
   scale_shape_manual(values = set_names(c(1, 18), stages), limits = stages) +
   scale_y_reverse(breaks = NULL, expand = expansion(add = 0.6)) +
   scale_x_continuous(breaks = c(-30, 0, 30), limits = c(-42, 42), labels = \(x) paste0(number(x), "%")) +
-  labs(title = panel("B", mono("vlab against an external program", base)), x = "Difference in *T*<sub>1</sub>", y = NULL) +
+  labs(title = panel("B", mono("vlab against an external programme", base)), x = "Difference in *T*<sub>1</sub>", y = NULL) +
   theme(axis.line.y = element_blank(), strip.text = element_markdown(colour = "white", size = small),
         legend.justification.bottom = c(0, 1))
 p <- (a | b) + plot_layout(widths = c(1.35, 1)) &

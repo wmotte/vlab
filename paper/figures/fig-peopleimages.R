@@ -18,8 +18,8 @@ for (i in 1:4) {
 p <- p + rich(2.5, bars + h / 2 + c(h + 2, 0), c("**First person**", "**Second person**"), size = base, angle = 90)
 bar <- function(i, colours, labels) put_bar(left + (i - 1) * step + 6, 5, w - 12, colours, labels)
 p <- p +
-  bar(1, map_gray, c("0", "2\u00a0866")) + bar(2, map_field, c("0.4", "1.3")) +
-  bar(3, map_gray, c("0", "2\u00a0866")) + bar(4, map_diff, c("\u2212600", "0", "600")) +
+  bar(1, map_gray, c("0", "2,866")) + bar(2, map_field, c("0.4", "1.3")) +
+  bar(3, map_gray, c("0", "2,866")) + bar(4, map_diff, c("\u2212600", "0", "600")) +
   # 0.5 mm per pixel, 305 pixels wide
   annotate("segment", x = left, xend = left + 60 / 305 * w, y = bars + 1.5, linewidth = 0.8, colour = ink) +
   note(left + 30 / 305 * w, bars + 0.7, "3 cm", vjust = 1, colour = ink)

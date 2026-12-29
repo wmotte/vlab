@@ -93,7 +93,7 @@ panel_score <- c(
        colour = c("gray35", lesion_text)),
   note(dx + dw / 2, dy - 2.8, "Signal intensity"),
   put_arrow(dx + c(0.33, 0.68) * dw, rep(dy + 17.6, 2), colour = lesion_text),
-  rich(d_x + d_w / 2, top_y + 16, "**To be maximized:**", size = base),
+  rich(d_x + d_w / 2, top_y + 16, "**To be maximised:**", size = base),
   note(d_x + d_w / 2, top_y + 8, "contrast of pathology\nagainst the variation\nof healthy tissue", colour = ink))
 
 # ---- D: a rat and a human brain, one site of each without and with a lesion
@@ -202,7 +202,7 @@ panel_brain <- c(
   # Other lesions can take the place of FCD
   annotate("segment", x = 4, xend = c_w - 3.5, y = 29.4, linewidth = 0.3, colour = "gray75"),
   rich(3.5, 26.3, "**Other pathologies**", size = base, hjust = 0),
-  other(7, "Hemorrhage (*T*<sub>2</sub>\\*)", hemorrhage(), 0.25), other(t1, "Acute infarct (DWI)", infarct()),
+  other(7, "Haemorrhage (*T*<sub>2</sub>\\*)", hemorrhage(), 0.25), other(t1, "Acute infarct (DWI)", infarct()),
   other(t2, "Demyelination (MT)", demyelination()))
 
 # ---- The way round, and the way out

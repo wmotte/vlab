@@ -4,17 +4,17 @@
 rows <- tribble(
   ~i, ~program,     ~setting,
   0,  "vlab",       "as many spins as needed",
-  1,  "KomaMRI.jl", "fine, 16\u00a0384 even",
-  2,  "KomaMRI.jl", "fine, 16\u00a0384 random",
-  3,  "KomaMRI.jl", "default, 16\u00a0384 even",
-  4,  "KomaMRI.jl", "default, 16\u00a0384 random",
-  5,  "KomaMRI.jl", "default, 1\u00a0024 random",
-  6,  "JEMRIS",     "16\u00a0384 even",
-  7,  "JEMRIS",     "16\u00a0384 random",
-  8,  "JEMRIS",     "1\u00a0024 random",
-  9,  "MRzero",     "16 parts, 10\u00a0000 states",
-  10, "MRzero",     "64 parts, 10\u00a0000 states",
-  11, "MRzero",     "1 part, 1\u00a0000 states")
+  1,  "KomaMRI.jl", "fine, 16,384 even",
+  2,  "KomaMRI.jl", "fine, 16,384 random",
+  3,  "KomaMRI.jl", "default, 16,384 even",
+  4,  "KomaMRI.jl", "default, 16,384 random",
+  5,  "KomaMRI.jl", "default, 1,024 random",
+  6,  "JEMRIS",     "16,384 even",
+  7,  "JEMRIS",     "16,384 random",
+  8,  "JEMRIS",     "1,024 random",
+  9,  "MRzero",     "16 parts, 10,000 states",
+  10, "MRzero",     "64 parts, 10,000 states",
+  11, "MRzero",     "1 part, 1,000 states")
 outcomes <- c(within = "Within 2%", wrong = "More than 2% off",
               none = "Out of memory or time")
 counts <- read_data("comparison.csv")

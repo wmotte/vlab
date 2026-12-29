@@ -1,7 +1,7 @@
 # Largest difference with BMCTool per saturation sequence and tissue.
 # data/cest.csv is written by tools/extract_data.py.
 tissues <- c("White matter, 7 pools", "White matter, 2\u20134 pools", "White matter, super-Lorentzian",
-             "Gray matter, 11 pools", "Creatine solution")
+             "Grey matter, 11 pools", "Creatine solution")
 d <- read_data("cest.csv") |>
   count(row, name = "n") |>
   mutate(label = sprintf("%s (*n* = %d)", tissues[row + 1], n)) |>

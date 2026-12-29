@@ -3,7 +3,7 @@
 d <- bind_rows(right = read_data("selfcheck_good.csv"), wrong = read_data("selfcheck_wrong.csv"),
                .id = "kind") |>
   mutate(way = round(x), part = if_else(way < 4, "a", "b"))
-ways <- c("256", "1\u00a0024", "4\u00a0096", "16\u00a0384", "as many\nas needed", "limited\nmemory")
+ways <- c("256", "1,024", "4,096", "16,384", "as many\nas needed", "limited\nmemory")
 tally <- d |> group_by(way, part) |>
   summarise(wrong = sum(kind == "wrong"), none = 100 - n(), .groups = "drop")
 stopifnot(identical(as.integer(tally$none), c(0L, 0L, 0L, 0L, 0L, 30L)))
