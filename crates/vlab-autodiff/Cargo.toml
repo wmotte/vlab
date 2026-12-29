@@ -1,0 +1,27 @@
+[package]
+name = "vlab-autodiff"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Reverse-mode autodiff (GRAPE, sequence VJP, pTx, L-BFGS-B/Adam) for vlab"
+
+[lints]
+workspace = true
+
+[features]
+default = []
+metal = ["vlab-metal/metal", "vlab-solvers/metal", "vlab-image/metal"]
+
+[dependencies]
+md-5.workspace = true
+rayon.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+vlab-hardware.workspace = true
+vlab-image.workspace = true
+vlab-metal.workspace = true
+vlab-primitives.workspace = true
+vlab-pulseq.workspace = true
+vlab-solvers.workspace = true

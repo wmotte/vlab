@@ -1,0 +1,56 @@
+component,property,value,low,high,unit,evidence,source,note
+white_matter,r2star_orientation,7.2,3.1,14.7,1/s,measured,10.1016/j.neuroimage.2013.01.051,"Extra R2* of fibres across the field relative to fibres along it; corpus callosum of one human at 7T after death. Lower bound: living people (10.1002/nbm.3616); upper bound: living marmosets at 7T, cited in the source"
+white_matter,r2_orientation,1.1,0.0,1.5,1/s,measured,10.1016/j.neuroimage.2013.01.051,Same experiment with a spin echo; upper bound from 10.1002/nbm.3616
+cortex,diffusivity,0.83,,,um2/ms,measured,10.1016/j.neuroimage.2014.10.011,Treated as equal in all directions; that is a choice
+fluid,diffusivity,3.2,,,um2/ms,measured,10.1016/j.neuroimage.2014.10.011,
+lesion,md_ratio,1.062,1.0,1.1,ratio,measured,10.3390/diagnostics15182311,Children; 0.922 against 0.868. Lower bound: no difference in 10.1111/epi.16451
+lesion,fa_ratio,0.873,0.8,1.0,ratio,measured,10.3390/diagnostics15182311,Children; 0.226 against 0.259. Upper bound: no difference in 10.1111/epi.16451
+diffusion_scan,b,1.0,,,ms/um2,assumed,,1000 s/mm2
+diffusion_scan,te,60,50,70,ms,assumed,,Spin echo with EPI at 7T
+diffusion_scan,tr,8,,,s,assumed,,All slices once; 600 s gives 75 images
+diffusion_scan,read,35,,,ms,assumed,,Readout time per slice per image
+perivascular_fluid,mobility,15,10,20,um2/ms,measured,10.1038/s41593-025-02073-3,0.015 mm2/s around penetrating vessels at 7T; range is one standard deviation
+surface_fluid,mobility,20,10,41,um2/ms,assumed,10.1038/s41593-025-02073-3,Between the value around penetrating vessels and that around the middle cerebral artery (0.041 mm2/s)
+perivascular_fluid,mobility_cardiac,0.028,0.021,0.035,fraction,measured,10.1038/s41593-025-02073-3,Swing of the water motion over the heartbeat
+perivascular_fluid,mobility_breathing,0.026,0.02,0.032,fraction,measured,10.1038/s41593-025-02073-3,Swing over the breathing cycle
+perivascular_fluid,spread_across,0.3,0.1,0.5,ratio,assumed,10.1038/s41593-025-02073-3,Motion across the vessel relative to along it; the paper calls the preferred direction strong
+mobility_scan,b,0.05,,,ms/um2,assumed,10.1038/s41593-025-02073-3,"Weak encoding, so that motion of 41 um2/ms does not erase the signal"
+arterial_blood,t1,2171,1900,2300,ms,measured,10.1002/mrm.24547,Saturation 1 and haematocrit 0.42 at 7T
+arterial_blood,t2star,32,,,ms,measured,10.1002/nbm.3306,One person at 7T
+arterial_blood,m0,0.85,0.8,0.9,fraction,assumed,,As venous blood
+large_artery,diameter,1.8,1.4,2.3,mm,measured,10.3171/jns.1984.61.3.0458,Second branches of the middle cerebral artery in specimens; here for all large arteries on the slice
+large_artery,velocity,420,340,500,mm/s,measured,10.1002/nbm.3306,M1 of six people at 7T; range is one standard deviation
+large_artery,pulsatility,0.56,0.47,0.65,ratio,measured,10.1002/nbm.3306,(highest - lowest) / mean
+large_artery,age,0.5,0.3,0.8,s,assumed,,Time since the blood entered the transmit field
+large_artery,sylvian_count,6,4,8,count,assumed,,"Per side, in the Sylvian fissure"
+pial_artery,diameter,0.23,0.1,0.8,mm,measured,10.3171/jns.2000.92.4.0676,Arteries of the insula in specimens
+pial_artery,spacing,6,3,12,mm,assumed,,Distance along the surface
+pial_artery,velocity_per_mm,170,,,1/s,measured,10.1002/nbm.3306,"Mean velocity per mm of diameter; half of the 0.34 per um at the centre of the vessel, measured in cats and cited in the source"
+pial_artery,pulsatility,0.4,0.31,0.49,ratio,assumed,10.1002/nbm.3306,As the vessels in the basal ganglia
+pial_artery,age,1.0,0.7,1.5,s,assumed,,
+deep_artery,diameter,0.2,0.08,0.3,mm,assumed,10.1002/nbm.3306,Vessels in the basal ganglia; the paper estimates 0.08 to 0.3 mm
+deep_artery,count,35,28,42,count,measured,10.1161/STROKEAHA.118.022516,Found on one transverse section of both sides together
+deep_artery,extent,25,20,30,mm,assumed,,"From front to back, over which those vessels are spread"
+deep_artery,velocity,46,40,52,mm/s,measured,10.1002/nbm.3306,
+deep_artery,pulsatility,0.4,0.31,0.49,ratio,measured,10.1002/nbm.3306,
+deep_artery,age,0.8,0.5,1.2,s,assumed,,
+white_artery,diameter,0.12,0.08,0.3,mm,assumed,10.1002/nbm.3306,Vessel at the centre of a perivascular space
+white_artery,velocity,6.3,4.4,8.2,mm/s,measured,10.1002/nbm.3306,Underestimated for vessels smaller than a voxel
+white_artery,pulsatility,0.28,0.21,0.35,ratio,measured,10.1002/nbm.3306,
+white_artery,age,1.5,1.0,2.5,s,assumed,,
+central_fluid,velocity_swing,5,1,20,mm/s,assumed,,"Velocity of CSF in the third ventricle, back and forth with the heartbeat"
+heart,rate,65,50,80,1/min,assumed,,
+heart,rate_spread,0.05,0.02,0.1,fraction,assumed,,Spread of the duration of a beat
+breathing,rate,15,12,18,1/min,assumed,10.1038/s41593-025-02073-3,
+breathing,field_swing,2.7,1.45,4.0,Hz,measured,10.1002/mrm.10145,Between people the swing ranged from 1.45 to 4 Hz at 7T; read here as peak to trough
+breathing,field_slope,0.5,0.0,1.0,fraction,assumed,10.1002/mrm.10145,Stronger low in the head: 50% more at the bottom of the slab and 50% less at the top
+brain,displacement,0.1,0.05,0.2,mm,assumed,,Up and down with the heartbeat; peak to trough
+scan,prephase,1,,,ms,assumed,,Duration of the gradient before the readout; without flow compensation
+perfusion,lesion_ratio,,0.5,2.0,ratio,missing,,"Contradictory: twice as high (10.1177/0883073813488666, n = 2) and in fact lower (10.1016/j.eplepsyres.2014.09.029, n = 9). Therefore not simulated"
+white_matter,stiffness_ratio_to_cortex,1.09,,,ratio,measured,10.1002/hbm.26524,"Not yet simulated. Shear stiffness at the heartbeat, 8 healthy people at 7T; with a viscoelastic model"
+elasticity,lesion_stiffness_ratio,,2.2,3.6,ratio,missing,10.3390/jcm10051049,Not measured with MRI. The range is that of ultrasound during operations: mean 2.2 for lesions that were invisible on MRI and 3.6 for visible ones. Not yet simulated
+patient,drift_turn,1.0,0.3,3.0,deg,assumed,10.1002/hbm.70143,"Slow nodding over 10 minutes. The paper measures 1 to 2 mm of motion per minute, mainly nodding and shifting from front to back, but gives no time course"
+patient,drift_shift,0.7,0.2,2.0,mm,assumed,10.1002/hbm.70143,Slow shift over 10 minutes; see the row above
+patient,jump_turn,2.0,0.5,5.0,deg,assumed,10.1002/mrm.27934,A sudden nod halfway through the scan. The paper let volunteers move up to 5 degrees and 5 mm
+patient,jump_shift,1.5,0.5,5.0,mm,assumed,10.1002/mrm.27934,A sudden shift; see the row above
+pial_artery,murray_exponent,3,2.3,3.0,ratio,assumed,,Murray’s law: the cube of the diameter adds up at a branching

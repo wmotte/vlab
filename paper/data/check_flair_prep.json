@@ -1,0 +1,64 @@
+{
+  "coil": {
+    "name": "Nova head coil at 7T, one transmit channel",
+    "source": "Calculated back from the SAR that the Utrecht scanner reported for the FLAIR of Visser 2010 (10.1002/mrm.22397): 1.8 to 2.5 W/kg per µT². The highest value holds until clinical physics provides one."
+  },
+  "file": "results/seq/flair_prep.seq",
+  "note": "Aid for design. The clinical physicist clears a scan for use in people.",
+  "outcome": "rejected",
+  "report": {
+    "b1_peak_ut": 20.000010334101987,
+    "cycle_s": 7.99999999999999,
+    "energy_per_cycle_ut2_s": 10.533733052689325,
+    "gradient_jump": false,
+    "gradient_max_mt_per_m": 37.94282977493407,
+    "gradient_norm_max_mt_per_m": 37.94282977493407,
+    "margins": [
+      {
+        "limit": "b1_peak",
+        "ratio": 1.0000005167050994
+      },
+      {
+        "limit": "sar_head_10s",
+        "ratio": 1.1428457985425795
+      },
+      {
+        "limit": "sar_head_360s",
+        "ratio": 1.64589578948334
+      },
+      {
+        "limit": "gradient",
+        "ratio": 0.9485707443733516
+      },
+      {
+        "limit": "slew",
+        "ratio": 0.8623370403394116
+      }
+    ],
+    "reasons": [
+      "SAR of the head is 4.57 W/kg in a window of 10 s, at most 4.0 W/kg allowed",
+      "SAR of the head is 3.29 W/kg in a window of 360 s, at most 2.0 W/kg allowed"
+    ],
+    "slew_max_t_per_m_per_s": 172.46740806788233,
+    "slew_norm_max_t_per_m_per_s": 172.46740806788233,
+    "verdict": "rejected",
+    "windows": [
+      {
+        "b1_rms_ut": 1.3522400961619674,
+        "limit_w_per_kg": 4.0,
+        "sar_head_w_per_kg": 4.571383194170318,
+        "seconds": 10.0
+      },
+      {
+        "b1_rms_ut": 1.1474827369449494,
+        "limit_w_per_kg": 2.0,
+        "sar_head_w_per_kg": 3.29179157896668,
+        "seconds": 360.0
+      }
+    ]
+  },
+  "safety_module": "1.1.0",
+  "sha256": "9425e843d332c717037821116c6dc938bdf08de60800206ed14ea0ec8569721e",
+  "signed": true,
+  "vlab": "0.1.0"
+}

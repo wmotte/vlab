@@ -1,0 +1,32 @@
+[package]
+name = "vlab-cdylib"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Zero-copy C-ABI shared library (libvlab) built independently from rlib/bin/test builds"
+
+[lib]
+name = "vlab"
+crate-type = ["cdylib"]
+test = true
+doctest = false
+
+[lints]
+workspace = true
+
+[features]
+default = []
+metal = ["vlab-metal/metal", "vlab-solvers/metal", "vlab-autodiff/metal"]
+
+[dependencies]
+rayon.workspace = true
+serde_json.workspace = true
+vlab-autodiff.workspace = true
+vlab-hardware.workspace = true
+vlab-metal.workspace = true
+vlab-primitives.workspace = true
+vlab-pulseq.workspace = true
+vlab-safety.workspace = true
+vlab-solvers.workspace = true

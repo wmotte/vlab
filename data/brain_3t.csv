@@ -1,0 +1,28 @@
+tissue,parameter,value,low,high,unit,evidence,lit_parameter,lit_tissue,source,note
+GM,m0,0.81,0.79,0.83,fraction,measured,water_content,GM,10.1016/j.neuroimage.2005.12.063,Water content (Neeb 2006); does not depend on the field. CSF is 1.
+GM,t1,1331,1200,1580,ms,measured,T1,GM,10.1002/(SICI)1522-2586(199904)9:4<531::AID-JMRI4>3.0.CO;2-L,In vivo cortex at 3T (Wansapura 1999: 1331 +- 13 ms; Rooney 2007 gives 1580 ms)
+GM,t2,110,95,120,ms,measured,T2,GM,10.1002/(SICI)1522-2586(199904)9:4<531::AID-JMRI4>3.0.CO;2-L,In vivo cortex at 3T (Wansapura 1999: 110 +- 2 ms; Stanisz 2005: 99 +- 7 ms)
+GM,t2star,66.0,62.0,70.0,ms,measured,T2star,GM,10.1016/j.mri.2007.02.014,Cortex T2* at 3T (Peters 2007: 66.0 +- 4.0 ms)
+GM,bound_fraction,0.048,0.043,0.053,fraction,derived,MT_bound_fraction,GM,10.1002/mrm.20605,Stanisz 2005 table 2 at 3T (M0b/M0w = 5.0 +- 0.5% -> f = 0.048)
+GM,k_bound_to_water,40.0,35.0,45.0,1/s,measured,MT_k_bound_to_water,GM,10.1002/mrm.20605,Stanisz 2005 table 2 at 3T (R = 40 +- 1 1/s)
+GM,r1_water,0.738,0.610,0.820,1/s,derived,,,10.1002/(SICI)1522-2586(199904)9:4<531::AID-JMRI4>3.0.CO;2-L,Derived so that the slow T1 equals 1331 ms at 3T with f=0.048 and R1b=1.0 1/s
+GM,r1_bound,1.0,0.8,1.5,1/s,assumed,,,10.1002/mrm.20605,Fixed at 1.0 1/s in Stanisz 2005
+GM,t2_bound,0.070,0.060,0.100,ms,assumed,,,10.1016/j.neuroimage.2015.12.032,Lorentzian line (for super-Lorentzian: 12 us from Stanisz 2005 / Morrison 1995)
+WM,m0,0.71,0.66,0.73,fraction,measured,water_content,WM,10.1016/j.neuroimage.2005.12.063,Water content (Neeb 2006); does not depend on the field
+WM,t1,832,780,900,ms,measured,T1,WM,10.1002/(SICI)1522-2586(199904)9:4<531::AID-JMRI4>3.0.CO;2-L,In vivo white matter at 3T (Wansapura 1999: 832 +- 10 ms; Rooney 2007: 838 ms)
+WM,t2,80,69,85,ms,measured,T2,WM,10.1002/(SICI)1522-2586(199904)9:4<531::AID-JMRI4>3.0.CO;2-L,In vivo white matter at 3T (Wansapura 1999: 79.6 +- 0.6 ms; Stanisz 2005: 69 +- 3 ms)
+WM,t2star,53.2,49.0,57.0,ms,measured,T2star,WM,10.1016/j.mri.2007.02.014,White matter T2* at 3T (Peters 2007: 53.2 +- 1.2 ms)
+WM,bound_fraction,0.122,0.110,0.135,fraction,derived,MT_bound_fraction,WM,10.1002/mrm.20605,Stanisz 2005 table 2 at 3T (M0b/M0w = 13.9 +- 1.1% -> f = 0.122)
+WM,k_bound_to_water,23.0,19.0,27.0,1/s,measured,MT_k_bound_to_water,WM,10.1002/mrm.20605,Stanisz 2005 table 2 at 3T (R = 23 +- 4 1/s)
+WM,r1_water,1.230,1.100,1.350,1/s,derived,,,10.1002/(SICI)1522-2586(199904)9:4<531::AID-JMRI4>3.0.CO;2-L,Derived so that the slow T1 equals 832 ms at 3T with f=0.122 and R1b=1.0 1/s
+WM,r1_bound,1.0,0.8,1.5,1/s,assumed,,,10.1002/mrm.20605,Fixed at 1.0 1/s in Stanisz 2005
+WM,t2_bound,0.070,0.060,0.100,ms,assumed,,,10.1016/j.neuroimage.2015.12.032,Lorentzian line (for super-Lorentzian: 12 us from Stanisz 2005 / Morrison 1995)
+CSF,m0,1.0,1.0,1.0,fraction,assumed,,,definition,Choice of scale: CSF is pure water
+CSF,t1,4163,3900,4500,ms,measured,T1,CSF,10.1002/mrm.21122,Rooney 2007 table 2 at 3T (4163 +- 263 ms)
+CSF,t2,1500,500,2000,ms,assumed,,,assumption,Long T2 of free CSF at 3T (assumption)
+CSF,t2star,200,100,500,ms,assumed,,,assumption,No direct measurement found; shorter than T2
+CSF,bound_fraction,0.0,0.0,0.0,fraction,assumed,,,definition,CSF has no bound pool
+CSF,k_bound_to_water,0.0,0.0,0.0,1/s,assumed,,,definition,
+CSF,r1_water,0.24021,0.222,0.256,1/s,derived,,,10.1002/mrm.21122,1 divided by T1
+CSF,r1_bound,0.24021,0.222,0.256,1/s,assumed,,,definition,No effect as long as the bound fraction is zero
+CSF,t2_bound,0.070,0.060,0.100,ms,assumed,,,definition,No effect as long as the bound fraction is zero

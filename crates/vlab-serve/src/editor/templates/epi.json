@@ -1,0 +1,203 @@
+{
+ "format": 1,
+ "name": "Echo-planar imaging",
+ "field_t": 7.0,
+ "fov_mm": [
+  "fov",
+  "fov",
+  "slice"
+ ],
+ "matrix": [
+  "nx",
+  "ny"
+ ],
+ "params": [
+  {
+   "name": "fov",
+   "value": 220,
+   "unit": "mm",
+   "note": "Field of view"
+  },
+  {
+   "name": "nx",
+   "value": 64,
+   "unit": "",
+   "note": "Samples per readout"
+  },
+  {
+   "name": "ny",
+   "value": 64,
+   "unit": "",
+   "note": "Phase-encoding steps"
+  },
+  {
+   "name": "slice",
+   "value": 5,
+   "unit": "mm",
+   "note": "Slice thickness"
+  },
+  {
+   "name": "flip",
+   "value": 90,
+   "unit": "°",
+   "note": "Flip angle"
+  },
+  {
+   "name": "t_ex",
+   "value": 2,
+   "unit": "ms",
+   "note": "Excitation pulse"
+  },
+  {
+   "name": "tbw",
+   "value": 4,
+   "unit": "",
+   "note": "Time-bandwidth product"
+  },
+  {
+   "name": "ramp",
+   "value": 200,
+   "unit": "µs",
+   "note": "Gradient ramps"
+  },
+  {
+   "name": "dwell",
+   "value": 5,
+   "unit": "µs",
+   "note": "Time per sample"
+  },
+  {
+   "name": "dk",
+   "value": "1000/fov",
+   "unit": "1/m",
+   "note": "Step in k-space"
+  },
+  {
+   "name": "a_sl",
+   "value": "1000*tbw/slice",
+   "unit": "1/m",
+   "note": "Plateau area of the slice gradient"
+  },
+  {
+   "name": "t_ro",
+   "value": "nx*dwell/1000",
+   "unit": "ms",
+   "note": "Readout"
+  },
+  {
+   "name": "pause",
+   "value": 500,
+   "unit": "ms",
+   "note": "Wait before the next image"
+  }
+ ],
+ "items": [
+  {
+   "type": "block",
+   "name": "Excite",
+   "rf": {
+    "shape": "sinc",
+    "flip": "flip",
+    "duration": "t_ex",
+    "delay": "ramp",
+    "phase": 0,
+    "freq": 0,
+    "use": "e",
+    "tbw": "tbw",
+    "window": 0.46
+   },
+   "gz": {
+    "shape": "trapezoid",
+    "flat_area": "a_sl",
+    "rise": "ramp",
+    "flat": "t_ex*1000",
+    "fall": "ramp"
+   },
+   "id": 1
+  },
+  {
+   "type": "block",
+   "name": "Prephase",
+   "gx": {
+    "shape": "trapezoid",
+    "area": "-(nx/2 + 0.5)*dk - 0.5*nx*dk*ramp/(1000*t_ro)",
+    "rise": "ramp",
+    "flat": 600,
+    "fall": "ramp"
+   },
+   "gy": {
+    "shape": "trapezoid",
+    "area": "-ny/2*dk",
+    "rise": "ramp",
+    "flat": 600,
+    "fall": "ramp"
+   },
+   "gz": {
+    "shape": "trapezoid",
+    "area": "-a_sl/2*(1 + ramp/(1000*t_ex))",
+    "rise": "ramp",
+    "flat": 600,
+    "fall": "ramp"
+   },
+   "id": 2
+  },
+  {
+   "type": "loop",
+   "name": "Lines",
+   "var": "line",
+   "count": "ny",
+   "items": [
+    {
+     "type": "block",
+     "name": "Read",
+     "gx": {
+      "shape": "trapezoid",
+      "flat_area": "if(mod(line, 2) == 0, 1, -1)*nx*dk",
+      "rise": "ramp",
+      "flat": "t_ro*1000",
+      "fall": "ramp"
+     },
+     "adc": {
+      "samples": "nx",
+      "dwell": "dwell",
+      "delay": "ramp",
+      "phase": 0,
+      "when": 1
+     },
+     "id": 4
+    },
+    {
+     "type": "block",
+     "name": "Blip",
+     "gy": {
+      "shape": "trapezoid",
+      "area": "dk",
+      "rise": 50,
+      "flat": 0,
+      "fall": 50
+     },
+     "id": 5
+    }
+   ],
+   "id": 3
+  },
+  {
+   "type": "block",
+   "name": "Spoil",
+   "gz": {
+    "shape": "trapezoid",
+    "area": "4000/slice",
+    "rise": "ramp",
+    "flat": 1000,
+    "fall": "ramp"
+   },
+   "id": 6
+  },
+  {
+   "type": "block",
+   "name": "Wait",
+   "duration": "pause",
+   "id": 7
+  }
+ ]
+}

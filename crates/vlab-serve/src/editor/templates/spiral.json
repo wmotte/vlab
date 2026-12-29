@@ -1,0 +1,181 @@
+{
+ "format": 1,
+ "name": "Spiral gradient echo",
+ "field_t": 7.0,
+ "fov_mm": [
+  "fov",
+  "fov",
+  "slice"
+ ],
+ "matrix": [
+  "nx",
+  "nx"
+ ],
+ "params": [
+  {
+   "name": "fov",
+   "value": 220,
+   "unit": "mm",
+   "note": "Field of view"
+  },
+  {
+   "name": "nx",
+   "value": 64,
+   "unit": "",
+   "note": "Matrix"
+  },
+  {
+   "name": "slice",
+   "value": 5,
+   "unit": "mm",
+   "note": "Slice thickness"
+  },
+  {
+   "name": "arms",
+   "value": 12,
+   "unit": "",
+   "note": "Spiral arms"
+  },
+  {
+   "name": "flip",
+   "value": 15,
+   "unit": "°",
+   "note": "Flip angle"
+  },
+  {
+   "name": "spoil",
+   "value": 117,
+   "unit": "°",
+   "note": "Step of RF spoiling"
+  },
+  {
+   "name": "t_ex",
+   "value": 2,
+   "unit": "ms",
+   "note": "Excitation pulse"
+  },
+  {
+   "name": "tbw",
+   "value": 4,
+   "unit": "",
+   "note": "Time-bandwidth product"
+  },
+  {
+   "name": "ramp",
+   "value": 200,
+   "unit": "µs",
+   "note": "Gradient ramps"
+  },
+  {
+   "name": "t_ro",
+   "value": 6,
+   "unit": "ms",
+   "note": "Readout"
+  },
+  {
+   "name": "t_down",
+   "value": 0.3,
+   "unit": "ms",
+   "note": "Ramp down at the edge"
+  },
+  {
+   "name": "a_sl",
+   "value": "1000*tbw/slice",
+   "unit": "1/m",
+   "note": "Plateau area of the slice gradient"
+  },
+  {
+   "name": "kmax",
+   "value": "nx/2*1000/fov",
+   "unit": "1/m",
+   "note": "Edge of k-space"
+  },
+  {
+   "name": "w",
+   "value": "2*pi*(nx/2)/arms/t_ro",
+   "unit": "rad/ms",
+   "note": "Speed of rotation"
+  }
+ ],
+ "items": [
+  {
+   "type": "loop",
+   "name": "Arms",
+   "var": "i",
+   "count": "arms",
+   "items": [
+    {
+     "type": "block",
+     "name": "Excite",
+     "rf": {
+      "shape": "sinc",
+      "flip": "flip",
+      "duration": "t_ex",
+      "delay": "ramp",
+      "phase": "mod(spoil*i*(i + 1)/2, 360)",
+      "freq": 0,
+      "use": "e",
+      "tbw": "tbw",
+      "window": 0.46
+     },
+     "gz": {
+      "shape": "trapezoid",
+      "flat_area": "a_sl",
+      "rise": "ramp",
+      "flat": "t_ex*1000",
+      "fall": "ramp"
+     },
+     "id": 2
+    },
+    {
+     "type": "block",
+     "name": "Rephase",
+     "gz": {
+      "shape": "trapezoid",
+      "area": "-a_sl/2*(1 + ramp/(1000*t_ex))",
+      "rise": "ramp",
+      "flat": 600,
+      "fall": "ramp"
+     },
+     "id": 3
+    },
+    {
+     "type": "block",
+     "name": "Read",
+     "gx": {
+      "shape": "formula",
+      "amplitude": "if(t < t_ro, min(1, t/0.1)*kmax/t_ro*(cos(w*t + 2*pi*i/arms) - w*t*sin(w*t + 2*pi*i/arms))/gamma, (1 - (t - t_ro)/t_down)*kmax/t_ro*(cos(w*t_ro + 2*pi*i/arms) - w*t_ro*sin(w*t_ro + 2*pi*i/arms))/gamma)",
+      "duration": "t_ro + t_down"
+     },
+     "gy": {
+      "shape": "formula",
+      "amplitude": "if(t < t_ro, min(1, t/0.1)*kmax/t_ro*(sin(w*t + 2*pi*i/arms) + w*t*cos(w*t + 2*pi*i/arms))/gamma, (1 - (t - t_ro)/t_down)*kmax/t_ro*(sin(w*t_ro + 2*pi*i/arms) + w*t_ro*cos(w*t_ro + 2*pi*i/arms))/gamma)",
+      "duration": "t_ro + t_down"
+     },
+     "adc": {
+      "samples": "1000*t_ro/5",
+      "dwell": 5,
+      "delay": 0,
+      "phase": "mod(spoil*i*(i + 1)/2, 360)",
+      "when": 1
+     },
+     "id": 4
+    },
+    {
+     "type": "block",
+     "name": "Spoil",
+     "gz": {
+      "shape": "trapezoid",
+      "area": "4000/slice",
+      "rise": "ramp",
+      "flat": 600,
+      "fall": "ramp"
+     },
+     "duration": 5,
+     "id": 5
+    }
+   ],
+   "id": 1
+  }
+ ]
+}

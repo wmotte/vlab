@@ -1,0 +1,35 @@
+{
+ "age": "5mos",
+ "scan": 1,
+ "voxels": 586,
+ "shape": [
+  24,
+  39
+ ],
+ "mean_abs_error": 0.02401489000388749,
+ "error_of_mean": 0.011933671581978642,
+ "offsets": {
+  "10khz": {
+   "median_measured": 0.4230492196878751,
+   "median_predicted": 0.4298999392802605,
+   "median_difference": 0.008394220596799451,
+   "correlation": 0.8056023092451844,
+   "within_0.05": 0.9129692832764505,
+   "range_measured": [
+    0.36084142087202836,
+    0.5658269903754787
+   ]
+  },
+  "2khz": {
+   "median_measured": 0.1795760045562369,
+   "median_predicted": 0.15144222507074476,
+   "median_difference": -0.027648712941082162,
+   "correlation": 0.8227785716372951,
+   "within_0.05": 0.8617747440273038,
+   "range_measured": [
+    0.13224557023446734,
+    0.3101201981493597
+   ]
+  }
+ }
+}

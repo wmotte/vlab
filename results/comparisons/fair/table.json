@@ -1,0 +1,190 @@
+{
+ "drawn": {
+  "reference uncertain": 112,
+  "not feasible": 190,
+  "counted": 100,
+  "too weak": 43
+ },
+ "settings": {
+  "vlab": {
+   "within 2%": 100,
+   "silent error": 0,
+   "refused": 0,
+   "no answer": 0,
+   "systematic error": 0,
+   "median error": 0.0,
+   "largest error": 0.006025772360735268,
+   "median time s": 0.007243037223815918
+  },
+  "JEMRIS: 1024 random": {
+   "within 2%": 34,
+   "silent error": 66,
+   "refused": 0,
+   "no answer": 0,
+   "systematic error": 0,
+   "median error": 0.050621046639390425,
+   "largest error": 2.206483527601295,
+   "median time s": 1.4629390239715576
+  },
+  "JEMRIS: 16384 random": {
+   "within 2%": 65,
+   "silent error": 35,
+   "refused": 0,
+   "no answer": 0,
+   "systematic error": 0,
+   "median error": 0.009068051576412828,
+   "largest error": 0.5670914446352596,
+   "median time s": 24.63061499595642
+  },
+  "JEMRIS: 16384 even": {
+   "within 2%": 98,
+   "silent error": 2,
+   "refused": 0,
+   "no answer": 0,
+   "systematic error": 0,
+   "median error": 0.00035369336029664254,
+   "largest error": 0.1881821381206741,
+   "median time s": 30.656710386276245
+  },
+  "MRzero: 1 parts, 200 states": {
+   "within 2%": 20,
+   "silent error": 80,
+   "refused": 0,
+   "no answer": 0,
+   "systematic error": 0,
+   "median error": 0.2635490325449139,
+   "largest error": 35.54253839747293,
+   "median time s": 0.10768306255340576
+  },
+  "MRzero: 1 parts, 1000 states": {
+   "within 2%": 20,
+   "silent error": 80,
+   "refused": 0,
+   "no answer": 0,
+   "systematic error": 0,
+   "median error": 0.2175063696430366,
+   "largest error": 35.54253839747293,
+   "median time s": 0.10567688941955566
+  },
+  "MRzero: 1 parts, 10000 states": {
+   "within 2%": 24,
+   "silent error": 76,
+   "refused": 0,
+   "no answer": 0,
+   "systematic error": 0,
+   "median error": 0.15852232453119713,
+   "largest error": 35.542538397466245,
+   "median time s": 0.1103435754776001
+  },
+  "MRzero: 16 parts, 200 states": {
+   "within 2%": 3,
+   "silent error": 97,
+   "refused": 0,
+   "no answer": 0,
+   "systematic error": 0,
+   "median error": 0.6248143196275026,
+   "largest error": 119.06275689895173,
+   "median time s": 0.3665975332260132
+  },
+  "MRzero: 16 parts, 1000 states": {
+   "within 2%": 23,
+   "silent error": 77,
+   "refused": 0,
+   "no answer": 0,
+   "systematic error": 0,
+   "median error": 0.46051600272552806,
+   "largest error": 36.05334831227833,
+   "median time s": 1.564418911933899
+  },
+  "MRzero: 64 parts, 200 states": {
+   "within 2%": 0,
+   "silent error": 100,
+   "refused": 0,
+   "no answer": 0,
+   "systematic error": 0,
+   "median error": 0.9979438261408011,
+   "largest error": 306.3543136499758,
+   "median time s": 1.3073903322219849
+  },
+  "MRzero: 64 parts, 1000 states": {
+   "within 2%": 17,
+   "silent error": 83,
+   "refused": 0,
+   "no answer": 0,
+   "systematic error": 0,
+   "median error": 0.7022866443125562,
+   "largest error": 237.45735851247036,
+   "median time s": 5.940994381904602
+  },
+  "MRzero: 64 parts, 10000 states": {
+   "within 2%": 40,
+   "silent error": 1,
+   "refused": 0,
+   "no answer": 59,
+   "systematic error": 0,
+   "median error": 0.0,
+   "largest error": 0.37437,
+   "median time s": 7.2881
+  },
+  "MRzero: 16 parts, 10000 states": {
+   "within 2%": 59,
+   "silent error": 41,
+   "refused": 0,
+   "no answer": 0,
+   "systematic error": 0,
+   "median error": 0.00381035,
+   "largest error": 24.738,
+   "median time s": 26.04
+  },
+  "KomaMRI: fine, 16384 even": {
+   "within 2%": 94,
+   "silent error": 6,
+   "refused": 0,
+   "no answer": 0,
+   "systematic error": 6,
+   "median error": 0.0006396497399699577,
+   "largest error": 0.36328013184402175,
+   "median time s": 0.24057823419570923
+  },
+  "KomaMRI: fine, 16384 random": {
+   "within 2%": 63,
+   "silent error": 37,
+   "refused": 0,
+   "no answer": 0,
+   "systematic error": 5,
+   "median error": 0.011161129057334178,
+   "largest error": 0.5533992402905225,
+   "median time s": 0.23813849687576294
+  },
+  "KomaMRI: default, 1024 random": {
+   "within 2%": 26,
+   "silent error": 74,
+   "refused": 0,
+   "no answer": 0,
+   "systematic error": 10,
+   "median error": 0.09185061798834761,
+   "largest error": 3.541625936113744,
+   "median time s": 0.003922879695892334
+  },
+  "KomaMRI: default, 16384 even": {
+   "within 2%": 69,
+   "silent error": 31,
+   "refused": 0,
+   "no answer": 0,
+   "systematic error": 30,
+   "median error": 0.0029654941376890337,
+   "largest error": 3.6693914337721627,
+   "median time s": 0.03350323438644409
+  },
+  "KomaMRI: default, 16384 random": {
+   "within 2%": 52,
+   "silent error": 48,
+   "refused": 0,
+   "no answer": 0,
+   "systematic error": 23,
+   "median error": 0.018112403487213165,
+   "largest error": 3.641154889265491,
+   "median time s": 0.03330013155937195
+  }
+ }
+}

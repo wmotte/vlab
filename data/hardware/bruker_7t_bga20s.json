@@ -1,0 +1,8 @@
+{
+  "name": "Bruker BioSpec 70/30 BGA-20S (preclinical 7T, 30 cm bore)",
+  "source": "Hardware peak: Bruker BGA-20S gradient system for a 30 cm horizontal bore (ID 200 mm), 300 mT/m and 1100 T/m/s (Bruker BioSpec 70/30 specifications). RMS limit (120 mT/m = 40% of peak) and maximum duty cycle (0.60) are assumptions for a continuous water-cooled load. Human PNS is switched off (preclinical=true).",
+  "preclinical": true,
+  "x": {"gradient_mt_per_m": 300.0, "slew_t_per_m_per_s": 1100.0, "gradient_rms_mt_per_m": 120.0, "gradient_duty_cycle_max": 0.60},
+  "y": {"gradient_mt_per_m": 300.0, "slew_t_per_m_per_s": 1100.0, "gradient_rms_mt_per_m": 120.0, "gradient_duty_cycle_max": 0.60},
+  "z": {"gradient_mt_per_m": 300.0, "slew_t_per_m_per_s": 1100.0, "gradient_rms_mt_per_m": 120.0, "gradient_duty_cycle_max": 0.60}
+}

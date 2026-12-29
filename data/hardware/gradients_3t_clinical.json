@@ -1,0 +1,30 @@
+{
+  "name": "Clinical 3T body gradient system (45 mT/m, 200 T/m/s, assumption)",
+  "source": "Typical clinical 3T body gradient (45 mT/m, 200 T/m/s; the peak values are a generic clinical assumption). Nerve stimulation follows the IEC 60601-2-33 standard reference (rheobase 20 T/s, chronaxie 360 µs; effective axis length 0.33 m => SRmin = 60.6 T/m/s is an assumption). Thermal RMS limit (22 mT/m over 60 s) and acoustic resonance bands (550–650 Hz and 1050–1200 Hz, limit 8 mT/m) are cautious assumptions until a scanner-specific calibration is available.",
+  "x": {
+    "slew_min_t_per_m_per_s": 60.6,
+    "chronaxie_us": 360.0,
+    "gradient_mt_per_m": 45.0,
+    "slew_t_per_m_per_s": 200.0,
+    "gradient_rms_mt_per_m": 22.0
+  },
+  "y": {
+    "slew_min_t_per_m_per_s": 60.6,
+    "chronaxie_us": 360.0,
+    "gradient_mt_per_m": 45.0,
+    "slew_t_per_m_per_s": 200.0,
+    "gradient_rms_mt_per_m": 22.0
+  },
+  "z": {
+    "slew_min_t_per_m_per_s": 60.6,
+    "chronaxie_us": 360.0,
+    "gradient_mt_per_m": 45.0,
+    "slew_t_per_m_per_s": 200.0,
+    "gradient_rms_mt_per_m": 22.0
+  },
+  "rms_window_s": 60.0,
+  "forbidden_bands": [
+    {"low_hz": 550.0, "high_hz": 650.0, "max_rms_mt_per_m": 8.0},
+    {"low_hz": 1050.0, "high_hz": 1200.0, "max_rms_mt_per_m": 8.0}
+  ]
+}

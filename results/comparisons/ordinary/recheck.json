@@ -1,0 +1,86 @@
+[
+  {
+    "sequence": "spoiled gradient echo",
+    "samples": 1024,
+    "spins": 65536,
+    "internal": 0.005095438723573734,
+    "largest_se": 0.0011030802015440692,
+    "usable": true,
+    "adjusted": 0.0011807811091062133,
+    "raw": 0.0033623936506854604,
+    "absolute": 0.0002522022692239173,
+    "reproduced": true
+  },
+  {
+    "sequence": "balanced SSFP",
+    "samples": 1024,
+    "spins": 16384,
+    "internal": 0.004305360273258661,
+    "largest_se": 6.662804813339553e-05,
+    "usable": true,
+    "adjusted": 0.0017136814646425095,
+    "raw": 0.001913565609042696,
+    "absolute": 0.0002394298179244294,
+    "reproduced": true
+  },
+  {
+    "sequence": "spin echo",
+    "samples": 16,
+    "spins": 16384,
+    "internal": 0.004227845250387546,
+    "largest_se": 0.0005503070772069126,
+    "usable": true,
+    "adjusted": 0.0,
+    "raw": 0.0009360977282476662,
+    "absolute": 0.0003444690610848044,
+    "reproduced": true
+  },
+  {
+    "sequence": "turbo spin echo",
+    "samples": 256,
+    "spins": 65536,
+    "internal": 0.005492884770586421,
+    "largest_se": 0.0024296610879079115,
+    "usable": true,
+    "adjusted": 0.0,
+    "raw": 0.003180089261351884,
+    "absolute": 0.0004964585222774053,
+    "reproduced": true
+  },
+  {
+    "sequence": "stimulated echo",
+    "samples": 16,
+    "spins": 16384,
+    "internal": 0.004398492464820862,
+    "largest_se": 0.0006398020463130859,
+    "usable": true,
+    "adjusted": 0.00028104652797065945,
+    "raw": 0.0016773141505972919,
+    "absolute": 0.000436765978984453,
+    "reproduced": true
+  },
+  {
+    "sequence": "echo planar",
+    "samples": 512,
+    "spins": 256,
+    "internal": 0.003697454579345528,
+    "largest_se": 4.904817939808104e-05,
+    "usable": true,
+    "adjusted": 0.0018520513372912164,
+    "raw": 0.0019224778424396522,
+    "absolute": 0.0007776741945480303,
+    "reproduced": true
+  },
+  {
+    "sequence": "MP2RAGE",
+    "samples": 1024,
+    "spins": 65536,
+    "internal": 0.005061344367801141,
+    "largest_se": 0.0015374865770792039,
+    "usable": true,
+    "adjusted": 0.0011787627662616662,
+    "raw": 0.002687259325076903,
+    "absolute": 7.078276731475869e-05,
+    "reproduced": true
+  }
+]

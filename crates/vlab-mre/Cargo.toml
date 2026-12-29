@@ -1,0 +1,18 @@
+[package]
+name = "vlab-mre"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Magnetic Resonance Elastography (MRE) forward Helmholtz and inversion solver for vlab"
+
+[lints]
+workspace = true
+
+[dependencies]
+rayon.workspace = true
+serde.workspace = true
+vlab-hardware.workspace = true
+vlab-primitives.workspace = true
+vlab-pulseq.workspace = true

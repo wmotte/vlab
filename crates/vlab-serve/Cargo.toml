@@ -1,0 +1,30 @@
+[package]
+name = "vlab-serve"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Local web page, TCP workers, and native MPI/HPC cluster support for vlab"
+
+[lints]
+workspace = true
+
+[features]
+default = []
+mpi = []
+metal = ["vlab-cest/metal"]
+
+[dependencies]
+md-5.workspace = true
+rayon.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+vlab-cest.workspace = true
+vlab-core.workspace = true
+vlab-em.workspace = true
+vlab-image.workspace = true
+vlab-microstructure.workspace = true
+vlab-mrs.workspace = true
+vlab-solvers.workspace = true

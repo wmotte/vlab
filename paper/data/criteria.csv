@@ -1,0 +1,137 @@
+group,comparison,field,note,criterion,outcome,value,limit,unit
+Relaxation and contrast phantoms,"System phantoms, T1 and T2","1.5T, 3T",,T1 against reference,met,4.4,5,%
+Relaxation and contrast phantoms,"System phantoms, T1 and T2","1.5T, 3T",,Unseen inversion time in 8 of 10 vials,met,,,
+Relaxation and contrast phantoms,"System phantoms, T1 and T2","1.5T, 3T",,T2 against reference,met,6.0,10,%
+Relaxation and contrast phantoms,"System phantoms, T1 and T2","1.5T, 3T",,T2 better than one exponential,met,,,
+Relaxation and contrast phantoms,"System phantoms, T1 and T2","1.5T, 3T",,Unseen echo in 8 of 10 vials,met,,,
+Relaxation and contrast phantoms,T1 mapping at several centers,3T,,Signal at unseen settings,met,1.5,2,%
+Relaxation and contrast phantoms,T1 mapping at several centers,3T,,Better than with full recovery in 80% of values,met,,,
+Relaxation and contrast phantoms,T1 mapping at several centers,3T,,T1 against label,met,1.7,5,%
+Relaxation and contrast phantoms,T1 mapping at several centers,3T,,T1 at two repetition times,met,2.1,3,%
+Relaxation and contrast phantoms,T1 phantom on 27 scanners,"1.5T, 3T",,T1 from inversion recovery,met,1.9,5,%
+Relaxation and contrast phantoms,T1 phantom on 27 scanners,"1.5T, 3T",,"Curve shape, vendor 1",not judged,,,
+Relaxation and contrast phantoms,T1 phantom on 27 scanners,"1.5T, 3T",,"Curve shape, other vendors",not judged,,,
+Relaxation and contrast phantoms,T1 phantom on 27 scanners,"1.5T, 3T",,Better than the Ernst formula,not judged,,,
+Relaxation and contrast phantoms,Nine-tube phantom,3T,,Unseen spin echoes,met,1.7,3,%
+Relaxation and contrast phantoms,Nine-tube phantom,3T,,Better than one exponential in 8 of 9 tubes,met,,,
+Relaxation and contrast phantoms,Nine-tube phantom,3T,,Inversion recovery in 7 of 9 tubes,met,,,
+Relaxation and contrast phantoms,Nine-tube phantom,3T,,T1 against published table,missed,,,
+Relaxation and contrast phantoms,Nine-tube phantom,3T,,T2 against published table,missed,,,
+Relaxation and contrast phantoms,Cardiac fingerprinting,3T,,Signal course within 3% in 8 of 9 tubes per scanner,missed,,,
+Relaxation and contrast phantoms,Cardiac fingerprinting,3T,,Better than without slice profile,met,,,
+Relaxation and contrast phantoms,Cardiac fingerprinting,3T,,T1 against spin echo,missed,4.1,3,%
+Relaxation and contrast phantoms,Cardiac fingerprinting,3T,,T2 against spin echo,missed,8.0,7,%
+Relaxation and contrast phantoms,CEST phantom,3T,,Field map,missed,0.038,0.03,
+Relaxation and contrast phantoms,CEST phantom,3T,,"Spectra, clear tubes",missed,0.075,0.03,
+Relaxation and contrast phantoms,CEST phantom,3T,,"Spectra, tubes with agar",missed,0.123,0.04,
+Relaxation and contrast phantoms,CEST phantom,3T,,Asymmetry within 25%,missed,,,
+Relaxation and contrast phantoms,CEST phantom,3T,,Better than without arginine,missed,,,
+Relaxation and contrast phantoms,"Fat phantom, 28 scans","1.5T, 3T",,Against separate formula,met,0.6,1,%
+Relaxation and contrast phantoms,"Fat phantom, 28 scans","1.5T, 3T",,Slope and intercept,met,,,
+Relaxation and contrast phantoms,"Fat phantom, 28 scans","1.5T, 3T",,Error within 3 points in 24 of 28 scans,missed,,,
+Relaxation and contrast phantoms,"Fat phantom, 28 scans","1.5T, 3T",,Six peaks halve the residual in 24 of 28 scans,missed,,,
+Relaxation and contrast phantoms,"Fat phantom, 4 scans",3T,prerequisite missed,Against separate formula,met,0.4,1,%
+Relaxation and contrast phantoms,"Fat phantom, 4 scans",3T,prerequisite missed,Slope and intercept,met,,,
+Relaxation and contrast phantoms,"Fat phantom, 4 scans",3T,prerequisite missed,Error within 3 points in 4 of 4 scans,met,,,
+Relaxation and contrast phantoms,"Fat phantom, 4 scans",3T,prerequisite missed,Six peaks halve the residual in 4 of 4 scans,missed,,,
+Relaxation and contrast phantoms,"GABA, round 1",3T,,Variance explained at least 90%,missed,,,
+Relaxation and contrast phantoms,"GABA, round 1",3T,,Effect of editing,missed,0.30,0.10,
+Relaxation and contrast phantoms,"GABA, round 1",3T,,Same limits in a second series,missed,,,
+Relaxation and contrast phantoms,"GABA, round 1",3T,,Loss without coupling at least 10 points,missed,,,
+Relaxation and contrast phantoms,"GABA, round 2",3T,,Variance explained at least 90%,missed,,,
+Relaxation and contrast phantoms,"GABA, round 2",3T,,Effect of editing,missed,1.80,0.10,
+Relaxation and contrast phantoms,"GABA, round 2",3T,,Loss without coupling at least 10 points,missed,,,
+Relaxation and contrast phantoms,"GABA, round 3",3T,prerequisite missed,Variance explained at least 90%,missed,,,
+Relaxation and contrast phantoms,"GABA, round 3",3T,prerequisite missed,Effect of editing,missed,0.12,0.10,
+Relaxation and contrast phantoms,"GABA, round 3",3T,prerequisite missed,Loss without coupling at least 10 points,missed,,,
+Relaxation and contrast phantoms,"GABA, round 4",3T,,Variance explained at least 90%,met,,,
+Relaxation and contrast phantoms,"GABA, round 4",3T,,Effect of editing,met,0.01,0.10,
+Relaxation and contrast phantoms,"GABA, round 4",3T,,Loss without coupling at least 10 points,met,,,
+Relaxation and contrast phantoms,Magnetic microbeads,1.5T,,Rank correlation at least 0.9,missed,,,
+Relaxation and contrast phantoms,Magnetic microbeads,1.5T,,Decay with 1.3 um beads,missed,69,25,%
+Relaxation and contrast phantoms,Magnetic microbeads,1.5T,,Coarse beads within 25% in 9 of 12,missed,,,
+Relaxation and contrast phantoms,Magnetic microbeads,1.5T,,Better than ordered beads and static water,met,,,
+"Motion, hardware and heating",Rotating cylinder,3T,,Phase against formula,met,0.0003,1,%
+"Motion, hardware and heating",Rotating cylinder,3T,,Angular velocity,met,1.6,5,%
+"Motion, hardware and heating",Rotating cylinder,3T,,Tilt of velocity field,met,0.10,1.5,degrees
+"Motion, hardware and heating",Rotating cylinder,3T,,Axis ratio,met,0.020,0.03,
+"Motion, hardware and heating",Velocity profiles,–,,Encoding velocity,met,0,0.1,%
+"Motion, hardware and heating",Velocity profiles,–,,Recovered velocity,met,0.010,1.5,%
+"Motion, hardware and heating",Velocity profiles,–,,Phase dispersion,missed,3.35,1,%
+"Motion, hardware and heating",Velocity profiles,–,,Shear flagged by the dual-grid check,met,,,
+"Motion, hardware and heating",Mitral valve phantom,–,,Better than a sine wave in 8 of 10,missed,,,
+"Motion, hardware and heating","Raw data, parallel imaging",3T,,Reader exact,met,,,
+"Motion, hardware and heating","Raw data, parallel imaging",3T,,Full Fourier transform,met,,,
+"Motion, hardware and heating","Raw data, parallel imaging",3T,,Prospective undersampling,missed,,,
+"Motion, hardware and heating","Raw data, parallel imaging",3T,,Retrospective undersampling,met,,,
+"Motion, hardware and heating","Raw data, parallel imaging",3T,,Coil sensitivities and noise amplification,missed,,,
+"Motion, hardware and heating",Echo-planar imaging of a sphere,7T,,Against separate calculation,missed,0.015,0.01,steps
+"Motion, hardware and heating",Echo-planar imaging of a sphere,7T,,Trajectory error at most half,missed,,,
+"Motion, hardware and heating",Echo-planar imaging of a sphere,7T,,Ghost lower than after standard correction,met,,,
+"Motion, hardware and heating",Echo-planar imaging of a sphere,7T,,Simulated ghost within a factor of 2,missed,,,
+"Motion, hardware and heating",RF heating at a wire,3T,,Two numerical schemes,met,0.375,1,%
+"Motion, hardware and heating",RF heating at a wire,3T,,Against analytical solution,missed,7.00,5,%
+"Motion, hardware and heating",RF heating at a wire,3T,,Unseen cooling,met,0.117,0.20,degC
+"Motion, hardware and heating",RF heating at a wire,3T,,Transfer to parallel transmission,met,0.417,0.45,degC
+"Motion, hardware and heating",RF heating at a wire,3T,,Suppression at the tip at least 85%,met,,,
+"Motion, hardware and heating","Parallel transmission, 8 heads",9.4T,,Flip angle against stored values,missed,2.1,1,%
+"Motion, hardware and heating","Parallel transmission, 8 heads",9.4T,,More uniform in 7 of 8 unseen heads,met,,,
+"Motion, hardware and heating","Parallel transmission, 8 heads",9.4T,,Local SAR increase,missed,25,5,%
+"Motion, hardware and heating","Parallel transmission, 8 heads",9.4T,,Shims from model heads better in 6 of 8,missed,,,
+"Motion, hardware and heating","Transmit field, 24 heads",7T,,Spread within range in 22 of 24,missed,,,
+"Motion, hardware and heating","Transmit field, 24 heads",7T,,Extremes within range in 22 of 24,missed,,,
+"Motion, hardware and heating","Transmit field, 24 heads",7T,,Low-contrast share within range in 22 of 24,met,,,
+"Motion, hardware and heating",Nerve stimulation,7T,,Against separate calculation,met,0.003,0.5,%
+"Motion, hardware and heating",Nerve stimulation,7T,,Threshold within 0.8 to 1.25 of measured,missed,,,
+"Motion, hardware and heating",Nerve stimulation,7T,,Shape of threshold curve,met,9.9,10,%
+"Motion, hardware and heating",Nerve stimulation,7T,,Transfer between sites,missed,51,15,%
+"Motion, hardware and heating","Elastography, agar with core",–,,Against separate calculation,met,0.26,2,%
+"Motion, hardware and heating","Elastography, agar with core",–,,Stiffness at two frequencies,missed,,,
+"Motion, hardware and heating","Elastography, agar with core",–,,Core 2 to 6 times stiffer than gel,missed,,,
+"Motion, hardware and heating","Elastography, agar with core",–,,Plane wave against simulator,missed,182,25,%
+"Motion, hardware and heating","Elastography, three agar strengths",–,prerequisite missed,Against separate calculation,missed,,,
+"Motion, hardware and heating","Elastography, three agar strengths",–,prerequisite missed,Stiffness at three frequencies,missed,,,
+"Motion, hardware and heating","Elastography, three agar strengths",–,prerequisite missed,Order of stiffness,missed,,,
+"Motion, hardware and heating","Elastography, three agar strengths",–,prerequisite missed,Against authors' map,missed,,,
+"Motion, hardware and heating","Elastography, gelatin",3T,prerequisite missed,Against separate calculation,missed,2.4,2,%
+"Motion, hardware and heating","Elastography, gelatin",3T,prerequisite missed,Gel against compression test,missed,86,20,%
+"Motion, hardware and heating","Elastography, gelatin",3T,prerequisite missed,Inclusion against compression test,missed,73,25,%
+"Motion, hardware and heating","Elastography, gelatin",3T,prerequisite missed,Stiffness at two frequencies,met,8,15,%
+Animals and tissue samples,Saturation in mice,15.2T,,Unseen saturation strength,met,0.014,0.03,
+Animals and tissue samples,Saturation in mice,15.2T,,Better than alternatives in 8 of 10 scans,met,,,
+Animals and tissue samples,Double diffusion encoding in rats,9.4T,,Closed walls at least 8% too high,met,,,
+Animals and tissue samples,Double diffusion encoding in rats,9.4T,,Parallel pairs,met,3.5,5,%
+Animals and tissue samples,Double diffusion encoding in rats,9.4T,,Orthogonal pairs,met,4.2,5,%
+Animals and tissue samples,Double diffusion encoding in rats,9.4T,,Better than closed walls in 80% of voxels,met,,,
+Animals and tissue samples,Axon radii from histology,9.4T,,Signal course,missed,3.6,3,%
+Animals and tissue samples,Axon radii from histology,9.4T,,Better than zero radius in 11 of 14 regions,met,,,
+Animals and tissue samples,Axon radii from histology,9.4T,,As good as a free scale in 11 of 14 regions,missed,,,
+Animals and tissue samples,Axon radii from histology,9.4T,,Free scale within 0.8 to 1.25,missed,,,
+Animals and tissue samples,"Fixed human brain, 12 flip angles",7T,,Median error,met,4.6,6,%
+Animals and tissue samples,"Fixed human brain, 12 flip angles",7T,,Largest error at one angle,met,6.1,8,%
+Animals and tissue samples,"Fixed human brain, 12 flip angles",7T,,Error per T1 group,met,6.6,8,%
+Animals and tissue samples,"Fixed human brain, 12 flip angles",7T,,Alternatives at least twice as bad,met,,,
+Human brain in vivo,"T1 of white matter, 25 methods",3T,after correction,"Against authors' program, largest and median difference",met,0.41,3,%
+Human brain in vivo,"T1 of white matter, 25 methods",3T,after correction,Variance explained at least 50%,met,,,
+Human brain in vivo,"T1 of white matter, 25 methods",3T,after correction,Variance explained with independent values above 0%,met,,,
+Human brain in vivo,Multi-echo spin echo,3T,,Early echoes,met,1.3,2,%
+Human brain in vivo,Multi-echo spin echo,3T,,Late echoes,missed,6.6,6,%
+Human brain in vivo,Multi-echo spin echo,3T,,Better than one exponential in 70% of voxels,met,,,
+Human brain in vivo,Multi-echo spin echo,3T,,T2 at retest,missed,4.5,3,%
+Human brain in vivo,Quantitative magnetization transfer,3T,,"Gray matter, mean",missed,5.6,3,%
+Human brain in vivo,Quantitative magnetization transfer,3T,,"Gray matter, per block",missed,7.0,5,%
+Human brain in vivo,Quantitative magnetization transfer,3T,,Lesions,met,2.1,5,%
+Human brain in vivo,Quantitative magnetization transfer,3T,,Measured pool better in 70% of comparisons,met,,,
+Human brain in vivo,Diffusion in cortex,3T,,Against separate calculation,met,0.00005,0.0005,
+Human brain in vivo,Diffusion in cortex,3T,,Signal level,met,0.007,0.02,
+Human brain in vivo,Diffusion in cortex,3T,,Late fall within 50 to 150% of measured,missed,,,
+Human brain in vivo,Diffusion in cortex,3T,,Permeable walls better in 4 of 5 people,met,,,
+Human brain in vivo,Elastography of the brain,3T,,Against separate calculation,missed,14.5,2,%
+Human brain in vivo,Elastography of the brain,3T,,Direction of motion unambiguous,missed,0.64,0.50,
+Human brain in vivo,Elastography of the brain,3T,,Stiffness in physiological range,missed,,,
+Human brain in vivo,Elastography of the brain,3T,,Stiffness rises with frequency,met,,,
+Human brain in vivo,Elastography of the brain,3T,,Wave speed in physiological range,met,,,
+Human brain in vivo,Two T1 methods in one visit,7T,,At least 50% of the difference explained,missed,,,
+Human brain in vivo,Phase-cycled balanced echo,7T,,Against short-pulse formula,met,0.00026,0.002,
+Human brain in vivo,Phase-cycled balanced echo,7T,,Profile shape,met,0.022,0.03,
+Human brain in vivo,Phase-cycled balanced echo,7T,,Asymmetry ratio 0.5 to 2,missed,,,

@@ -1,0 +1,22 @@
+[package]
+name = "vlab-cest"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Multi-pool CEST saturation spectrum solver for vlab"
+
+[lints]
+workspace = true
+
+[features]
+default = []
+metal = ["vlab-metal/metal"]
+
+[dependencies]
+rayon.workspace = true
+serde.workspace = true
+vlab-metal.workspace = true
+vlab-primitives.workspace = true
+vlab-pulseq.workspace = true

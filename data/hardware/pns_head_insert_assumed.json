@@ -1,0 +1,9 @@
+{
+  "name": "Utrecht 7T head insert along z (assumption for nerve stimulation)",
+  "source": "Assumption: IEC 60601-2-33 rheobase (20 T/s) and chronaxie (0.36 ms), normal mode (80%), with only the z axis active and an effective length of 0.12 m (assumption based on the linear region of 16 cm in Arends 2025, 10.1002/mrm.30613).",
+  "limit_percent": 80.0,
+  "model": "iec_hyperbolic",
+  "rheobase_t_per_s": 20.0,
+  "chronaxie_s": 0.00036,
+  "axis_scale_m": [0.0, 0.0, 0.12]
+}

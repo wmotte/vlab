@@ -1,0 +1,43 @@
+sequence,program,s
+spoiled gradient echo,vlab,0.11195
+spoiled gradient echo,"KomaMRI, default",0.096719
+spoiled gradient echo,"KomaMRI, fine",0.56927
+spoiled gradient echo,"MRzero, default",0.082738
+spoiled gradient echo,"MRzero, best",16.194
+spoiled gradient echo,JEMRIS,210.39
+balanced SSFP,vlab,0.033804
+balanced SSFP,"KomaMRI, default",0.092227
+balanced SSFP,"KomaMRI, fine",0.58324
+balanced SSFP,"MRzero, default",0.16352
+balanced SSFP,"MRzero, best",10.219
+balanced SSFP,JEMRIS,188.97
+spin echo,vlab,0.05637
+spin echo,"KomaMRI, default",0.010511
+spin echo,"KomaMRI, fine",0.097504
+spin echo,"MRzero, default",0.038949
+spin echo,"MRzero, best",0.065426
+spin echo,JEMRIS,16.244
+turbo spin echo,vlab,0.079274
+turbo spin echo,"KomaMRI, default",0.09337
+turbo spin echo,"KomaMRI, fine",0.91501
+turbo spin echo,"MRzero, default",0.049132
+turbo spin echo,"MRzero, best",3.1274
+turbo spin echo,JEMRIS,125.81
+stimulated echo,vlab,0.0056219
+stimulated echo,"KomaMRI, default",0.0041435
+stimulated echo,"KomaMRI, fine",0.027553
+stimulated echo,"MRzero, default",0.038585
+stimulated echo,"MRzero, best",0.086996
+stimulated echo,JEMRIS,6.4598
+echo planar,vlab,0.0066612
+echo planar,"KomaMRI, default",0.021013
+echo planar,"KomaMRI, fine",0.034284
+echo planar,"MRzero, default",0.040911
+echo planar,"MRzero, best",0.054389
+echo planar,JEMRIS,26.793
+MP2RAGE,vlab,0.12737
+MP2RAGE,"KomaMRI, default",0.10881
+MP2RAGE,"KomaMRI, fine",0.80892
+MP2RAGE,"MRzero, default",0.073298
+MP2RAGE,"MRzero, best",8.3773
+MP2RAGE,JEMRIS,224.02

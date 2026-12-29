@@ -1,0 +1,236 @@
+{
+ "format": 1,
+ "name": "Spoiled gradient echo",
+ "field_t": 7.0,
+ "fov_mm": [
+  "fov",
+  "fov",
+  "slice"
+ ],
+ "matrix": [
+  "nx",
+  "ny"
+ ],
+ "params": [
+  {
+   "name": "fov",
+   "value": 220,
+   "unit": "mm",
+   "note": "Field of view"
+  },
+  {
+   "name": "nx",
+   "value": 64,
+   "unit": "",
+   "note": "Samples per readout"
+  },
+  {
+   "name": "ny",
+   "value": 64,
+   "unit": "",
+   "note": "Phase-encoding steps"
+  },
+  {
+   "name": "slice",
+   "value": 5,
+   "unit": "mm",
+   "note": "Slice thickness"
+  },
+  {
+   "name": "flip",
+   "value": 15,
+   "unit": "°",
+   "note": "Flip angle"
+  },
+  {
+   "name": "te",
+   "value": 5,
+   "unit": "ms",
+   "note": "Echo time"
+  },
+  {
+   "name": "tr",
+   "value": 12,
+   "unit": "ms",
+   "note": "Repetition time"
+  },
+  {
+   "name": "t_ex",
+   "value": 2,
+   "unit": "ms",
+   "note": "Excitation pulse"
+  },
+  {
+   "name": "tbw",
+   "value": 4,
+   "unit": "",
+   "note": "Time-bandwidth product"
+  },
+  {
+   "name": "ramp",
+   "value": 200,
+   "unit": "µs",
+   "note": "Gradient ramps"
+  },
+  {
+   "name": "dwell",
+   "value": 20,
+   "unit": "µs",
+   "note": "Time per sample"
+  },
+  {
+   "name": "dummies",
+   "value": 20,
+   "unit": "",
+   "note": "Preparation cycles"
+  },
+  {
+   "name": "spoil",
+   "value": 117,
+   "unit": "°",
+   "note": "Step of RF spoiling"
+  },
+  {
+   "name": "dk",
+   "value": "1000/fov",
+   "unit": "1/m",
+   "note": "Step in k-space"
+  },
+  {
+   "name": "a_sl",
+   "value": "1000*tbw/slice",
+   "unit": "1/m",
+   "note": "Plateau area of the slice gradient"
+  },
+  {
+   "name": "t_ro",
+   "value": "nx*dwell/1000",
+   "unit": "ms",
+   "note": "Readout"
+  },
+  {
+   "name": "t_te",
+   "value": "te - t_ex/2 - 3*ramp/1000 - ramp/1000 - 0.6 - (nx/2 + 0.5)*dwell/1000",
+   "unit": "ms",
+   "note": "Wait before the readout"
+  },
+  {
+   "name": "t_tr",
+   "value": "tr - t_ex - 1.2 - 8*ramp/1000 - t_te - t_ro",
+   "unit": "ms",
+   "note": "Wait after the spoiler"
+  }
+ ],
+ "items": [
+  {
+   "type": "loop",
+   "name": "Repetitions",
+   "var": "i",
+   "count": "dummies + ny",
+   "items": [
+    {
+     "type": "block",
+     "name": "Excite",
+     "rf": {
+      "shape": "sinc",
+      "flip": "flip",
+      "duration": "t_ex",
+      "delay": "ramp",
+      "phase": "mod(spoil*i*(i + 1)/2, 360)",
+      "freq": 0,
+      "use": "e",
+      "tbw": "tbw",
+      "window": 0.46
+     },
+     "gz": {
+      "shape": "trapezoid",
+      "flat_area": "a_sl",
+      "rise": "ramp",
+      "flat": "t_ex*1000",
+      "fall": "ramp"
+     },
+     "id": 2
+    },
+    {
+     "type": "block",
+     "name": "Encode",
+     "gx": {
+      "shape": "trapezoid",
+      "area": "-(nx/2 + 0.5)*dk - 0.5*nx*dk*ramp/(1000*t_ro)",
+      "rise": "ramp",
+      "flat": 600,
+      "fall": "ramp"
+     },
+     "gy": {
+      "shape": "trapezoid",
+      "area": "(i - dummies - ny/2)*dk",
+      "rise": "ramp",
+      "flat": 600,
+      "fall": "ramp",
+      "when": "i >= dummies"
+     },
+     "gz": {
+      "shape": "trapezoid",
+      "area": "-a_sl/2*(1 + ramp/(1000*t_ex))",
+      "rise": "ramp",
+      "flat": 600,
+      "fall": "ramp"
+     },
+     "id": 3
+    },
+    {
+     "type": "block",
+     "name": "Wait for TE",
+     "duration": "t_te",
+     "id": 4
+    },
+    {
+     "type": "block",
+     "name": "Read",
+     "gx": {
+      "shape": "trapezoid",
+      "flat_area": "nx*dk",
+      "rise": "ramp",
+      "flat": "t_ro*1000",
+      "fall": "ramp"
+     },
+     "adc": {
+      "samples": "nx",
+      "dwell": "dwell",
+      "delay": "ramp",
+      "phase": "mod(spoil*i*(i + 1)/2, 360)",
+      "when": "i >= dummies"
+     },
+     "id": 5
+    },
+    {
+     "type": "block",
+     "name": "Spoil",
+     "gy": {
+      "shape": "trapezoid",
+      "area": "-(i - dummies - ny/2)*dk",
+      "rise": "ramp",
+      "flat": 600,
+      "fall": "ramp",
+      "when": "i >= dummies"
+     },
+     "gz": {
+      "shape": "trapezoid",
+      "area": "4000/slice",
+      "rise": "ramp",
+      "flat": 600,
+      "fall": "ramp"
+     },
+     "id": 6
+    },
+    {
+     "type": "block",
+     "name": "Wait for TR",
+     "duration": "t_tr",
+     "id": 7
+    }
+   ],
+   "id": 1
+  }
+ ]
+}

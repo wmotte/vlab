@@ -1,0 +1,23 @@
+[package]
+name = "vlab-compartment"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Multi-compartment Bloch-Torrey-McConnell EPG-X and ihMT simulator for vlab"
+
+[lints]
+workspace = true
+
+[dependencies]
+csv.workspace = true
+rayon.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+vlab-hardware.workspace = true
+vlab-primitives.workspace = true
+vlab-pulseq.workspace = true
+vlab-solvers.workspace = true
+
+[dev-dependencies]

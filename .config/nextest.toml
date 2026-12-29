@@ -1,0 +1,14 @@
+# Nextest configuration: quiet passing tests, highlight slow tests to prevent runtime creep.
+[profile.default]
+status-level = "fail"
+final-status-level = "slow"
+# Two minutes, the limit for one calculation. At one minute a sound test was stopped when Python tests
+# and other sessions took the cores (vlab-serve, `a_scan_shows_the_phantom_for_every_template`, 28 December 2026).
+slow-timeout = { period = "15s", terminate-after = 8 }
+fail-fast = true
+
+[profile.ci]
+fail-fast = false
+status-level = "skip"
+final-status-level = "slow"
+slow-timeout = { period = "30s", terminate-after = 4 }

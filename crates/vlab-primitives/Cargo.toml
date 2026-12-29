@@ -1,0 +1,16 @@
+[package]
+name = "vlab-primitives"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Foundational MRI physics primitives: Bloch, MT, RF pulses, tissue tables, complex/linear algebra, and FFT"
+
+[lints]
+workspace = true
+
+[dependencies]
+csv.workspace = true
+serde.workspace = true
+serde_json.workspace = true

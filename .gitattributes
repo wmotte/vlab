@@ -1,0 +1,3 @@
+*.npz binary -delta
+*.gz binary -delta
+*.png binary -delta

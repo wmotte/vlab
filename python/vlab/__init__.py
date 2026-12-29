@@ -1,0 +1,115 @@
+"""Python interface to `vlab`: the virtual MRI scanner, physics solvers, and autodiff engine.
+
+Provides:
+- High-level wrappers around every `vlab` CLI solver (`check`, `pulse`, `signal`, `pdg`,
+  `compartment`, `cest`, `ihmt`, `trajectory`, `acquisition`, `image`, `mc_diffusion`, `mrs`,
+  `mre_*`, `biot_savart`, `grad`, `optimize`), accepting either JSON file paths or Python dicts.
+- Standalone zero-copy in-process NumPy FFI bindings in `vlab.ffi` (`pdg_seq`,
+  `biot_savart_loop_array`, `trajectory_encode`, `ptx_excite`, `ptx_eval`).
+"""
+
+from __future__ import annotations
+
+from . import ffi
+from ._autodiff import biot_savart, grad, optimize
+from ._cli import find_binary, json_arg, run_json
+from ._errors import (
+    VlabError,
+    VlabFfiError,
+    VlabFileError,
+    VlabRefusedError,
+    VlabTimeoutError,
+    VlabUnsettledError,
+    VlabUsageError,
+    vlab_error,
+)
+from ._mre import (
+    mre_extract,
+    mre_fit,
+    mre_invert,
+    mre_kmdev,
+    mre_meg,
+    mre_quality,
+    mre_regions,
+    mre_solve_2d,
+    mre_solve_3d,
+    mre_unwrap_2d,
+)
+from ._solvers import (
+    acquisition,
+    cest,
+    check,
+    cluster,
+    compartment,
+    confidence,
+    em_thermal,
+    ensemble,
+    flow,
+    fmri,
+    ihmt,
+    image,
+    kinetics,
+    mc_diffusion,
+    mrf,
+    mrs,
+    pdg,
+    pulse,
+    qsm,
+    seq_gen,
+    signal,
+    trajectory,
+    version,
+)
+from .ffi import find_library
+
+__all__ = [
+    "VlabError",
+    "VlabFfiError",
+    "VlabFileError",
+    "VlabRefusedError",
+    "VlabTimeoutError",
+    "VlabUnsettledError",
+    "VlabUsageError",
+    "acquisition",
+    "biot_savart",
+    "cest",
+    "check",
+    "cluster",
+    "compartment",
+    "confidence",
+    "em_thermal",
+    "ensemble",
+    "ffi",
+    "find_binary",
+    "find_library",
+    "flow",
+    "fmri",
+    "grad",
+    "ihmt",
+    "image",
+    "json_arg",
+    "kinetics",
+    "mc_diffusion",
+    "mre_extract",
+    "mre_fit",
+    "mre_invert",
+    "mre_kmdev",
+    "mre_meg",
+    "mre_quality",
+    "mre_regions",
+    "mre_solve_2d",
+    "mre_solve_3d",
+    "mre_unwrap_2d",
+    "mrf",
+    "mrs",
+    "optimize",
+    "pdg",
+    "pulse",
+    "qsm",
+    "run_json",
+    "seq_gen",
+    "signal",
+    "trajectory",
+    "version",
+    "vlab_error",
+]

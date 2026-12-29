@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>vlab Studio</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<header>
+  <strong class="brand">vlab Studio</strong>
+  <nav id="tabs" role="tablist">
+    <button role="tab" data-tab="sequence" aria-selected="true">Sequence</button>
+    <button role="tab" data-tab="scan" aria-selected="false">Scan</button>
+    <button role="tab" data-tab="signal" aria-selected="false">Signal</button>
+    <button role="tab" data-tab="fields" aria-selected="false">Fields and heating</button>
+    <button role="tab" data-tab="spectrum" aria-selected="false">Spectroscopy</button>
+    <button role="tab" data-tab="diffusion" aria-selected="false">Diffusion</button>
+  </nav>
+  <span id="health" class="quiet"></span>
+  <button id="theme" class="icon" title="Light or dark" aria-label="Light or dark">◐</button>
+</header>
+
+<main id="pane-sequence" class="pane editor">
+  <div class="toolbar">
+    <select id="new" aria-label="New sequence"><option value="">New from…</option></select>
+    <button id="open" title="Open a project or a Pulseq file (or drop it on this page)">Open…</button>
+    <button id="save" title="Save the project (Ctrl or ⌘ S)">Save</button>
+    <button id="export" title="Download the Pulseq 1.5 file">Export .seq</button>
+    <span class="gap"></span>
+    <button id="undo" class="icon" title="Undo (Ctrl or ⌘ Z)" aria-label="Undo">↶</button>
+    <button id="redo" class="icon" title="Redo (Ctrl or ⌘ Shift Z)" aria-label="Redo">↷</button>
+    <span class="gap"></span>
+    <input id="name" aria-label="Name of the sequence" spellcheck="false">
+    <span class="fill"></span>
+    <button id="source" title="Show the Pulseq file">View file</button>
+    <button id="run" class="primary">Run scan ▸</button>
+    <input id="file" type="file" accept=".seq,.json" hidden>
+  </div>
+  <div id="banner" role="status" hidden></div>
+
+  <aside class="left">
+    <section class="card tree-card">
+      <h2>Structure</h2>
+      <div id="palette" aria-label="Add a part"></div>
+      <div id="tree" tabindex="0" role="tree" aria-label="Blocks and loops"><div id="rows"></div></div>
+    </section>
+    <section class="card params-card">
+      <h2>Parameters <button id="add-param" class="icon" title="Add a parameter" aria-label="Add a parameter">+</button></h2>
+      <div id="params"></div>
+    </section>
+  </aside>
+
+  <section class="middle">
+    <div class="card diagram-card">
+      <div class="diagram-head">
+        <h2>Sequence diagram</h2>
+        <span id="hover" class="quiet"></span>
+        <span class="fill"></span>
+        <button id="fit-block" title="Zoom to the selected part">Selection</button>
+        <button id="fit-tr" title="Zoom to one repetition">One TR</button>
+        <button id="fit" title="Show the whole sequence">All</button>
+      </div>
+      <canvas id="overview" height="22" aria-label="Whole sequence with the visible part"></canvas>
+      <canvas id="diagram" aria-label="RF, gradients and readout against time"></canvas>
+    </div>
+    <div class="bottom">
+      <div class="card kspace-card">
+        <div class="diagram-head"><h2>k-space</h2><span class="fill"></span>
+          <select id="kplane" aria-label="Plane"><option value="0,1">kx, ky</option><option value="0,2">kx, kz</option><option value="1,2">ky, kz</option></select></div>
+        <canvas id="kspace" aria-label="Path through k-space"></canvas>
+      </div>
+      <div class="card checks-card">
+        <div class="diagram-head"><h2>Timing and limits</h2><span class="fill"></span>
+          <select id="scanner" aria-label="Scanner"><option value="7t">7T scanner</option><option value="3t">3T scanner</option><option value="7t-rat">7T rodent scanner</option><option value="custom">Own files…</option></select></div>
+        <div id="timing"></div>
+        <div id="limits"></div>
+      </div>
+    </div>
+  </section>
+
+  <aside class="right card">
+    <div id="inspector"></div>
+  </aside>
+</main>
+
+<main id="pane-scan" class="pane tool" hidden>
+  <form class="card" id="scan-form">
+    <h2>Virtual scan</h2>
+    <p class="quiet" id="scan-what"></p>
+    <label>Object <select name="phantom"><option value="brain-7t">Brain slice with 7T fields</option><option value="brain">Brain slice</option><option value="rat-brain">Rat brain slice, 7T</option><option value="shepp-logan">Shepp–Logan</option><option value="sphere">Water sphere</option></select></label>
+    <label>Receive coils <input name="coils" type="number" value="1" min="1" max="16"></label>
+    <label>Signal-to-noise ratio <input name="snr" type="number" value="0" min="0" step="any"><small>0 leaves out the noise</small></label>
+    <label>Points per voxel, in plane <input name="plane" type="number" value="1" min="1" max="8"></label>
+    <label>Points through the slice <input name="slice" type="number" value="33" min="1" max="128"></label>
+    <label class="check"><input name="whole" type="checkbox"> Average over the whole voxel</label>
+    <label class="check"><input name="bound" type="checkbox"> Include bound protons</label>
+    <label>Preparation cycles <input name="dummies" type="number" value="0" min="0" max="100"></label>
+    <button class="primary">Run scan ▸</button>
+    <p id="scan-status" role="status"></p>
+  </form>
+  <section class="results">
+    <div class="images">
+      <figure class="card"><figcaption>Magnitude</figcaption><canvas id="im-magnitude"></canvas></figure>
+      <figure class="card"><figcaption>Phase</figcaption><canvas id="im-phase"></canvas></figure>
+      <figure class="card"><figcaption>k-space, logarithmic</figcaption><canvas id="im-kspace"></canvas></figure>
+      <figure class="card"><figcaption>Water content</figcaption><canvas id="im-truth"></canvas></figure>
+    </div>
+    <div class="card" id="scan-out" hidden></div>
+  </section>
+</main>
+
+<main id="pane-signal" class="pane tool" hidden>
+  <form class="card" id="signal-form">
+    <h2>Signal of one tissue</h2>
+    <p class="quiet">Phase distribution graph of the sequence in the editor.</p>
+    <label>T1 <input name="t1_ms" type="number" value="1200" step="any"><i>ms</i></label>
+    <label>T2 <input name="t2_ms" type="number" value="80" step="any"><i>ms</i></label>
+    <label>Repetitions of the whole sequence <input name="cycles" type="number" value="1" min="1" max="200"></label>
+    <button class="primary">Calculate</button>
+  </form>
+  <section class="results"><div class="card"><h2>Magnitude per readout</h2><canvas id="signal-plot" class="plot"></canvas><div class="out" id="signal-out"></div></div></section>
+</main>
+
+<main id="pane-fields" class="pane tool" hidden>
+  <form class="card" id="fields-form">
+    <h2>Transmit field and heating</h2>
+    <p class="quiet">Maxwell equations and bio-heat in a sphere with the properties of brain.</p>
+    <label>Grid <input name="n" type="number" value="13" min="7" max="25"></label>
+    <label>Frequency <input name="freq_mhz" type="number" value="297.2" step="any"><i>MHz</i></label>
+    <label>SAR of the scan <input name="sar_w_kg" type="number" value="20" step="any"><i>W/kg</i></label>
+    <label>Duration <input name="duration_s" type="number" value="180" step="any"><i>s</i></label>
+    <button class="primary">Calculate</button>
+  </form>
+  <section class="results"><div class="images">
+    <figure class="card"><figcaption>B1+ in the central slice</figcaption><canvas id="im-b1"></canvas></figure>
+    <figure class="card"><figcaption>Temperature</figcaption><canvas id="im-temp"></canvas></figure></div>
+    <div class="card out" id="fields-out" hidden></div></section>
+</main>
+
+<main id="pane-spectrum" class="pane tool" hidden>
+  <form class="card" id="spectrum-form">
+    <h2>Spin-echo spectrum</h2>
+    <label>Metabolite <select name="metabolite"><option value="gaba">GABA</option><option value="lactate">Lactate</option><option value="glutamate">Glutamate</option><option value="naa">NAA</option><option value="creatine">Creatine</option><option value="choline">Choline</option></select></label>
+    <label>Field <input name="field_t" type="number" value="7" step="any"><i>T</i></label>
+    <label>Echo time <input name="te_ms" type="number" value="68" step="any"><i>ms</i></label>
+    <button class="primary">Calculate</button>
+  </form>
+  <section class="results"><div class="card"><h2>Magnitude spectrum</h2><canvas id="spectrum-plot" class="plot"></canvas><div class="out" id="spectrum-out"></div></div></section>
+</main>
+
+<main id="pane-diffusion" class="pane tool" hidden>
+  <form class="card" id="diffusion-form">
+    <h2>Random walks</h2>
+    <label>Substrate <select name="substrate"><option value="free">Free water</option><option value="sphere">Closed sphere, 3 µm radius</option><option value="undulating">Undulating axon</option></select></label>
+    <label>Gradient <input name="g_mt_m" type="number" value="80" step="any"><i>mT/m</i></label>
+    <label>Independent runs <input name="mc_repeats" type="number" value="8" min="1" max="64"></label>
+    <button class="primary">Calculate</button>
+  </form>
+  <section class="results"><div class="card out" id="diffusion-out">No result yet.</div></section>
+</main>
+
+<dialog id="file-view"><div class="diagram-head"><h2>Pulseq 1.5 file</h2><span class="fill"></span><button id="copy">Copy</button><button id="close-file">Close</button></div><pre id="file-text"></pre></dialog>
+<dialog id="own-hardware"><h2>Own coil and gradient files</h2>
+  <p class="quiet">Paste the JSON files that the command line takes. What you leave out is not assessed.</p>
+  <label>Coil <textarea id="own-coil" spellcheck="false"></textarea></label>
+  <label>Gradient system <textarea id="own-gradients" spellcheck="false"></textarea></label>
+  <p id="own-error" class="bad-text"></p>
+  <div class="toolbar"><span class="fill"></span><button id="own-cancel">Cancel</button><button id="own-apply" class="primary">Use</button></div></dialog>
+<script src="/diagram.js"></script>
+<script src="/editor.js"></script>
+<script src="/tools.js"></script>
+</body>
+</html>

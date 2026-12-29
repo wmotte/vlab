@@ -1,0 +1,23 @@
+{
+  "name": "Head insert 7T nonlinearity (assumption)",
+  "source": "assumption: typical 3rd-order cylindrical gradient nonlinearity for a compact head insert (~5% deviation at 10 cm radius) and a 2nd-order residual B0 term",
+  "gradient_axes": [
+    [
+      {"px": 3, "py": 0, "pz": 0, "coeff": -4.5},
+      {"px": 1, "py": 2, "pz": 0, "coeff": -4.5},
+      {"px": 1, "py": 0, "pz": 2, "coeff": -5.0}
+    ],
+    [
+      {"px": 2, "py": 1, "pz": 0, "coeff": -4.5},
+      {"px": 0, "py": 3, "pz": 0, "coeff": -4.5},
+      {"px": 0, "py": 1, "pz": 2, "coeff": -5.0}
+    ],
+    [
+      {"px": 0, "py": 0, "pz": 3, "coeff": -6.0},
+      {"px": 2, "py": 0, "pz": 1, "coeff": 9.0},
+      {"px": 0, "py": 2, "pz": 1, "coeff": 9.0}
+    ]
+  ],
+  "static_b0_hz": [],
+  "dynamic_b0": []
+}

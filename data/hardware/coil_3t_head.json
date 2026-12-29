@@ -1,0 +1,8 @@
+{
+  "name": "Clinical 3T transmit coil for the head (assumption)",
+  "source": "Nominal field strength 3.0 T; the head SAR conversion of 0.46 W/kg per µT² is an assumption based on B0^2 scaling from the 7T Nova coil (2.5 × (3/7)^2 ≈ 0.459, rounded up to 0.46 W/kg per µT², Visser 2010, 10.1002/mrm.22397); local 10g SAR of 1.6 W/kg per µT² is a cautious assumption (~3.5× head SAR). Do not use to clear a scan.",
+  "field_t": 3.0,
+  "sar_head_w_per_kg_per_ut2": 0.46,
+  "sar_local_10g_w_per_kg_per_ut2": 1.6,
+  "transmit_channels": 1
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Body gradient of the Utrecht 7T, with thresholds of a comparable coil",
+  "source": "Hardware: Achieva 7T, 40 mT/m and 200 T/m/s. Thresholds: GE BRM, a clinical body coil, from table 6 of Roemer (arXiv 2012.08694). y was measured in volunteers (SRmin 59.5 ± 7.5 T/m/s and ΔGmin 20.9 ± 4.2 mT/m, so a chronaxie of 351 µs). x and z were calculated there, with the 360 µs from IEC 60601-2-33. Assumption: these thresholds also hold for the Philips coil, for which no published value was found.",
+  "x": {"slew_min_t_per_m_per_s": 99.0, "chronaxie_us": 360.0, "gradient_mt_per_m": 40.0, "slew_t_per_m_per_s": 200.0},
+  "y": {"slew_min_t_per_m_per_s": 59.5, "chronaxie_us": 351.0, "gradient_mt_per_m": 40.0, "slew_t_per_m_per_s": 200.0},
+  "z": {"slew_min_t_per_m_per_s": 94.0, "chronaxie_us": 360.0, "gradient_mt_per_m": 40.0, "slew_t_per_m_per_s": 200.0}
+}

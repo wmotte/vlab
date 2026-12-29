@@ -1,0 +1,6 @@
+[deps]
+BlochSimulators = "2c9a3a5d-4a8d-4ca7-a6c9-04a38836deab"
+JSON = "682c06a0-de6a-54ab-a142-c8b1cf79cde6"
+KomaMRIBase = "d0bc0b20-b151-4d03-b2a4-6ca51751cb9c"
+KomaMRICore = "4baa4f4d-2ae9-40db-8331-a7d1080e3f4e"
+KomaMRIFiles = "fcf631a6-1c7e-4e88-9e64-b8888386d9dc"

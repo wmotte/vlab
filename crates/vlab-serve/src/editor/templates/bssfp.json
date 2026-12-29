@@ -1,0 +1,266 @@
+{
+ "format": 1,
+ "name": "Balanced steady-state free precession",
+ "field_t": 7.0,
+ "fov_mm": [
+  "fov",
+  "fov",
+  "slice"
+ ],
+ "matrix": [
+  "nx",
+  "ny"
+ ],
+ "params": [
+  {
+   "name": "fov",
+   "value": 220,
+   "unit": "mm",
+   "note": "Field of view"
+  },
+  {
+   "name": "nx",
+   "value": 64,
+   "unit": "",
+   "note": "Samples per readout"
+  },
+  {
+   "name": "ny",
+   "value": 64,
+   "unit": "",
+   "note": "Phase-encoding steps"
+  },
+  {
+   "name": "slice",
+   "value": 5,
+   "unit": "mm",
+   "note": "Slice thickness"
+  },
+  {
+   "name": "flip",
+   "value": 18,
+   "unit": "°",
+   "note": "Flip angle"
+  },
+  {
+   "name": "tr",
+   "value": 5,
+   "unit": "ms",
+   "note": "Repetition time"
+  },
+  {
+   "name": "t_ex",
+   "value": 1,
+   "unit": "ms",
+   "note": "Excitation pulse"
+  },
+  {
+   "name": "tbw",
+   "value": 3,
+   "unit": "",
+   "note": "Time-bandwidth product"
+  },
+  {
+   "name": "ramp",
+   "value": 200,
+   "unit": "µs",
+   "note": "Gradient ramps"
+  },
+  {
+   "name": "dwell",
+   "value": 20,
+   "unit": "µs",
+   "note": "Time per sample"
+  },
+  {
+   "name": "dummies",
+   "value": 200,
+   "unit": "",
+   "note": "Preparation cycles"
+  },
+  {
+   "name": "dk",
+   "value": "1000/fov",
+   "unit": "1/m",
+   "note": "Step in k-space"
+  },
+  {
+   "name": "a_sl",
+   "value": "1000*tbw/slice",
+   "unit": "1/m",
+   "note": "Plateau area of the slice gradient"
+  },
+  {
+   "name": "t_ro",
+   "value": "nx*dwell/1000",
+   "unit": "ms",
+   "note": "Readout"
+  },
+  {
+   "name": "t_w",
+   "value": "(tr - t_ex - t_ro - 8*ramp/1000 - 1)/2",
+   "unit": "ms",
+   "note": "Wait on either side of the readout"
+  }
+ ],
+ "items": [
+  {
+   "type": "block",
+   "name": "Half pulse",
+   "rf": {
+    "shape": "sinc",
+    "flip": "flip/2",
+    "duration": "t_ex",
+    "delay": "ramp",
+    "phase": 180,
+    "freq": 0,
+    "use": "e",
+    "tbw": "tbw",
+    "window": 0.46
+   },
+   "gz": {
+    "shape": "trapezoid",
+    "flat_area": "a_sl",
+    "rise": "ramp",
+    "flat": "t_ex*1000",
+    "fall": "ramp"
+   },
+   "id": 1
+  },
+  {
+   "type": "block",
+   "name": "Rephase",
+   "gz": {
+    "shape": "trapezoid",
+    "area": "2*(-a_sl/2*(1 + ramp/(1000*t_ex)))",
+    "rise": "ramp",
+    "flat": 500,
+    "fall": "ramp"
+   },
+   "id": 2
+  },
+  {
+   "type": "block",
+   "name": "Wait",
+   "duration": "tr/2 - t_ex - 4*ramp/1000 - 0.5",
+   "id": 3
+  },
+  {
+   "type": "loop",
+   "name": "Repetitions",
+   "var": "i",
+   "count": "dummies + ny",
+   "items": [
+    {
+     "type": "block",
+     "name": "Excite",
+     "rf": {
+      "shape": "sinc",
+      "flip": "flip",
+      "duration": "t_ex",
+      "delay": "ramp",
+      "phase": "mod(i, 2)*180",
+      "freq": 0,
+      "use": "e",
+      "tbw": "tbw",
+      "window": 0.46
+     },
+     "gz": {
+      "shape": "trapezoid",
+      "flat_area": "a_sl",
+      "rise": "ramp",
+      "flat": "t_ex*1000",
+      "fall": "ramp"
+     },
+     "id": 5
+    },
+    {
+     "type": "block",
+     "name": "Encode",
+     "gx": {
+      "shape": "trapezoid",
+      "area": "-0.5*nx*dk*(1 + ramp/(1000*t_ro))",
+      "rise": "ramp",
+      "flat": 500,
+      "fall": "ramp"
+     },
+     "gy": {
+      "shape": "trapezoid",
+      "area": "(i - dummies - ny/2)*dk",
+      "rise": "ramp",
+      "flat": 500,
+      "fall": "ramp",
+      "when": "i >= dummies"
+     },
+     "gz": {
+      "shape": "trapezoid",
+      "area": "-a_sl/2*(1 + ramp/(1000*t_ex))",
+      "rise": "ramp",
+      "flat": 500,
+      "fall": "ramp"
+     },
+     "id": 6
+    },
+    {
+     "type": "block",
+     "name": "Wait",
+     "duration": "t_w",
+     "id": 7
+    },
+    {
+     "type": "block",
+     "name": "Read",
+     "gx": {
+      "shape": "trapezoid",
+      "flat_area": "nx*dk",
+      "rise": "ramp",
+      "flat": "t_ro*1000",
+      "fall": "ramp"
+     },
+     "adc": {
+      "samples": "nx",
+      "dwell": "dwell",
+      "delay": "ramp - dwell/2",
+      "phase": "mod(i, 2)*180",
+      "when": "i >= dummies"
+     },
+     "id": 8
+    },
+    {
+     "type": "block",
+     "name": "Wait",
+     "duration": "t_w",
+     "id": 9
+    },
+    {
+     "type": "block",
+     "name": "Rewind",
+     "gx": {
+      "shape": "trapezoid",
+      "area": "-0.5*nx*dk*(1 + ramp/(1000*t_ro))",
+      "rise": "ramp",
+      "flat": 500,
+      "fall": "ramp"
+     },
+     "gy": {
+      "shape": "trapezoid",
+      "area": "-(i - dummies - ny/2)*dk",
+      "rise": "ramp",
+      "flat": 500,
+      "fall": "ramp",
+      "when": "i >= dummies"
+     },
+     "gz": {
+      "shape": "trapezoid",
+      "area": "-a_sl/2*(1 + ramp/(1000*t_ex))",
+      "rise": "ramp",
+      "flat": 500,
+      "fall": "ramp"
+     },
+     "id": 10
+    }
+   ],
+   "id": 4
+  }
+ ]
+}

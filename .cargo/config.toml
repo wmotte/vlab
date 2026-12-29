@@ -1,0 +1,20 @@
+# Portable Cargo configuration for fast builds on macOS Apple Silicon and Linux CI.
+
+[build]
+pipelining = true
+
+[net]
+git-fetch-with-cli = true
+
+[alias]
+# Fast incremental binary for day-to-day development (~5-10s on 1-function edits, no cdylib link).
+quick = "build --profile quick --locked -p vlab-cli --bin vlab"
+# Release binary only (skips libvlab cdylib when Python FFI is not needed).
+rel = "build --release --locked -p vlab-cli --bin vlab"
+# Library unit tests of every crate. The root package only re-exports the crates, so `-p vlab --lib` ran no
+# test at all and still said ok. With another choice of packages cargo
+# picks other features for shared packages and keeps a second build of each crate in `target/debug/incremental`.
+t = "test --locked --workspace --exclude vlab --lib"
+# Typecheck of the workspace without codegen. As clippy, because `cargo check` keeps its own copy of everything,
+# 47 folders and 0.36 GB beside those of the clippy that every check needs anyway.
+ck = "clippy --workspace --locked --all-targets"

@@ -1,0 +1,20 @@
+{
+  "name": "Parametric preclinical 7T GIRF (BGA-12S HP, assumption)",
+  "source": "Assumption for an actively shielded preclinical 7T gradient insert (ID 114 mm): higher low-pass bandwidth (35 kHz) and shorter group delay (2.5 us) than clinical body gradients, with small residual linear and B0 eddy currents.",
+  "raster_s": 1e-5,
+  "steady_state": false,
+  "model": "parametric",
+  "scale": [1.0, 1.0, 1.0],
+  "delay_s": [2.5e-6, 2.5e-6, 2.0e-6],
+  "lowpass_hz": [35000.0, 35000.0, 38000.0],
+  "eddy_linear": [
+    {"from_axis": 0, "to_axis": 0, "amplitude": 0.002, "tau_s": 0.002},
+    {"from_axis": 1, "to_axis": 1, "amplitude": 0.002, "tau_s": 0.002},
+    {"from_axis": 2, "to_axis": 2, "amplitude": 0.002, "tau_s": 0.002}
+  ],
+  "eddy_b0": [
+    {"from_axis": 0, "hz_per_t_per_m": 20.0, "tau_s": 0.005},
+    {"from_axis": 1, "hz_per_t_per_m": 20.0, "tau_s": 0.005},
+    {"from_axis": 2, "hz_per_t_per_m": 30.0, "tau_s": 0.005}
+  ]
+}

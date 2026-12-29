@@ -1,0 +1,43 @@
+sequence,program,off,none,setting
+spoiled gradient echo,vlab,0.0011808,,
+spoiled gradient echo,"KomaMRI, default",0.0052034,,
+spoiled gradient echo,"KomaMRI, fine",0.0048903,,
+spoiled gradient echo,"MRzero, default",0.074166,,
+spoiled gradient echo,"MRzero, best",1.6486e-05,,"4 parts, 10000 states"
+spoiled gradient echo,JEMRIS,0.0048756,,
+balanced SSFP,vlab,0.0017137,,
+balanced SSFP,"KomaMRI, default",0.0024516,,
+balanced SSFP,"KomaMRI, fine",0.0025606,,
+balanced SSFP,"MRzero, default",0.043032,,
+balanced SSFP,"MRzero, best",0.018735,,"4 parts, 1000 states"
+balanced SSFP,JEMRIS,0.0024665,,
+spin echo,vlab,0,,
+spin echo,"KomaMRI, default",0.002389,,
+spin echo,"KomaMRI, fine",0,,
+spin echo,"MRzero, default",0.11354,,
+spin echo,"MRzero, best",0,,"16 parts, 1000 states"
+spin echo,JEMRIS,0.00018948,,
+turbo spin echo,vlab,0,,
+turbo spin echo,"KomaMRI, default",0.0087539,,
+turbo spin echo,"KomaMRI, fine",0.0087345,,
+turbo spin echo,"MRzero, default",0.11566,,
+turbo spin echo,"MRzero, best",0.0085517,,"16 parts, 1000 states"
+turbo spin echo,JEMRIS,0.0087411,,
+stimulated echo,vlab,0.00028105,,
+stimulated echo,"KomaMRI, default",0.0011504,,
+stimulated echo,"KomaMRI, fine",0.0011389,,
+stimulated echo,"MRzero, default",0.023575,,
+stimulated echo,"MRzero, best",0,,"4 parts, 10000 states"
+stimulated echo,JEMRIS,0.0011459,,
+echo planar,vlab,0.0018521,,
+echo planar,"KomaMRI, default",0.0024817,,
+echo planar,"KomaMRI, fine",0.0021278,,
+echo planar,"MRzero, default",0.00033019,,
+echo planar,"MRzero, best",2.3752e-08,,"16 parts, 1000 states"
+echo planar,JEMRIS,0.00208,,
+MP2RAGE,vlab,0.0011788,,
+MP2RAGE,"KomaMRI, default",0.01023,,
+MP2RAGE,"KomaMRI, fine",0.00976,,
+MP2RAGE,"MRzero, default",10.931,,
+MP2RAGE,"MRzero, best",0.60778,,"16 parts, 1000 states"
+MP2RAGE,JEMRIS,0.0099168,,

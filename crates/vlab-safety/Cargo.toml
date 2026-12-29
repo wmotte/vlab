@@ -1,0 +1,18 @@
+[package]
+name = "vlab-safety"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Design screening of a sequence: SAR, gradients, nerve stimulation and hardware limits"
+
+[lints]
+workspace = true
+
+[dependencies]
+rayon.workspace = true
+serde.workspace = true
+vlab-hardware.workspace = true
+vlab-primitives.workspace = true
+vlab-pulseq.workspace = true

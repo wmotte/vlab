@@ -1,0 +1,30 @@
+[package]
+name = "vlab-cli"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Command-line interface (vlab) for the virtual MR laboratory"
+
+[[bin]]
+name = "vlab"
+path = "src/main.rs"
+
+[lints]
+workspace = true
+
+[features]
+default = []
+metal = ["vlab/metal", "vlab-serve/metal"]
+mpi = ["vlab-serve/mpi"]
+
+[dependencies]
+clap.workspace = true
+rayon.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+tempfile.workspace = true
+vlab.workspace = true
+vlab-serve.workspace = true

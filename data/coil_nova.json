@@ -1,0 +1,6 @@
+{
+  "name": "Nova head coil at 7T, one transmit channel",
+  "source": "Calculated back from the SAR that the Utrecht scanner reported for the FLAIR of Visser 2010 (10.1002/mrm.22397): 1.8 to 2.5 W/kg per µT². The highest value holds until clinical physics provides one.",
+  "sar_head_w_per_kg_per_ut2": 2.5,
+  "transmit_channels": 1
+}

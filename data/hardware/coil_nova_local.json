@@ -1,0 +1,7 @@
+{
+  "name": "Nova head coil at 7T, one transmit channel with local 10g SAR (assumption)",
+  "source": "Head SAR 2.5 W/kg per µT² from Visser 2010 (10.1002/mrm.22397); local 10g SAR of 9.5 W/kg per µT² is a cautious assumption from 2.5 × 3.8 (ratio local/mean 3.8 for the Nova coil in Van Lier 2012, 10.1002/jmri.22878).",
+  "sar_head_w_per_kg_per_ut2": 2.5,
+  "sar_local_10g_w_per_kg_per_ut2": 9.5,
+  "transmit_channels": 1
+}

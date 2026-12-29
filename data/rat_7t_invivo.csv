@@ -1,0 +1,82 @@
+tissue,parameter,value,low,high,unit,evidence,lit_parameter,lit_tissue,source,note
+GM,m0,0.81,0.78,0.84,fraction,assumed,,,assumption,Water content of rat neocortex relative to CSF = 1
+GM,t1,1750,1600,1900,ms,assumed,T1,GM,10.3389/fninf.2020.00022;10.1002/mrm.26722,Typical 7T in vivo range for rat cortex (Deruelle 2020; Behroozi 2018)
+GM,t2,41.8,38.0,48.0,ms,measured,T2,GM,10.1002/mrm.1910390216,Measured in vivo in rat cortex at 7T (Cremillieux 1998: 41.8 ms)
+GM,t2star,28.0,22.0,34.0,ms,assumed,T2star,GM,assumption,Intrinsic T2* without macroscopic B0 gradient
+GM,bound_fraction,0.063,0.055,0.071,fraction,measured,MT_bound_fraction,GM,10.1016/j.neuroimage.2010.10.065,Underhill 2011 Table 1 (rat cortical GM: 6.3 +/- 0.2%)
+GM,k_bound_to_water,41.2,33.0,49.0,1/s,derived,MT_k_bound_to_water,GM,10.1016/j.neuroimage.2010.10.065,"k_bw = k*(1-f)/f from Underhill 2011 Table 1 (k = 2.77 1/s, f = 0.063)"
+GM,r1_water,0.478596,0.430737,0.526456,1/s,derived,R1_water_pool,GM,10.3389/fninf.2020.00022;10.1002/mrm.26722,Derived so that the slow eigenvalue of the two-pool model exactly equals T1
+GM,r1_bound,2.0,1.6,2.4,1/s,assumed,R1_bound,GM,assumption,Fixed relaxation rate of the bound pool as in the 7T two-pool model
+GM,t2_bound,0.07,0.01,0.1,ms,assumed,T2_bound,GM,assumption,"Effective Lorentzian line for vlab signal (super-Lorentzian: ~0.010 ms in Underhill 2011, 10.1016/j.neuroimage.2010.10.065)"
+WM,m0,0.71,0.67,0.75,fraction,assumed,,,assumption,Water content of corpus callosum and white matter
+WM,t1,1450,1300,1600,ms,assumed,T1,WM,10.3389/fninf.2020.00022;10.1002/mrm.26722,Shorter T1 in myelinated white matter at 7T
+WM,t2,36.0,32.0,42.0,ms,assumed,T2,WM,10.1002/jmri.25378,Typical 7T in vivo rat white-matter T2 (shorter than cortex)
+WM,t2star,22.0,18.0,28.0,ms,assumed,T2star,WM,assumption,Shorter T2* from myelin susceptibility
+WM,bound_fraction,0.139,0.125,0.153,fraction,measured,MT_bound_fraction,WM,10.1016/j.neuroimage.2010.10.065,Underhill 2011 Table 1 (rat corpus callosum: 13.9 +/- 0.5%)
+WM,k_bound_to_water,20.94,15.0,27.0,1/s,derived,MT_k_bound_to_water,WM,10.1016/j.neuroimage.2010.10.065,"k_bw = k*(1-f)/f from Underhill 2011 Table 1 (k = 3.38 1/s, f = 0.139)"
+WM,r1_water,0.490571,0.441514,0.539628,1/s,derived,R1_water_pool,WM,10.3389/fninf.2020.00022;10.1002/mrm.26722,Derived so that the slow eigenvalue of the two-pool model exactly equals T1
+WM,r1_bound,2.0,1.6,2.4,1/s,assumed,R1_bound,WM,assumption,Fixed relaxation rate of the bound pool as in the 7T two-pool model
+WM,t2_bound,0.07,0.01,0.1,ms,assumed,T2_bound,WM,assumption,"Effective Lorentzian line for vlab signal (super-Lorentzian: ~0.010 ms in Underhill 2011, 10.1016/j.neuroimage.2010.10.065)"
+STR,m0,0.79,0.76,0.82,fraction,assumed,,,assumption,Water content of striatum (caudate-putamen)
+STR,t1,1650,1500,1800,ms,assumed,T1,STR,10.3389/fninf.2020.00022,7T in vivo rat striatum (between cortex and white matter)
+STR,t2,41.0,37.0,46.0,ms,assumed,T2,STR,10.1002/jmri.25378,7T in vivo rat striatum
+STR,t2star,26.0,21.0,31.0,ms,assumed,T2star,STR,assumption,Assumption at 7T
+STR,bound_fraction,0.07,0.062,0.078,fraction,measured,MT_bound_fraction,STR,10.1016/j.neuroimage.2010.10.065,Underhill 2011 Table 1 (rat caudate/putamen: 7.0 +/- 0.2%)
+STR,k_bound_to_water,31.09,24.0,38.0,1/s,derived,MT_k_bound_to_water,STR,10.1016/j.neuroimage.2010.10.065,"k_bw = k*(1-f)/f from Underhill 2011 Table 1 (k = 2.34 1/s, f = 0.070)"
+STR,r1_water,0.505643,0.455078,0.556207,1/s,derived,R1_water_pool,STR,10.3389/fninf.2020.00022,Derived so that the slow eigenvalue of the two-pool model exactly equals T1
+STR,r1_bound,2.0,1.6,2.4,1/s,assumed,R1_bound,STR,assumption,Fixed relaxation rate of the bound pool as in the 7T two-pool model
+STR,t2_bound,0.07,0.01,0.1,ms,assumed,T2_bound,STR,assumption,"Effective Lorentzian line for vlab signal (super-Lorentzian: ~0.010 ms in Underhill 2011, 10.1016/j.neuroimage.2010.10.065)"
+HIP,m0,0.82,0.79,0.85,fraction,assumed,,,assumption,Water content of hippocampus
+HIP,t1,1820,1680,1960,ms,assumed,T1,HIP,10.3389/fninf.2020.00022;10.1002/mrm.26722,Slightly longer T1 than neocortex at 7T
+HIP,t2,47.9,43.0,53.0,ms,measured,T2,HIP,10.1002/mrm.1910390216,Measured in vivo in rat hippocampus at 7T (Cremillieux 1998: 47.9 ms)
+HIP,t2star,31.0,25.0,37.0,ms,assumed,T2star,HIP,assumption,Intrinsic T2* without macroscopic B0 gradient
+HIP,bound_fraction,0.06,0.05,0.07,fraction,assumed,MT_bound_fraction,HIP,10.1016/j.neuroimage.2010.10.065,Assumption close to cortical GM (Underhill 2011)
+HIP,k_bound_to_water,38.0,28.0,48.0,1/s,assumed,MT_k_bound_to_water,HIP,assumption,Assumption near cortical GM
+HIP,r1_water,0.460267,0.41424,0.506293,1/s,derived,R1_water_pool,HIP,10.3389/fninf.2020.00022;10.1002/mrm.26722,Derived so that the slow eigenvalue of the two-pool model exactly equals T1
+HIP,r1_bound,2.0,1.6,2.4,1/s,assumed,R1_bound,HIP,assumption,Fixed relaxation rate of the bound pool as in the 7T two-pool model
+HIP,t2_bound,0.07,0.01,0.1,ms,assumed,T2_bound,HIP,assumption,"Effective Lorentzian line for vlab signal (super-Lorentzian: ~0.010 ms in Underhill 2011, 10.1016/j.neuroimage.2010.10.065)"
+THAL,m0,0.78,0.75,0.81,fraction,assumed,,,assumption,Water content of thalamus
+THAL,t1,1580,1450,1720,ms,assumed,T1,THAL,10.3389/fninf.2020.00022,7T in vivo rat thalamus
+THAL,t2,39.0,35.0,44.0,ms,assumed,T2,THAL,10.1002/jmri.25378,7T in vivo rat thalamus
+THAL,t2star,25.0,20.0,30.0,ms,assumed,T2star,THAL,assumption,Assumption at 7T
+THAL,bound_fraction,0.066,0.056,0.076,fraction,measured,MT_bound_fraction,THAL,10.1016/j.neuroimage.2010.10.065,Underhill 2011 Table 1 (rat thalamus: 6.6 +/- 0.3%)
+THAL,k_bound_to_water,53.35,35.0,72.0,1/s,derived,MT_k_bound_to_water,THAL,10.1016/j.neuroimage.2010.10.065,"k_bw = k*(1-f)/f from Underhill 2011 Table 1 (k = 3.77 1/s, f = 0.066)"
+THAL,r1_water,0.538721,0.484849,0.592593,1/s,derived,R1_water_pool,THAL,10.3389/fninf.2020.00022,Derived so that the slow eigenvalue of the two-pool model exactly equals T1
+THAL,r1_bound,2.0,1.6,2.4,1/s,assumed,R1_bound,THAL,assumption,Fixed relaxation rate of the bound pool as in the 7T two-pool model
+THAL,t2_bound,0.07,0.01,0.1,ms,assumed,T2_bound,THAL,assumption,"Effective Lorentzian line for vlab signal (super-Lorentzian: ~0.010 ms in Underhill 2011, 10.1016/j.neuroimage.2010.10.065)"
+DGM,m0,0.76,0.73,0.79,fraction,assumed,,,assumption,"Water content of deep nuclei (globus pallidus, substantia nigra, colliculi)"
+DGM,t1,1500,1350,1650,ms,assumed,T1,DGM,assumption,Shorter T1 in deep nuclei with more iron/myelin
+DGM,t2,35.0,30.0,40.0,ms,assumed,T2,DGM,assumption,Shorter T2 from iron and fibres of passage
+DGM,t2star,20.0,15.0,26.0,ms,assumed,T2star,DGM,assumption,Shorter T2* from raised iron content
+DGM,bound_fraction,0.073,0.065,0.081,fraction,measured,MT_bound_fraction,DGM,10.1016/j.neuroimage.2010.10.065,Underhill 2011 Table 1 (rat superior colliculus: 7.3 +/- 0.1%)
+DGM,k_bound_to_water,46.48,35.0,58.0,1/s,derived,MT_k_bound_to_water,DGM,10.1016/j.neuroimage.2010.10.065,"k_bw = k*(1-f)/f from Underhill 2011 Table 1 (k = 3.66 1/s, f = 0.073)"
+DGM,r1_water,0.564596,0.508137,0.621056,1/s,derived,R1_water_pool,DGM,assumption,Derived so that the slow eigenvalue of the two-pool model exactly equals T1
+DGM,r1_bound,2.0,1.6,2.4,1/s,assumed,R1_bound,DGM,assumption,Fixed relaxation rate of the bound pool as in the 7T two-pool model
+DGM,t2_bound,0.07,0.01,0.1,ms,assumed,T2_bound,DGM,assumption,"Effective Lorentzian line for vlab signal (super-Lorentzian: ~0.010 ms in Underhill 2011, 10.1016/j.neuroimage.2010.10.065)"
+CBL,m0,0.8,0.77,0.83,fraction,assumed,,,assumption,Water content of cerebellum
+CBL,t1,1700,1550,1850,ms,assumed,T1,CBL,10.3389/fninf.2020.00022,7T in vivo rat cerebellum
+CBL,t2,43.0,38.0,48.0,ms,assumed,T2,CBL,10.1002/jmri.25378,7T in vivo rat cerebellum
+CBL,t2star,27.0,22.0,32.0,ms,assumed,T2star,CBL,assumption,Assumption at 7T
+CBL,bound_fraction,0.057,0.05,0.064,fraction,measured,MT_bound_fraction,CBL,10.1016/j.neuroimage.2010.10.065,Underhill 2011 Table 1 (rat cerebellar GM: 5.7 +/- 0.1%)
+CBL,k_bound_to_water,35.9,25.0,47.0,1/s,derived,MT_k_bound_to_water,CBL,10.1016/j.neuroimage.2010.10.065,"k_bw = k*(1-f)/f from Underhill 2011 Table 1 (k = 2.17 1/s, f = 0.057)"
+CBL,r1_water,0.506129,0.455516,0.556742,1/s,derived,R1_water_pool,CBL,10.3389/fninf.2020.00022,Derived so that the slow eigenvalue of the two-pool model exactly equals T1
+CBL,r1_bound,2.0,1.6,2.4,1/s,assumed,R1_bound,CBL,assumption,Fixed relaxation rate of the bound pool as in the 7T two-pool model
+CBL,t2_bound,0.07,0.01,0.1,ms,assumed,T2_bound,CBL,assumption,"Effective Lorentzian line for vlab signal (super-Lorentzian: ~0.010 ms in Underhill 2011, 10.1016/j.neuroimage.2010.10.065)"
+BSTEM,m0,0.74,0.7,0.78,fraction,assumed,,,assumption,Water content of brainstem and spinal cord (mixed grey/white)
+BSTEM,t1,1520,1380,1660,ms,assumed,T1,BSTEM,10.3389/fninf.2020.00022,7T in vivo rat brainstem
+BSTEM,t2,38.0,34.0,43.0,ms,assumed,T2,BSTEM,10.1002/jmri.25378,7T in vivo rat brainstem
+BSTEM,t2star,23.0,18.0,28.0,ms,assumed,T2star,BSTEM,assumption,Assumption at 7T
+BSTEM,bound_fraction,0.113,0.1,0.126,fraction,measured,MT_bound_fraction,BSTEM,10.1016/j.neuroimage.2010.10.065,Underhill 2011 Table 1 (ventral hippocampal commissure as a mixed white-matter tract: 11.3%)
+BSTEM,k_bound_to_water,21.27,16.0,27.0,1/s,derived,MT_k_bound_to_water,BSTEM,10.1016/j.neuroimage.2010.10.065,"k_bw = k*(1-f)/f from Underhill 2011 Table 1 (k = 2.71 1/s, f = 0.113)"
+BSTEM,r1_water,0.497064,0.447358,0.546771,1/s,derived,R1_water_pool,BSTEM,10.3389/fninf.2020.00022,Derived so that the slow eigenvalue of the two-pool model exactly equals T1
+BSTEM,r1_bound,2.0,1.6,2.4,1/s,assumed,R1_bound,BSTEM,assumption,Fixed relaxation rate of the bound pool as in the 7T two-pool model
+BSTEM,t2_bound,0.07,0.01,0.1,ms,assumed,T2_bound,BSTEM,assumption,"Effective Lorentzian line for vlab signal (super-Lorentzian: ~0.010 ms in Underhill 2011, 10.1016/j.neuroimage.2010.10.065)"
+CSF,m0,1.0,1.0,1.0,fraction,assumed,,,definition,Choice of scale: CSF is 1.0
+CSF,t1,4000,3600,4500,ms,assumed,T1,CSF,assumption,Free CSF at 37 C at 7T
+CSF,t2,140.0,90.0,500.0,ms,assumed,T2,CSF,assumption,Effective T2 of CSF in small ventricles
+CSF,t2star,90.0,50.0,140.0,ms,assumed,T2star,CSF,assumption,Shorter than T2
+CSF,bound_fraction,0.0,0.0,0.0,fraction,assumed,MT_bound_fraction,CSF,definition,No bound pool in CSF
+CSF,k_bound_to_water,0.0,0.0,0.0,1/s,assumed,MT_k_bound_to_water,CSF,definition,No exchange
+CSF,r1_water,0.25,0.225,0.275,1/s,derived,R1_water_pool,CSF,assumption,Derived so that the slow eigenvalue of the two-pool model exactly equals T1
+CSF,r1_bound,0.25,0.2,0.3,1/s,assumed,R1_bound,CSF,assumption,Fixed relaxation rate of the bound pool as in the 7T two-pool model
+CSF,t2_bound,0.07,0.01,0.1,ms,assumed,T2_bound,CSF,assumption,"Effective Lorentzian line for vlab signal (super-Lorentzian: ~0.010 ms in Underhill 2011, 10.1016/j.neuroimage.2010.10.065)"

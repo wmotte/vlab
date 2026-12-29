@@ -1,0 +1,10 @@
+parameter,unit,domain
+m0,fraction,positive
+t1,ms,positive
+t2,ms,positive
+t2star,ms,positive
+bound_fraction,fraction,share
+k_bound_to_water,1/s,nonnegative
+r1_water,1/s,positive
+r1_bound,1/s,positive
+t2_bound,ms,positive

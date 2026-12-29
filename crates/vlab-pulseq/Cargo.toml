@@ -1,0 +1,15 @@
+[package]
+name = "vlab-pulseq"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Pulseq files: parser, sequence model and echo moments"
+
+[lints]
+workspace = true
+
+[dependencies]
+md-5.workspace = true
+vlab-primitives.workspace = true

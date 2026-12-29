@@ -1,0 +1,325 @@
+preset,compartment,kind,parameter,value,low,high,unit,evidence,source,note
+glymphatic,parenchyma,water,fraction,0.972,0.94,0.985,fraction,derived,10.1016/j.neuroimage.2020.116978,1 minus perivascular fluid (0.008) and microvascular blood (0.020)
+glymphatic,parenchyma,water,t1,1292,1126,1394,ms,derived,10.1016/j.neuroimage.2015.12.032,White matter slow T1 at 7T; see data/brain_7t.csv
+glymphatic,parenchyma,water,t2,46,44,75,ms,measured,10.1002/mrm.10433,White matter at 7T
+glymphatic,parenchyma,water,t2star,26.8,25.6,32.0,ms,measured,10.1016/j.mri.2007.02.014,White matter at 7T
+glymphatic,parenchyma,water,d_par,1.2,0.9,1.5,um2/ms,assumed,10.1016/j.neuroimage.2014.10.011,Diffusion along white-matter tracts
+glymphatic,parenchyma,water,d_perp,0.5,0.3,0.7,um2/ms,assumed,10.1016/j.neuroimage.2014.10.011,Diffusion across white-matter tracts
+glymphatic,parenchyma,bound,bound_fraction,0.268,0.242,0.294,fraction,measured,10.1016/j.neuroimage.2015.12.032,Bound proton fraction in white matter at 7T
+glymphatic,parenchyma,bound,k_bound_to_water,5.58,4.5,6.7,1/s,measured,10.1016/j.neuroimage.2015.12.032,Exchange from bound to water in white matter at 7T
+glymphatic,parenchyma,bound,r1_water,0.406,0.370,0.442,1/s,measured,10.1016/j.neuroimage.2015.12.032,Intrinsic R1 of free water in white matter at 7T
+glymphatic,parenchyma,bound,r1_bound,2.0,1.67,2.3,1/s,assumed,10.1016/j.neuroimage.2015.12.032,R1 of the bound pool
+glymphatic,parenchyma,bound,t2_bound,0.070,0.060,0.100,ms,assumed,10.1016/j.neuroimage.2015.12.032,Lorentzian T2 of the bound pool
+glymphatic,perivascular,water,fraction,0.008,0.0038,0.0118,fraction,measured,10.1016/j.neuroimage.2020.116978,"Apparent volume fraction in white matter at 7T (Zong 2020, n=22)"
+glymphatic,perivascular,water,t1,3500,3340,4699,ms,assumed,10.1016/j.neuroimage.2020.116978,"Assumed by Zong 2020 for PVS at 7T; upper bound free CSF (4425-4699 ms, Rooney 2007)"
+glymphatic,perivascular,water,t2,600,141,2000,ms,assumed,10.1016/j.neuroimage.2020.116978,Assumed by Zong 2020 for 3D TSE at 7T; range from short-TCP CSF (141 ms) to free CSF (2000 ms)
+glymphatic,perivascular,water,t2star,100,50,141,ms,assumed,assumption,As CSF in data/brain_7t.csv; no direct PVS measurement found
+glymphatic,perivascular,water,d_par,28.1,18.8,37.5,um2/ms,derived,10.1038/s41593-025-02073-3,Chosen so that the mean eigenvalue (d_par + 2*d_perp)/3 exactly equals the measured 15 +- 5 um2/ms at d_perp/d_par = 0.3 (FA = 0.64)
+glymphatic,perivascular,water,d_perp,8.4,3.8,15.0,um2/ms,derived,10.1038/s41593-025-02073-3,0.3 times d_par (FA = 0.64; measured FA in SAS-MCA is 0.73 +- 0.04 in controls)
+glymphatic,perivascular,water,cardiac_mod,0.028,0.021,0.035,fraction,measured,10.1038/s41593-025-02073-3,Swing of the mobility over the heartbeat around penetrating vessels at 7T (2.8 +- 0.7%; BG PVS 2.5 +- 0.5%)
+glymphatic,perivascular,water,resp_mod,0.026,0.020,0.032,fraction,measured,10.1038/s41593-025-02073-3,Swing of the mobility over the breathing cycle around penetrating vessels at 7T (2.6 +- 0.6%; BG PVS 2.4 +- 0.7%)
+glymphatic,blood,water,fraction,0.020,0.015,0.050,fraction,measured,10.1002/mrm.10433,Capillary blood volume at 7T (Yacoub 2003: 1.5-2%); total blood volume up to 5% (Dickie 2020)
+glymphatic,blood,water,t1,2171,1900,2587,ms,measured,10.1002/mrm.24547,"Arterial blood at 7T (2171 ms, Hct 0.42) to venous sagittal sinus (2587 +- 283 ms, Rooney 2007)"
+glymphatic,blood,water,t2,49,20,68,ms,derived,10.1002/mrm.24868,"Mid-capillary (Y=82%, Hct=0.42, tau_CPMG=5 ms) from Krishnamurthy 2013 table 1; range from venous (20 ms, in vivo 25 +- 4.8 ms) to arterial (68 ms)"
+glymphatic,blood,water,t2star,20,7.4,32.0,ms,derived,10.1007/s10334-007-0101-3,"Between venous (7.4 +- 1.4 ms, Koopmans 2008) and arterial (32 ms, 10.1002/nbm.3306)"
+glymphatic,blood,water,d_iso,15.0,10.0,30.0,um2/ms,assumed,10.1002/mrm.27632,Capillary IVIM pseudo-diffusion (~100x larger than tissue according to Shao 2018)
+glymphatic,blood,water,velocity,6.3,4.4,8.2,mm/s,measured,10.1002/nbm.3306,Velocity in white-matter arteries at 7T
+glymphatic,blood,water,cardiac_mod,0.14,0.05,0.30,fraction,assumed,assumption,Pulsatile modulation of the perfusion velocity in white-matter arteries by the heartbeat
+bbb_gm,tissue,water,fraction,0.980,0.950,0.985,fraction,derived,10.1002/mrm.10433,1 minus capillary blood volume (0.020; total blood volume up to 0.050 in Dickie 2020 table 3)
+bbb_gm,tissue,water,t1,2033,1920,2163,ms,derived,10.1016/j.neuroimage.2020.116700,Cortex slow T1 at 7T
+bbb_gm,tissue,water,t2,55,50,70,ms,measured,10.1002/mrm.10433,Cortex T2 at 7T
+bbb_gm,tissue,water,t2star,33.2,31.9,34.5,ms,measured,10.1016/j.mri.2007.02.014,Cortex T2* at 7T
+bbb_gm,tissue,water,d_iso,0.83,0.75,0.95,um2/ms,measured,10.1016/j.neuroimage.2014.10.011,Isotropic diffusion in cortex
+bbb_gm,tissue,bound,bound_fraction,0.096,0.080,0.112,fraction,measured,10.1016/j.neuroimage.2020.116700,Bound proton fraction in cortex at 7T
+bbb_gm,tissue,bound,k_bound_to_water,7.396,4.9,9.9,1/s,derived,10.1016/j.neuroimage.2020.116700,Exchange from bound to water in cortex at 7T
+bbb_gm,tissue,bound,r1_water,0.37,0.35,0.39,1/s,measured,10.1016/j.neuroimage.2020.116700,Intrinsic R1 of free water in cortex at 7T
+bbb_gm,tissue,bound,r1_bound,1.85,1.67,2.03,1/s,assumed,10.1016/j.neuroimage.2020.116700,R1 of the bound pool
+bbb_gm,tissue,bound,t2_bound,0.070,0.060,0.100,ms,assumed,10.1016/j.neuroimage.2015.12.032,Lorentzian T2 of the bound pool
+bbb_gm,blood,water,fraction,0.020,0.015,0.050,fraction,measured,10.1002/mrm.10433,Capillary blood volume in cortex at 7T (Yacoub 2003: 1.5-2%; total vb=0.05 in Dickie 2020)
+bbb_gm,blood,water,t1,2171,1900,2587,ms,measured,10.1002/mrm.24547,"Arterial (2171 ms) to venous (2587 +- 283 ms, Rooney 2007) at 7T"
+bbb_gm,blood,water,t2,49,20,68,ms,derived,10.1002/mrm.24868,"Mid-capillary (Y=82%, Hct=0.42, tau_CPMG=5 ms) from Krishnamurthy 2013 table 1; range from venous (20 ms, in vivo 25 ms) to arterial (68 ms)"
+bbb_gm,blood,water,t2star,20,7.4,32.0,ms,derived,10.1007/s10334-007-0101-3,"Between venous (7.4 ms, Koopmans 2008) and arterial (32 ms, 10.1002/nbm.3306)"
+bbb_gm,blood,water,d_iso,15.0,10.0,30.0,um2/ms,assumed,10.1002/mrm.27632,Capillary IVIM pseudo-diffusion (Shao 2018 separates capillary from tissue at b=50 s/mm2)
+bbb_gm,blood,water,velocity,1.0,0.5,3.0,mm/s,assumed,assumption,Capillary flow velocity
+bbb_gm,blood,water,cardiac_mod,0.14,0.05,0.30,fraction,assumed,assumption,Pulsatile modulation of the microvascular flow velocity in cortex by the heartbeat
+bbb_gm,blood_to_tissue,exchange,k_exchange,2.65,1.51,3.50,1/s,measured,10.1016/j.pnmrs.2019.09.002,Meta-analysis of healthy cortex (Dickie 2020 table 4: mean 159 min^-1 with standard error 14 over n=7 studies); older at-risk group Shao 2018: 109.6 +- 18.9 min^-1 (1.83 s^-1)
+bbb_wm,tissue,water,fraction,0.985,0.970,0.992,fraction,derived,10.1016/j.pnmrs.2019.09.002,1 minus white-matter blood volume (0.015; Dickie 2020 table 3 uses vb=0.030 for total WM blood)
+bbb_wm,tissue,water,t1,1292,1126,1394,ms,derived,10.1016/j.neuroimage.2015.12.032,White matter slow T1 at 7T
+bbb_wm,tissue,water,t2,46,44,75,ms,measured,10.1002/mrm.10433,White matter T2 at 7T
+bbb_wm,tissue,water,t2star,26.8,25.6,32.0,ms,measured,10.1016/j.mri.2007.02.014,White matter T2* at 7T
+bbb_wm,tissue,water,d_iso,0.75,0.60,0.90,um2/ms,assumed,10.1016/j.neuroimage.2014.10.011,Mean diffusion in white matter
+bbb_wm,tissue,bound,bound_fraction,0.268,0.242,0.294,fraction,measured,10.1016/j.neuroimage.2015.12.032,Bound proton fraction in white matter at 7T
+bbb_wm,tissue,bound,k_bound_to_water,5.58,4.5,6.7,1/s,measured,10.1016/j.neuroimage.2015.12.032,Exchange from bound to water in white matter at 7T
+bbb_wm,tissue,bound,r1_water,0.406,0.370,0.442,1/s,measured,10.1016/j.neuroimage.2015.12.032,Intrinsic R1 of free water in white matter at 7T
+bbb_wm,tissue,bound,r1_bound,2.0,1.67,2.3,1/s,assumed,10.1016/j.neuroimage.2015.12.032,R1 of the bound pool
+bbb_wm,tissue,bound,t2_bound,0.070,0.060,0.100,ms,assumed,10.1016/j.neuroimage.2015.12.032,Lorentzian T2 of the bound pool
+bbb_wm,blood,water,fraction,0.015,0.008,0.030,fraction,assumed,10.1016/j.pnmrs.2019.09.002,Capillary blood volume in white matter; Dickie 2020 uses total vb=0.030
+bbb_wm,blood,water,t1,2171,1900,2587,ms,measured,10.1002/mrm.24547,Blood T1 at 7T
+bbb_wm,blood,water,t2,49,20,68,ms,derived,10.1002/mrm.24868,Mid-capillary blood T2 at 7T (Krishnamurthy 2013 table 1)
+bbb_wm,blood,water,t2star,20,7.4,32.0,ms,derived,10.1007/s10334-007-0101-3,Capillary blood T2* at 7T
+bbb_wm,blood,water,d_iso,15.0,10.0,30.0,um2/ms,assumed,10.1002/mrm.27632,Capillary IVIM pseudo-diffusion
+bbb_wm,blood,water,velocity,1.0,0.5,3.0,mm/s,assumed,assumption,Capillary flow velocity
+bbb_wm,blood,water,cardiac_mod,0.14,0.05,0.30,fraction,assumed,assumption,Pulsatile modulation of the microvascular flow velocity in white matter by the heartbeat
+bbb_wm,blood_to_tissue,exchange,k_exchange,2.75,1.24,3.80,1/s,measured,10.1016/j.pnmrs.2019.09.002,Meta-analysis of healthy white matter (Dickie 2020 table 4: mean 165 min^-1 with standard error 27 over n=5 studies); older group Shao 2018: 94.1 +- 19.6 min^-1 (1.57 s^-1)
+myelin_mt,myelin_water,water,fraction,0.149,0.113,0.209,fraction,measured,10.1016/j.neuroimage.2018.11.040,Mean MWF over 5 WM ROIs at 7T (Shin 2019 table 2: PLIC 11.3% to splenium 20.9%)
+myelin_mt,myelin_water,water,t1,1500,1000,2500,ms,assumed,10.1016/j.neuroimage.2015.12.032,Intrinsic T1 of myelin water (the apparent T1 is shorter because of fast MT with the bound pool)
+myelin_mt,myelin_water,water,t2,10.0,8.0,15.0,ms,assumed,10.1002/mrm.22873,Short T2 of myelin water at 7T (at 1.5T Kalantari 2011 uses 20 ms)
+myelin_mt,myelin_water,water,t2star,6.0,2.0,14.0,ms,assumed,10.1016/j.neuroimage.2018.11.040,Starting value (6 ms) and fit limits (2-14 ms) for 7T GRE-MWI in Shin 2019 table 1
+myelin_mt,myelin_water,water,freq_offset,15.0,2.1,25.1,Hz,measured,10.1016/j.neuroimage.2018.11.040,Measured frequency shift at 7T (Shin 2019 table 2: PLIC 2.1 Hz parallel to genu 25.1 Hz perpendicular to B0)
+myelin_mt,myelin_water,water,d_iso,0.3,0.1,0.6,um2/ms,assumed,assumption,Strongly restricted diffusion in the myelin sheath
+myelin_mt,ie_water,water,fraction,0.851,0.791,0.887,fraction,derived,10.1016/j.neuroimage.2018.11.040,"1 minus measured 7T MWF (0.149, Shin 2019 table 2)"
+myelin_mt,ie_water,water,t1,2600,2200,3000,ms,assumed,10.1016/j.neuroimage.2015.12.032,Intrinsic T1 of IE water such that the joint slow T1 at 7T stays around 1290 ms
+myelin_mt,ie_water,water,t2,52.0,46.0,65.0,ms,assumed,10.1002/mrm.10433,Chosen so that the combined WM T2 is around 46 ms
+myelin_mt,ie_water,water,t2star,33.0,26.0,40.0,ms,assumed,10.1016/j.neuroimage.2018.11.040,"Between the Shin 2019 table 1 starting values at 7T (extracellular 30 ms, axonal 40 ms)"
+myelin_mt,ie_water,water,freq_offset,0.0,-5.0,5.0,Hz,assumed,assumption,Reference frequency of IE water
+myelin_mt,ie_water,water,d_iso,0.80,0.60,1.00,um2/ms,assumed,10.1016/j.neuroimage.2014.10.011,Diffusion of intra-/extracellular water
+myelin_mt,macromolecules,bound,pool_ratio,0.366,0.319,0.416,fraction,derived,10.1016/j.neuroimage.2015.12.032,f/(1-f) for f=0.268 in the corpus callosum at 7T
+myelin_mt,macromolecules,bound,r1_bound,2.0,1.67,2.3,1/s,assumed,10.1016/j.neuroimage.2015.12.032,R1 of the macromolecular pool at 7T
+myelin_mt,macromolecules,bound,t2_bound,0.070,0.060,0.100,ms,assumed,10.1016/j.neuroimage.2015.12.032,Lorentzian T2 (for super-Lorentzian: 12 us)
+myelin_mt,myelin_to_ie,exchange,k_exchange,3.5,1.5,65.0,1/s,derived,10.1002/mrm.22873,From Kalantari 2011 table 1 (T_CR^D = 1.28-3.4 s at MWF=15% -> k_mw->ie = 2.0-5.2 s^-1); upper bound 65 s^-1 for fast exchange (Van Gelderen/Duyn)
+myelin_mt,bound_to_myelin,bound_exchange,k_bound_to_water,18.0,8.0,30.0,1/s,derived,10.1002/mrm.22873,From Kalantari 2011 table 1 (T_CR^MW = 73-159 ms -> fast MT coupling between lipid layers and adjacent myelin water)
+myelin_mt,bound_to_ie,bound_exchange,k_bound_to_water,2.0,0.5,4.0,1/s,derived,10.1002/mrm.22873,Weak direct MT coupling with IE water (Kalantari 2011 table 1: T_CR^IE = 149-342 ms)
+myelin_fibre,myelin_water,water,fraction,0.149,0.113,0.209,fraction,measured,10.1016/j.neuroimage.2018.11.040,Mean MWF over 5 WM ROIs at 7T (Shin 2019 table 2: PLIC 11.3% to splenium 20.9%)
+myelin_fibre,myelin_water,water,t1,1500,1000,2500,ms,assumed,10.1016/j.neuroimage.2015.12.032,Intrinsic T1 of myelin water (the apparent T1 is shorter because of fast MT with the bound pool)
+myelin_fibre,myelin_water,water,t2,10.0,8.0,15.0,ms,assumed,10.1002/mrm.22873,Short T2 of myelin water at 7T (at 1.5T Kalantari 2011 uses 20 ms)
+myelin_fibre,myelin_water,water,t2star,6.0,2.0,14.0,ms,assumed,10.1016/j.neuroimage.2018.11.040,Starting value (6 ms) and fit limits (2-14 ms) for 7T GRE-MWI in Shin 2019 table 1
+myelin_fibre,myelin_water,water,d_iso,0.3,0.1,0.6,um2/ms,assumed,assumption,Strongly restricted diffusion in the myelin sheath
+myelin_fibre,ie_water,water,fraction,0.851,0.791,0.887,fraction,derived,10.1016/j.neuroimage.2018.11.040,"1 minus measured 7T MWF (0.149, Shin 2019 table 2)"
+myelin_fibre,ie_water,water,t1,2600,2200,3000,ms,assumed,10.1016/j.neuroimage.2015.12.032,Intrinsic T1 of IE water such that the joint slow T1 at 7T stays around 1290 ms
+myelin_fibre,ie_water,water,t2,52.0,46.0,65.0,ms,assumed,10.1002/mrm.10433,Chosen so that the combined WM T2 is around 46 ms
+myelin_fibre,ie_water,water,t2star,33.0,26.0,40.0,ms,assumed,10.1016/j.neuroimage.2018.11.040,"Between the Shin 2019 table 1 starting values at 7T (extracellular 30 ms, axonal 40 ms)"
+myelin_fibre,ie_water,water,d_iso,0.80,0.60,1.00,um2/ms,assumed,10.1016/j.neuroimage.2014.10.011,Diffusion of intra-/extracellular water
+myelin_fibre,macromolecules,bound,pool_ratio,0.366,0.319,0.416,fraction,derived,10.1016/j.neuroimage.2015.12.032,f/(1-f) for f=0.268 in the corpus callosum at 7T
+myelin_fibre,macromolecules,bound,r1_bound,2.0,1.67,2.3,1/s,assumed,10.1016/j.neuroimage.2015.12.032,R1 of the macromolecular pool at 7T
+myelin_fibre,macromolecules,bound,t2_bound,0.070,0.060,0.100,ms,assumed,10.1016/j.neuroimage.2015.12.032,Lorentzian T2 (for super-Lorentzian: 12 us)
+myelin_fibre,myelin_to_ie,exchange,k_exchange,3.5,1.5,65.0,1/s,derived,10.1002/mrm.22873,From Kalantari 2011 table 1 (T_CR^D = 1.28-3.4 s at MWF=15% -> k_mw->ie = 2.0-5.2 s^-1); upper bound 65 s^-1 for fast exchange (Van Gelderen/Duyn)
+myelin_fibre,bound_to_myelin,bound_exchange,k_bound_to_water,18.0,8.0,30.0,1/s,derived,10.1002/mrm.22873,From Kalantari 2011 table 1 (T_CR^MW = 73-159 ms -> fast MT coupling between lipid layers and adjacent myelin water)
+myelin_fibre,bound_to_ie,bound_exchange,k_bound_to_water,2.0,0.5,4.0,1/s,derived,10.1002/mrm.22873,Weak direct MT coupling with IE water (Kalantari 2011 table 1: T_CR^IE = 149-342 ms)
+myelin_fibre,fibre,geometry,g_ratio,0.8,0.6,0.8,fraction,assumed,10.1073/pnas.1211075109,Held fixed in the fit of Wharton and Bowtell 2012 table 3
+myelin_fibre,fibre,geometry,fibre_fraction,0.5,0.3,0.7,fraction,assumed,10.1073/pnas.1211075109,Volume share of axon and sheath together
+myelin_fibre,fibre,geometry,chi_iso,-0.060,-0.080,-0.040,ppm,measured,10.1073/pnas.1211075109,Best fit table 3: -60 +/- 20 ppb
+myelin_fibre,fibre,geometry,chi_aniso,-0.120,-0.140,-0.100,ppm,measured,10.1073/pnas.1211075109,Best fit table 3: -120 +/- 20 ppb
+myelin_fibre,fibre,geometry,myelin_shift,0.010,0.000,0.020,ppm,measured,10.1073/pnas.1211075109,Exchange shift E from table 3: 10 +/- 10 ppb
+gm_mt,water,water,t1,2702.7,2564,2857,ms,derived,10.1016/j.neuroimage.2020.116700,"Intrinsic T1 of cortical water at 7T (1 / R1_water with R1_water = 0.37 1/s, equal to data/brain_7t.csv)"
+gm_mt,water,water,t2,55.0,50.0,70.0,ms,measured,10.1002/mrm.10433,Cortex T2 at 7T (equal to data/brain_7t.csv)
+gm_mt,water,water,t2star,33.2,31.9,34.5,ms,measured,10.1016/j.mri.2007.02.014,Cortex T2* at 7T (equal to data/brain_7t.csv)
+gm_mt,water,water,d_iso,0.83,0.75,0.95,um2/ms,measured,10.1016/j.neuroimage.2014.10.011,Isotropic diffusion in cortex
+gm_mt,macromolecules,bound,pool_ratio,0.1062,0.0870,0.1261,fraction,derived,10.1016/j.neuroimage.2020.116700,f/(1-f) for measured f = 0.096 (0.080-0.112) in human cortex at 7T (data/brain_7t.csv)
+gm_mt,macromolecules,bound,r1_bound,1.85,1.67,2.03,1/s,assumed,10.1016/j.neuroimage.2020.116700,R1 of the macromolecular pool in cortex at 7T (data/brain_7t.csv)
+gm_mt,macromolecules,bound,t2_bound,0.070,0.060,0.100,ms,assumed,10.1016/j.neuroimage.2015.12.032,Lorentzian T2 (for super-Lorentzian: 12 us)
+gm_mt,bound_to_water,bound_exchange,k_bound_to_water,7.396,4.9,9.9,1/s,derived,10.1016/j.neuroimage.2020.116700,"MT exchange rate in human cortex at 7T (0.71/s divided by f = 0.096, data/brain_7t.csv)"
+cest_gm,water,water,t1,2033,1920,2163,ms,derived,10.1016/j.neuroimage.2020.116700,"Observed T1 of cortex at 7T, as in bbb_gm; all pools get the same T1, so that exchange does not shift that value"
+cest_gm,water,water,t2,55,50,70,ms,measured,10.1002/mrm.10433,Cortex T2 at 7T
+cest_gm,water,water,t2star,33.2,31.9,34.5,ms,measured,10.1016/j.mri.2007.02.014,Cortex T2* at 7T
+cest_gm,water,water,d_iso,0.83,0.75,0.95,um2/ms,measured,10.1016/j.neuroimage.2014.10.011,Isotropic diffusion in cortex; the dissolved pools get the same value
+cest_gm,amide,solute,pool_ratio,0.00025,0.00015,0.00035,fraction,measured,10.1002/mrm.24560,"Amide protons relative to the water in grey matter at 7T (Liu 2013 table 2: 0.25 +- 0.05 per mille, n=5); range is mean +- 2 SE"
+cest_gm,amide,solute,freq_offset,3.5,,,ppm,assumed,10.1002/mrm.24560,Fixed by Liu 2013 at 3.5 ppm above water
+cest_gm,amide,solute,k_exchange,281.93,28,318,1/s,measured,10.1002/mrm.24560,"Liu 2013 table 2: 281.93 +- 0.87 Hz; Liu itself cites an earlier study at 4.7T with about 28 Hz, hence the lower bound"
+cest_gm,amide,solute,t2,28.54,14.3,42.8,ms,measured,10.1002/mrm.24560,Liu 2013 table 2: 28.54 +- 7.14 ms; range is mean +- 2 SE
+cest_gm,noe,solute,pool_ratio,0.0118,0.0086,0.0150,fraction,measured,10.1002/mrm.24560,Aliphatic protons of mobile macromolecules (NOE) relative to the water (Liu 2013 table 2: 1.18 +- 0.16%)
+cest_gm,noe,solute,freq_offset,-3.5,,,ppm,assumed,10.1002/mrm.24560,Fixed by Liu 2013 at 3.5 ppm below water
+cest_gm,noe,solute,k_exchange,24.50,21.2,27.8,1/s,measured,10.1002/mrm.24560,"Liu 2013 table 2: 24.50 +- 1.65 Hz; cross-relaxation, treated as exchange as in the source"
+cest_gm,noe,solute,t2,0.4027,0.352,0.454,ms,measured,10.1002/mrm.24560,Liu 2013 table 2: 402.7 +- 25.48 us
+cest_gm,glutamate,solute,pool_ratio,0.000334,0.00020,0.00050,fraction,assumed,assumption,Three amine protons per molecule at 10 mM glutamate and 81% water: 3*0.010/(111*0.81). The concentration is an assumption; Davis 2015 (10.1126/scitranslmed.aaa7095) measured 12.3 mM in a hippocampus
+cest_gm,glutamate,solute,freq_offset,3.0,,,ppm,measured,10.1038/nm.2615,Amine protons of glutamate at about 3 ppm above water (Cai 2012)
+cest_gm,glutamate,solute,k_exchange,2000,1500,2500,1/s,measured,10.1038/nm.2615,Healthy rat brain: 2000 +- 500 1/s (Cai 2012); in solution at pH 7 and 37 degrees 5500 +- 500 1/s
+cest_gm,glutamate,solute,t2,10,5,50,ms,assumed,assumption,No measurement found; at this exchange rate the exchange sets the line width
+cest_gm,macromolecules,bound,pool_ratio,0.03426,0.0259,0.0427,fraction,measured,10.1002/mrm.24560,"Relative to the water (Liu 2013 table 2: 3.426 +- 0.42%); Lorentzian fit over +-6 ppm, and therefore smaller than the bound fraction from qMT in bbb_gm"
+cest_gm,macromolecules,bound,k_bound_to_water,63.48,54.5,72.5,1/s,measured,10.1002/mrm.24560,Liu 2013 table 2: 63.48 +- 4.5 Hz
+cest_gm,macromolecules,bound,t2_bound,0.10428,0.0967,0.1119,ms,measured,10.1002/mrm.24560,"Liu 2013 table 2: 104.28 +- 3.80 us, Lorentzian (for super-Lorentzian: 12 us)"
+cest_gm,macromolecules,bound,r1_bound,0.492,0.46,0.52,1/s,assumed,assumption,Equal to 1/T1 of the water
+cest_wm,water,water,t1,1292,1126,1394,ms,derived,10.1016/j.neuroimage.2015.12.032,"Observed T1 of white matter at 7T, as in bbb_wm; all pools get the same T1"
+cest_wm,water,water,t2,46,44,75,ms,measured,10.1002/mrm.10433,White matter T2 at 7T
+cest_wm,water,water,t2star,26.8,25.6,32.0,ms,measured,10.1016/j.mri.2007.02.014,White matter T2* at 7T
+cest_wm,water,water,d_iso,0.75,0.60,0.90,um2/ms,assumed,10.1016/j.neuroimage.2014.10.011,Mean diffusion in white matter; the dissolved pools get the same value
+cest_wm,amide,solute,pool_ratio,0.00022,0.00014,0.00030,fraction,measured,10.1002/mrm.24560,"Amide protons relative to the water in white matter at 7T (Liu 2013 table 1: 0.22 +- 0.04 per mille, n=5); range is mean +- 2 SE"
+cest_wm,amide,solute,freq_offset,3.5,,,ppm,assumed,10.1002/mrm.24560,Fixed by Liu 2013 at 3.5 ppm above water
+cest_wm,amide,solute,k_exchange,281.21,28,318,1/s,measured,10.1002/mrm.24560,Liu 2013 table 1: 281.21 +- 0.6 Hz; lower bound from the earlier study at 4.7T cited by Liu
+cest_wm,amide,solute,t2,22.7,11.1,34.3,ms,measured,10.1002/mrm.24560,Liu 2013 table 1: 22.7 +- 5.8 ms
+cest_wm,noe,solute,pool_ratio,0.0239,0.0195,0.0283,fraction,measured,10.1002/mrm.24560,"NOE pool relative to the water (Liu 2013 table 1: 2.39 +- 0.22%), about twice as large as in grey matter"
+cest_wm,noe,solute,freq_offset,-3.5,,,ppm,assumed,10.1002/mrm.24560,Fixed by Liu 2013 at 3.5 ppm below water
+cest_wm,noe,solute,k_exchange,27.45,23.1,31.8,1/s,measured,10.1002/mrm.24560,Liu 2013 table 1: 27.45 +- 2.18 Hz
+cest_wm,noe,solute,t2,0.318,0.303,0.333,ms,measured,10.1002/mrm.24560,Liu 2013 table 1: 318.0 +- 7.3 us
+cest_wm,glutamate,solute,pool_ratio,0.000238,0.00014,0.00036,fraction,assumed,assumption,"As in cest_gm, with 6.25 mM and 71% water; Cai 2012 (10.1038/nm.2615) found a grey-to-white ratio of 1.6 +- 0.1 with MRS"
+cest_wm,glutamate,solute,freq_offset,3.0,,,ppm,measured,10.1038/nm.2615,Amine protons of glutamate at about 3 ppm above water (Cai 2012)
+cest_wm,glutamate,solute,k_exchange,2000,1500,2500,1/s,measured,10.1038/nm.2615,Healthy rat brain: 2000 +- 500 1/s (Cai 2012)
+cest_wm,glutamate,solute,t2,10,5,50,ms,assumed,assumption,No measurement found; at this exchange rate the exchange sets the line width
+cest_wm,macromolecules,bound,pool_ratio,0.0618,0.0532,0.0704,fraction,measured,10.1002/mrm.24560,Relative to the water (Liu 2013 table 1: 6.18 +- 0.43%); Lorentzian fit over +-6 ppm
+cest_wm,macromolecules,bound,k_bound_to_water,67.5,53.5,81.5,1/s,measured,10.1002/mrm.24560,Liu 2013 table 1: 67.5 +- 6.98 Hz
+cest_wm,macromolecules,bound,t2_bound,0.0838,0.0808,0.0868,ms,measured,10.1002/mrm.24560,"Liu 2013 table 1: 83.8 +- 1.5 us, Lorentzian (for super-Lorentzian: 12 us)"
+cest_wm,macromolecules,bound,r1_bound,0.774,0.72,0.89,1/s,assumed,assumption,Equal to 1/T1 of the water
+micro_gm,tissue,water,t1,2033,1920,2163,ms,derived,10.1016/j.neuroimage.2020.116700,"Cortex slow T1 at 7T, equal for every compartment"
+micro_gm,tissue,water,t2,55,50,70,ms,measured,10.1002/mrm.10433,"Cortex T2 at 7T, equal for every compartment"
+micro_gm,tissue,water,t2star,33.2,31.9,34.5,ms,measured,10.1016/j.mri.2007.02.014,"Cortex T2* at 7T, equal for every compartment"
+micro_gm,neurites,water,fraction,0.075,0.05,0.10,fraction,derived,10.1016/j.neuroimage.2020.116835,"Share of the water in dendrites and axons, spread evenly over all directions. Palombo 2020 finds in the cortex of 25 healthy people that neurites give 0.1 to 0.2 of the signal inside the cells (3T, b up to 10 ms/um2, pulses of 13 ms with 22 ms between them, TE 57 ms); here 0.15 times the assumed share inside the cells of 0.50. These are signal fractions, not volumes"
+micro_gm,neurites,water,d_par,2.0,1.5,3.0,um2/ms,assumed,10.1162/IMAG.a.32,"Diffusion along a neurite; zero across it. Assumption: measurements in human cortex without cell bodies in the model give 2.45 (1.99 to 2.90, Uhl 2025 table 1, SMEX) and 3.35 (10.1162/IMAG.a.1380). With 2.45 the signal at b = 1 ms/um2 changes by less than 0.4% of the whole signal"
+micro_gm,soma,water,fraction,0.425,0.40,0.45,fraction,derived,10.1016/j.neuroimage.2020.116835,"Share of the water in cell bodies: the rest of the assumed share inside the cells (0.50) after the neurites. Palombo 2020 reports the cell-body fraction in grey matter to be higher than in white matter everywhere, without a number in the text"
+micro_gm,soma,water,radius,8.9,5.0,9.4,um,measured,10.1007/s00401-011-0920-1,"Half the shortest diameter of the 25 largest neurons in layers 4 to 6 in controls (Muhlebner 2012 table 1: 17.07 to 18.83 um), so an upper bound for the average cell. Dysmorphic neurons 25.8 to 26.3 um (scale 1.45), balloon cells 32.7 to 39.0 um (scale 1.8 to 2.2). Palombo 2020 (10.1016/j.neuroimage.2020.116835) estimates 10 +- 3 um over the whole brain with MRI"
+micro_gm,soma,water,d_in,3.0,2.0,3.0,um2/ms,assumed,10.1016/j.neuroimage.2020.116835,Free water at 37 degrees; Palombo 2020 fixes the diffusion in cell bodies at this value and does not measure it
+micro_gm,extracellular,water,fraction,0.50,0.30,0.65,fraction,assumed,assumption,"Water outside the cells. Palombo 2020 gives no number for the cortex; the colour scale of its map runs to 0.3. Uhl 2025 (10.1162/IMAG.a.32) finds 0.58 outside the neurites, but counts the cell bodies there"
+micro_gm,extracellular,water,d_iso,1.2,0.88,1.61,um2/ms,measured,10.1162/IMAG.a.32,"Uhl 2025 table 1 (human cortex, 3T, SMEX): 1.23 (0.88 to 1.61), here rounded to 1.2. The mean diffusion of the voxel at weak weighting then comes to 0.80 (pulses of 10 ms, 30 ms apart) to 0.84 um2/ms (13 and 22 ms), against the 0.83 of the cortex (10.1016/j.neuroimage.2014.10.011): 0.075*2.0/3 + 0.425 times the apparent diffusion in a cell body (0.36 to 0.45) + 0.50*1.2"
+micro_wm,tissue,water,t1,1292,1126,1394,ms,derived,10.1016/j.neuroimage.2015.12.032,"White matter slow T1 at 7T, equal for every compartment"
+micro_wm,tissue,water,t2,46,44,75,ms,measured,10.1002/mrm.10433,"White matter T2 at 7T, equal for every compartment"
+micro_wm,tissue,water,t2star,26.8,25.6,32.0,ms,measured,10.1016/j.mri.2007.02.014,"White matter T2* at 7T, equal for every compartment"
+micro_wm,axons,water,fraction,0.5,0.3,0.7,fraction,measured,10.1016/j.neuroimage.2017.09.030,"Share of the water inside the axons in each bundle, without myelin water and without T2 weighting. Veraart 2018 (3T, 5 healthy people, 10 regions): about 0.5. The limits are an assumption"
+micro_wm,axons,water,d_par,2.2,1.8,2.6,um2/ms,measured,10.1016/j.neuroimage.2019.01.015,"Diffusion along the axon; zero across it. Dhital 2019: 2.25 +- 0.03 in human white matter, here rounded to 2.2. Coelho 2022 (10.1016/j.neuroimage.2022.119290) finds about 2.3 in 20 people. The limits are an assumption"
+micro_wm,extra_axonal,water,d_par,1.7,1.2,2.2,um2/ms,assumed,10.1016/j.neuroimage.2017.09.030,"Diffusion along the bundle in the space between the axons. Assumption: Veraart 2018 calls 2.0 consistent with its measurements, without a table per region; Coelho 2022 (10.1016/j.neuroimage.2022.119290) finds it lower than in the axon in most voxels"
+micro_wm,extra_axonal,water,d_perp,0.6,0.3,0.9,um2/ms,assumed,10.1016/j.neuroimage.2017.09.030,"Diffusion across the bundle in the space between the axons. Separate particles between parallel fibres give 0.98 at 50% fibres, 0.86 at 60% and 0.71 at 70%; 0.6 therefore fits a bundle with more than 70% fibres. Veraart 2018 calls 0.5 consistent with its measurements"
+micro_wm,crossing,geometry,fraction,0.3,0.0,0.5,fraction,assumed,assumption,Share of the water in the second bundle
+micro_wm,crossing,geometry,angle,90,30,90,deg,assumed,assumption,Angle between the two bundles; the first lies along --axis
+fat_6peak,fat,relaxation,t1,583.1,561.0,605.2,ms,measured,10.1016/j.ejrad.2011.09.021,Subcutaneous fat in the knee at 7T: 583.1 +- 22.1 ms (Jordan 2013 table 3); one value for all six peaks
+fat_6peak,fat,relaxation,t2,46.1,44.4,47.8,ms,measured,10.1016/j.ejrad.2011.09.021,Subcutaneous fat in the knee at 7T: 46.1 +- 1.7 ms (Jordan 2013 table 4); one value for all six peaks
+fat_6peak,fat,relaxation,t2star,30,20,45,ms,assumed,assumption,7T fat T2* as an assumption for the six-peak spectrum
+fat_6peak,methyl,fraction,fraction,0.087,,,fraction,measured,10.1002/nbm.1622,Hamilton 2011 table 2 (0.9 ppm -> -3.80 ppm relative to water at 4.7 ppm)
+fat_6peak,methyl,frequency,shift,-3.80,,,ppm,measured,10.1002/nbm.1622,Hamilton 2011 table 2 (-3.80 ppm relative to water)
+fat_6peak,methylene,fraction,fraction,0.693,,,fraction,measured,10.1002/nbm.1622,Hamilton 2011 table 2 (1.3 ppm -> -3.40 ppm relative to water)
+fat_6peak,methylene,frequency,shift,-3.40,,,ppm,measured,10.1002/nbm.1622,Hamilton 2011 table 2 (-3.40 ppm relative to water)
+fat_6peak,allylic,fraction,fraction,0.128,,,fraction,measured,10.1002/nbm.1622,Hamilton 2011 table 2 (2.1 ppm -> -2.60 ppm relative to water)
+fat_6peak,allylic,frequency,shift,-2.60,,,ppm,measured,10.1002/nbm.1622,Hamilton 2011 table 2 (-2.60 ppm relative to water)
+fat_6peak,diallylic,fraction,fraction,0.004,,,fraction,measured,10.1002/nbm.1622,Hamilton 2011 table 2 (2.76 ppm -> -1.94 ppm relative to water)
+fat_6peak,diallylic,frequency,shift,-1.94,,,ppm,measured,10.1002/nbm.1622,Hamilton 2011 table 2 (-1.94 ppm relative to water)
+fat_6peak,glycerol,fraction,fraction,0.039,,,fraction,measured,10.1002/nbm.1622,Hamilton 2011 table 2 (4.31 ppm -> -0.39 ppm relative to water)
+fat_6peak,glycerol,frequency,shift,-0.39,,,ppm,measured,10.1002/nbm.1622,Hamilton 2011 table 2 (-0.39 ppm relative to water)
+fat_6peak,olefinic,fraction,fraction,0.049,,,fraction,derived,10.1002/nbm.1622,Hamilton 2011 table 2 (5.3 ppm -> +0.60 ppm; rounded to a sum of 1.000)
+fat_6peak,olefinic,frequency,shift,0.60,,,ppm,measured,10.1002/nbm.1622,Hamilton 2011 table 2 (+0.60 ppm relative to water)
+water_fat,water,relaxation,t1,1900,1700,2100,ms,assumed,assumption,7T water T1 in a mixed water-fat voxel
+water_fat,water,relaxation,t2,55,45,65,ms,assumed,assumption,7T water T2 in a mixed water-fat voxel
+water_fat,water,relaxation,t2star,33,25,45,ms,assumed,assumption,7T water T2* in a mixed water-fat voxel
+water_fat,fat,fraction,fraction,0.20,0.0,0.95,fraction,assumed,assumption,Default fat fraction (scaled with --target-scale; peaks from fat_6peak)
+nexi_gm,tissue,water,t1,2033,1920,2163,ms,derived,10.1016/j.neuroimage.2020.116700,"Cortex slow T1 at 7T, equal for every compartment"
+nexi_gm,tissue,water,t2,55,50,70,ms,measured,10.1002/mrm.10433,"Cortex T2 at 7T, equal for every compartment"
+nexi_gm,tissue,water,t2star,33.2,31.9,34.5,ms,measured,10.1016/j.mri.2007.02.014,"Cortex T2* at 7T, equal for every compartment"
+nexi_gm,neurites,water,fraction,0.38,0.25,0.55,fraction,measured,10.1162/imag_a_00104,"Mean neurite share in human cortex (Uhl 2024, NEXI at 3T Connectom 300 mT/m)"
+nexi_gm,neurites,water,d_par,3.35,2.0,3.8,um2/ms,measured,10.1162/IMAG.a.1380,Intra-neurite axial diffusion in human cortex on Connectome 1.0 (Uhl 2026 table S2)
+nexi_gm,extracellular,water,fraction,0.62,0.45,0.75,fraction,derived,10.1162/imag_a_00104,1 minus neurite fraction (0.38)
+nexi_gm,extracellular,water,d_iso,0.92,0.60,1.25,um2/ms,measured,10.1162/imag_a_00104,Mean extracellular diffusion in human cortex (Uhl 2024)
+nexi_gm,neurite_to_extra,exchange,t_ex,42.3,15.0,80.0,ms,measured,10.1162/IMAG.a.1380,Characteristic exchange time t_ex = 1/(r_ie + r_ei) in human cortex (Uhl 2026 table S2 Connectome 1.0: 42.3 ms; Uhl 2024: 42 ms)
+sandix_gm,tissue,water,t1,2033,1920,2163,ms,derived,10.1016/j.neuroimage.2020.116700,"Cortex slow T1 at 7T, equal for every compartment"
+sandix_gm,tissue,water,t2,55,50,70,ms,measured,10.1002/mrm.10433,"Cortex T2 at 7T, equal for every compartment"
+sandix_gm,tissue,water,t2star,33.2,31.9,34.5,ms,measured,10.1016/j.mri.2007.02.014,"Cortex T2* at 7T, equal for every compartment"
+sandix_gm,neurites,water,fraction,0.25,0.10,0.40,fraction,assumed,10.1016/j.neuroimage.2022.118976,Neurite fraction in SANDIX (Olesen 2022; exchanges with extracellular space)
+sandix_gm,neurites,water,d_par,2.0,1.5,3.0,um2/ms,assumed,10.1016/j.neuroimage.2022.118976,Diffusion along neurites in SANDIX (Olesen 2022)
+sandix_gm,soma,water,fraction,0.25,0.15,0.45,fraction,assumed,10.1016/j.neuroimage.2022.118976,Share of impermeable spherical cell bodies (Olesen 2022 / Palombo 2020 10.1016/j.neuroimage.2020.116835)
+sandix_gm,soma,water,radius,8.9,5.0,12.0,um,measured,10.1007/s00401-011-0920-1,Half the shortest diameter of large cortical neurons (Muhlebner 2012 table 1; Palombo 2020 10 +- 3 um)
+sandix_gm,soma,water,d_in,3.0,2.0,3.0,um2/ms,assumed,10.1016/j.neuroimage.2020.116835,"Intrinsic diffusion inside cell bodies (free water at 37 degrees, Palombo 2020)"
+sandix_gm,extracellular,water,fraction,0.50,0.30,0.65,fraction,derived,10.1016/j.neuroimage.2022.118976,1 minus neurite fraction (0.25) minus soma fraction (0.25)
+sandix_gm,extracellular,water,d_iso,1.05,0.70,1.40,um2/ms,assumed,10.1016/j.neuroimage.2022.118976,Extracellular diffusion in cortex (gives apparent MD ~ 0.79 um2/ms at low b)
+sandix_gm,neurite_to_extra,exchange,t_ex,42.0,15.0,80.0,ms,measured,10.1162/imag_a_00104,Exchange time t_ex between neurites and extracellular space (Uhl 2024; Olesen 2022 10.1016/j.neuroimage.2022.118976)
+myelin_fibre_asym,myelin_water,water,fraction,0.149,0.113,0.209,fraction,measured,10.1016/j.neuroimage.2018.11.040,Mean MWF over 5 WM ROIs at 7T (Shin 2019 table 2)
+myelin_fibre_asym,myelin_water,water,t1,1500,1000,2500,ms,assumed,10.1016/j.neuroimage.2015.12.032,Intrinsic T1 of myelin water at 7T
+myelin_fibre_asym,myelin_water,water,t2,10.0,8.0,15.0,ms,assumed,10.1002/mrm.22873,Short T2 of myelin water at 7T
+myelin_fibre_asym,myelin_water,water,t2star,6.0,2.0,14.0,ms,assumed,10.1016/j.neuroimage.2018.11.040,Starting value (6 ms) for 7T GRE-MWI in Shin 2019 table 1
+myelin_fibre_asym,myelin_water,water,d_iso,0.3,0.1,0.6,um2/ms,assumed,assumption,Strongly restricted diffusion in the myelin sheath
+myelin_fibre_asym,ie_water,water,fraction,0.851,0.791,0.887,fraction,derived,10.1016/j.neuroimage.2018.11.040,"1 minus measured 7T MWF (0.149, Shin 2019 table 2)"
+myelin_fibre_asym,ie_water,water,t1,2600,2200,3000,ms,assumed,10.1016/j.neuroimage.2015.12.032,Intrinsic T1 of IE water such that the joint slow T1 stays around 1290 ms
+myelin_fibre_asym,ie_water,water,t2,52.0,46.0,65.0,ms,assumed,10.1002/mrm.10433,Combined WM T2 around 46 ms
+myelin_fibre_asym,ie_water,water,t2star,33.0,26.0,40.0,ms,assumed,10.1016/j.neuroimage.2018.11.040,Between extracellular (30 ms) and axonal (40 ms) in Shin 2019
+myelin_fibre_asym,ie_water,water,d_iso,0.80,0.60,1.00,um2/ms,assumed,10.1016/j.neuroimage.2014.10.011,Diffusion of intra-/extracellular water
+myelin_fibre_asym,macromolecules,bound,pool_ratio,0.366,0.319,0.416,fraction,derived,10.1016/j.neuroimage.2015.12.032,f/(1-f) for f=0.268 in the corpus callosum at 7T
+myelin_fibre_asym,macromolecules,bound,r1_bound,2.0,1.67,2.3,1/s,assumed,10.1016/j.neuroimage.2015.12.032,R1 of the macromolecular pool at 7T
+myelin_fibre_asym,macromolecules,bound,t2_bound,0.070,0.060,0.100,ms,assumed,10.1016/j.neuroimage.2015.12.032,Lorentzian T2 (for super-Lorentzian: 12 us)
+myelin_fibre_asym,macromolecules,bound,freq_offset,-2.34,-3.50,-1.50,ppm,measured,10.1002/mrm.21210,Asymmetric chemical shift of the macromolecular MT pool in human brain (Hua 2007: -2.34 ppm relative to water)
+myelin_fibre_asym,myelin_to_ie,exchange,k_exchange,3.5,1.5,65.0,1/s,derived,10.1002/mrm.22873,From Kalantari 2011 table 1 (k_mw->ie = 2.0-5.2 s^-1; upper bound 65 s^-1)
+myelin_fibre_asym,bound_to_myelin,bound_exchange,k_bound_to_water,18.0,8.0,30.0,1/s,derived,10.1002/mrm.22873,Fast MT coupling between lipid layers and myelin water (Kalantari 2011)
+myelin_fibre_asym,bound_to_ie,bound_exchange,k_bound_to_water,2.0,0.5,4.0,1/s,derived,10.1002/mrm.22873,Direct MT coupling with IE water (Kalantari 2011)
+myelin_fibre_asym,fibre,geometry,g_ratio,0.8,0.6,0.8,fraction,assumed,10.1073/pnas.1211075109,Held fixed in the fit of Wharton and Bowtell 2012 table 3
+myelin_fibre_asym,fibre,geometry,fibre_fraction,0.5,0.3,0.7,fraction,assumed,10.1073/pnas.1211075109,Volume share of axon and sheath together
+myelin_fibre_asym,fibre,geometry,chi_iso,-0.060,-0.080,-0.040,ppm,measured,10.1073/pnas.1211075109,Best fit table 3: -60 +/- 20 ppb
+myelin_fibre_asym,fibre,geometry,chi_aniso,-0.120,-0.140,-0.100,ppm,measured,10.1073/pnas.1211075109,Best fit table 3: -120 +/- 20 ppb
+myelin_fibre_asym,fibre,geometry,myelin_shift,0.010,0.000,0.020,ppm,measured,10.1073/pnas.1211075109,Exchange shift E from table 3: 10 +/- 10 ppb
+gm_myelin,myelin_water,water,fraction,0.040,0.025,0.059,fraction,measured,10.1038/s41598-019-39199-x,"Share of myelin water in human cortex. Uddin 2019 table 1 (3T, 31 healthy people): insula 3.16 +- 0.64%, anterior cingulate 4.53 +- 1.05%, posterior cingulate 4.80 +- 1.10%. The mean is 4.2%, here rounded to 4%. The limits are the lowest minus and the highest plus one standard deviation"
+gm_myelin,myelin_water,water,t1,1500,1000,2500,ms,assumed,10.1016/j.neuroimage.2015.12.032,Intrinsic T1 of intracortical myelin water
+gm_myelin,myelin_water,water,t2,10.0,8.0,15.0,ms,assumed,10.1002/mrm.22873,Short T2 of myelin water at 7T
+gm_myelin,myelin_water,water,t2star,6.0,2.0,14.0,ms,assumed,10.1016/j.neuroimage.2018.11.040,T2* of myelin water at 7T (Shin 2019)
+gm_myelin,myelin_water,water,freq_offset,12.0,2.0,22.0,Hz,assumed,10.1016/j.neuroimage.2018.11.040,Mean susceptibility shift of intracortical myelin water at 7T (between parallel and perpendicular)
+gm_myelin,myelin_water,water,d_iso,0.3,0.1,0.6,um2/ms,assumed,assumption,Strongly restricted diffusion in the myelin sheath
+gm_myelin,ie_water,water,fraction,0.960,0.941,0.975,fraction,derived,10.1038/s41598-019-39199-x,1 minus intracortical myelin fraction (0.040)
+gm_myelin,ie_water,water,t1,2780,2550,2950,ms,assumed,10.1016/j.neuroimage.2020.116700,Intrinsic T1 of IE water such that the combined slow T1 of cortex stays around 2033 ms
+gm_myelin,ie_water,water,t2,57.5,50.0,70.0,ms,assumed,10.1002/mrm.10433,Intrinsic T2 of IE water such that the combined cortex T2 stays around 55 ms
+gm_myelin,ie_water,water,t2star,34.5,31.9,36.0,ms,assumed,10.1016/j.mri.2007.02.014,Intrinsic T2* of IE water in cortex at 7T
+gm_myelin,ie_water,water,freq_offset,0.0,-5.0,5.0,Hz,assumed,assumption,Reference frequency of cortical water
+gm_myelin,ie_water,water,d_iso,0.83,0.75,0.95,um2/ms,measured,10.1016/j.neuroimage.2014.10.011,Isotropic diffusion in cortex
+gm_myelin,macromolecules,bound,pool_ratio,0.1062,0.0870,0.1261,fraction,derived,10.1016/j.neuroimage.2020.116700,f/(1-f) for measured f = 0.096 in human cortex at 7T
+gm_myelin,macromolecules,bound,r1_bound,1.85,1.67,2.03,1/s,assumed,10.1016/j.neuroimage.2020.116700,R1 of the macromolecular pool in cortex at 7T
+gm_myelin,macromolecules,bound,t2_bound,0.070,0.060,0.100,ms,assumed,10.1016/j.neuroimage.2015.12.032,Lorentzian T2 (for super-Lorentzian: 12 us)
+gm_myelin,macromolecules,bound,freq_offset,-2.34,-3.50,-1.50,ppm,measured,10.1002/mrm.21210,Asymmetric chemical shift of the macromolecular pool (Hua 2007: -2.34 ppm)
+gm_myelin,myelin_to_ie,exchange,k_exchange,3.5,1.5,65.0,1/s,assumed,10.1002/mrm.22873,Exchange between intracortical myelin water and IE water
+gm_myelin,bound_to_myelin,bound_exchange,k_bound_to_water,12.0,4.0,25.0,1/s,assumed,10.1002/mrm.22873,MT coupling to intracortical myelin water
+gm_myelin,bound_to_ie,bound_exchange,k_bound_to_water,4.0,1.0,8.0,1/s,assumed,10.1016/j.neuroimage.2020.116700,Direct MT coupling to cortical IE water
+sandix_ex_gm,tissue,water,t1,2033,1920,2163,ms,derived,10.1016/j.neuroimage.2020.116700,"Cortex slow T1 at 7T, equal for every compartment"
+sandix_ex_gm,tissue,water,t2,55,50,70,ms,measured,10.1002/mrm.10433,"Cortex T2 at 7T, equal for every compartment"
+sandix_ex_gm,tissue,water,t2star,33.2,31.9,34.5,ms,measured,10.1016/j.mri.2007.02.014,"Cortex T2* at 7T, equal for every compartment"
+sandix_ex_gm,neurites,water,fraction,0.34,0.20,0.45,fraction,assumed,10.1162/IMAG.a.1380,Neurite fraction in the 3-pool permeable cortex model (Uhl 2026 / Olesen 2022)
+sandix_ex_gm,neurites,water,d_par,3.35,2.0,3.8,um2/ms,measured,10.1162/IMAG.a.1380,Intra-neurite axial diffusion on Connectome 1.0 (Uhl 2026 table S2)
+sandix_ex_gm,soma,water,fraction,0.14,0.05,0.35,fraction,assumed,10.1016/j.neuroimage.2022.118976,Permeable spherical cell bodies in cortex (Olesen 2022 / Palombo 2020)
+sandix_ex_gm,soma,water,radius,8.9,5.0,12.0,um,measured,10.1007/s00401-011-0920-1,Half the shortest diameter of large cortical neurons (Muhlebner 2012 table 1)
+sandix_ex_gm,soma,water,d_in,3.0,2.0,3.0,um2/ms,assumed,10.1016/j.neuroimage.2020.116835,Intrinsic diffusion inside cell bodies (free water at 37 degrees)
+sandix_ex_gm,extracellular,water,fraction,0.52,0.35,0.68,fraction,derived,10.1016/j.neuroimage.2022.118976,1 minus neurite fraction (0.34) minus soma fraction (0.14)
+sandix_ex_gm,extracellular,water,d_iso,0.92,0.60,1.25,um2/ms,measured,10.1162/imag_a_00104,Extracellular diffusion in human cortex (Uhl 2024)
+sandix_ex_gm,neurite_to_extra,exchange,t_ex,20.0,10.0,60.0,ms,assumed,10.1162/IMAG.a.1380,Fast exchange time of thin neurites (high surface-to-volume ratio)
+sandix_ex_gm,soma_to_extra,exchange,t_ex,150.0,40.0,500.0,ms,assumed,assumption,Slower exchange time of large cell bodies (3/R_soma << 2/r_neurite at equal membrane permeability)
+nexi_hetero_gm,tissue,water,t1,2033,1920,2163,ms,derived,10.1016/j.neuroimage.2020.116700,"Cortex slow T1 at 7T, equal for every compartment"
+nexi_hetero_gm,tissue,water,t2,55,50,70,ms,measured,10.1002/mrm.10433,"Cortex T2 at 7T, equal for every compartment"
+nexi_hetero_gm,tissue,water,t2star,33.2,31.9,34.5,ms,measured,10.1016/j.mri.2007.02.014,"Cortex T2* at 7T, equal for every compartment"
+nexi_hetero_gm,neurites,water,fraction,0.45,0.25,0.60,fraction,assumed,10.1162/IMAG.a.1380,"Neurite fraction in the heterogeneous two-population cortex model (LOSO Connectome 2.0, Uhl 2026)"
+nexi_hetero_gm,neurites,water,d_par,3.50,2.50,3.80,um2/ms,assumed,10.1162/IMAG.a.1380,"Intra-neurite axial diffusion (Connectome 2.0, Uhl 2026)"
+nexi_hetero_gm,extracellular,water,d_iso,0.86,0.60,1.25,um2/ms,assumed,10.1162/IMAG.a.1380,"Extracellular diffusion in cortex (Connectome 2.0, Uhl 2026)"
+nexi_hetero_gm,exchange_fast,exchange,weight,0.53,0.20,0.80,fraction,assumed,assumption,Weight of the fast-exchanging neurite population (decrease between 15 and 27 ms)
+nexi_hetero_gm,exchange_fast,exchange,t_ex,2.7,1.5,15.0,ms,assumed,assumption,Fast membrane exchange in thin cortical neurites
+nexi_hetero_gm,exchange_slow,exchange,t_ex,600.0,150.0,1000.0,ms,assumed,assumption,Slow or almost closed fraction that explains the flat signal between 27 and 45 ms
+nexi_lognormal_gm,tissue,water,t1,2033,1920,2163,ms,derived,10.1016/j.neuroimage.2020.116700,"Cortex slow T1 at 7T, equal for every compartment"
+nexi_lognormal_gm,tissue,water,t2,55,50,70,ms,measured,10.1002/mrm.10433,"Cortex T2 at 7T, equal for every compartment"
+nexi_lognormal_gm,tissue,water,t2star,33.2,31.9,34.5,ms,measured,10.1016/j.mri.2007.02.014,"Cortex T2* at 7T, equal for every compartment"
+nexi_lognormal_gm,neurites,water,fraction,0.45,0.25,0.60,fraction,assumed,10.1162/IMAG.a.1380,Neurite fraction in the continuous log-normal exchange model for human cortex
+nexi_lognormal_gm,neurites,water,d_par,3.50,2.50,3.80,um2/ms,assumed,10.1162/IMAG.a.1380,"Intra-neurite axial diffusion (Connectome 2.0, Uhl 2026)"
+nexi_lognormal_gm,extracellular,water,d_iso,0.86,0.60,1.25,um2/ms,assumed,10.1162/IMAG.a.1380,"Extracellular diffusion in cortex (Connectome 2.0, Uhl 2026)"
+nexi_lognormal_gm,exchange_lognormal,exchange,t_ex_med,18.0,5.0,60.0,ms,assumed,assumption,Median exchange time of the log-normal distribution over cortical neurites
+nexi_lognormal_gm,exchange_lognormal,exchange,sigma_ln,1.6,0.0,2.5,dimensionless,assumed,assumption,"Log standard deviation of ln(t_ex), integrated with 5-point Gauss-Hermite quadrature"
+cest_7t_gm,water,water,t1,2182.4,2049.8,2336.7,ms,derived,10.1016/j.neuroimage.2020.116700,"Intrinsic T1 of the water with which the slow T1, with the bound pool, comes to the observed 2033 ms (1920-2163) in cortex at 7T"
+cest_7t_gm,water,water,t2,55,50,70,ms,measured,10.1002/mrm.10433,Cortex T2 at 7T
+cest_7t_gm,water,water,t2star,33.2,31.9,34.5,ms,measured,10.1016/j.mri.2007.02.014,Cortex T2* at 7T
+cest_7t_gm,water,water,d_iso,0.83,0.75,0.95,um2/ms,measured,10.1016/j.neuroimage.2014.10.011,Isotropic diffusion in cortex
+cest_7t_gm,amide,solute,pool_ratio,0.00025,0.00010,0.00060,fraction,measured,10.1002/mrm.24560,Amide protons in cortex at 7T (Liu 2013 table 2)
+cest_7t_gm,amide,solute,freq_offset,3.5,,,ppm,assumed,10.1002/mrm.24560,Amide at +3.5 ppm
+cest_7t_gm,amide,solute,k_exchange,30.0,20.0,280.0,1/s,measured,10.1016/j.neuroimage.2017.04.045,Amide exchange in vivo (Van Zijl 2018 table 1: 30 s^-1)
+cest_7t_gm,amide,solute,t2,15.0,10.0,30.0,ms,assumed,10.1016/j.neuroimage.2017.04.045,Amide T2 in vivo
+cest_7t_gm,glutamate,solute,pool_ratio,0.00045,0.00025,0.00060,fraction,assumed,10.1038/nm.2615,"Glutamate amine protons in cortex at 7T (~12 mM, Davis 2015 / Cai 2012)"
+cest_7t_gm,glutamate,solute,freq_offset,3.0,,,ppm,measured,10.1038/nm.2615,Glutamate at +3.0 ppm (Cai 2012)
+cest_7t_gm,glutamate,solute,k_exchange,1600.0,1500.0,2500.0,1/s,assumed,10.1038/nm.2615,In vivo glutamate exchange (Cai 2012: 2000 +- 500 s^-1); chosen within the measured range
+cest_7t_gm,glutamate,solute,t2,10.0,5.0,30.0,ms,assumed,assumption,Glutamate T2 (exchange dominates the line width)
+cest_7t_gm,amine_creatine,solute,pool_ratio,0.00075,0.00020,0.00100,fraction,assumed,10.1038/nm.2615,"Secondary amine and creatine protons around +2 ppm (~25-30% of GluCEST, Cai 2012 / Van Zijl 2018)"
+cest_7t_gm,amine_creatine,solute,freq_offset,2.0,,,ppm,measured,10.1016/j.neuroimage.2017.04.045,Guanidyl/amine at +2.0 ppm (Van Zijl 2018 table 1)
+cest_7t_gm,amine_creatine,solute,k_exchange,1400.0,900.0,1600.0,1/s,assumed,10.1016/j.neuroimage.2017.04.045,Fast amine/creatine exchange in vivo (Van Zijl 2018: 1100 s^-1)
+cest_7t_gm,amine_creatine,solute,t2,15.0,10.0,50.0,ms,assumed,assumption,Amine/creatine T2
+cest_7t_gm,noe,solute,pool_ratio,0.0058,0.0030,0.0120,fraction,assumed,10.1002/mrm.24560,Multi-B1 calibrated rNOE pool in cortex (fits Liu 2013 0.5-1.4 uT and Cai 2012 3.6 uT)
+cest_7t_gm,noe,solute,freq_offset,-3.5,,,ppm,assumed,10.1002/mrm.24560,Aliphatic rNOE at -3.5 ppm
+cest_7t_gm,noe,solute,k_exchange,26.0,16.0,30.0,1/s,assumed,10.1002/mrm.24560,rNOE cross-relaxation (Liu 2013 table 2: 24.5 s^-1); chosen in the multi-B1 calibration
+cest_7t_gm,noe,solute,t2,0.50,0.40,2.00,ms,assumed,10.1002/mrm.24560,rNOE T2 in cortex at 7T (Liu 2013: 0.40 ms)
+cest_7t_gm,macromolecules,bound,pool_ratio,0.026,0.020,0.050,fraction,assumed,10.1002/mrm.24560,Multi-B1 super-Lorentzian MT pool in cortex at 7T (calibrated on Liu 2013 + Cai 2012)
+cest_7t_gm,macromolecules,bound,k_bound_to_water,33.0,15.0,65.0,1/s,assumed,10.1002/mrm.24560,MT exchange in cortex for multi-B1 CEST
+cest_7t_gm,macromolecules,bound,t2_bound,0.070,0.060,0.100,ms,assumed,10.1016/j.neuroimage.2015.12.032,Lorentzian T2 (for super-Lorentzian: 12 us)
+cest_7t_gm,macromolecules,bound,r1_bound,1.85,1.50,2.20,1/s,assumed,10.1016/j.neuroimage.2020.116700,R1 of the macromolecular pool in cortex at 7T
+cest_7t_wm,water,water,t1,1524.5,1281.5,1682.7,ms,derived,10.1016/j.neuroimage.2015.12.032,"Intrinsic T1 of the water with which the slow T1, with the bound pool, comes to the observed 1292 ms (1126-1394) in white matter at 7T"
+cest_7t_wm,water,water,t2,46,44,75,ms,measured,10.1002/mrm.10433,White matter T2 at 7T
+cest_7t_wm,water,water,t2star,26.8,25.6,32.0,ms,measured,10.1016/j.mri.2007.02.014,White matter T2* at 7T
+cest_7t_wm,water,water,d_iso,0.75,0.60,0.90,um2/ms,assumed,10.1016/j.neuroimage.2014.10.011,Mean diffusion in white matter
+cest_7t_wm,amide,solute,pool_ratio,0.00038,0.00014,0.00060,fraction,assumed,10.1002/mrm.24560,Amide protons in white matter at 7T (Liu 2013 / Van Zijl 2018)
+cest_7t_wm,amide,solute,freq_offset,3.5,,,ppm,assumed,10.1002/mrm.24560,Amide at +3.5 ppm
+cest_7t_wm,amide,solute,k_exchange,30.0,20.0,280.0,1/s,measured,10.1016/j.neuroimage.2017.04.045,Amide exchange in vivo (Van Zijl 2018 table 1: 30 s^-1; consistent with cest_7t_gm)
+cest_7t_wm,amide,solute,t2,15.0,10.0,30.0,ms,assumed,10.1002/mrm.24560,Amide T2 in white matter
+cest_7t_wm,glutamate,solute,pool_ratio,0.00040,0.00018,0.00045,fraction,assumed,10.1038/nm.2615,"Glutamate amine protons in white matter (lower than GM, Cai 2012)"
+cest_7t_wm,glutamate,solute,freq_offset,3.0,,,ppm,measured,10.1038/nm.2615,Glutamate at +3.0 ppm (Cai 2012)
+cest_7t_wm,glutamate,solute,k_exchange,2000.0,1500.0,2500.0,1/s,measured,10.1038/nm.2615,In vivo glutamate exchange (Cai 2012: 2000 +- 500 s^-1)
+cest_7t_wm,glutamate,solute,t2,10.0,5.0,30.0,ms,assumed,assumption,Glutamate T2
+cest_7t_wm,amine_creatine,solute,pool_ratio,0.00070,0.00018,0.00090,fraction,assumed,10.1038/nm.2615,Secondary amine and creatine protons around +2 ppm in white matter
+cest_7t_wm,amine_creatine,solute,freq_offset,2.0,,,ppm,measured,10.1016/j.neuroimage.2017.04.045,Guanidyl/amine at +2.0 ppm
+cest_7t_wm,amine_creatine,solute,k_exchange,1400.0,900.0,1600.0,1/s,assumed,10.1016/j.neuroimage.2017.04.045,Fast amine/creatine exchange in vivo
+cest_7t_wm,amine_creatine,solute,t2,15.0,10.0,50.0,ms,assumed,assumption,Amine/creatine T2
+cest_7t_wm,noe,solute,pool_ratio,0.0085,0.0060,0.0200,fraction,assumed,10.1002/mrm.24560,Multi-B1 calibrated rNOE pool in white matter (~1.5x larger than cortex)
+cest_7t_wm,noe,solute,freq_offset,-3.5,,,ppm,assumed,10.1002/mrm.24560,Aliphatic rNOE at -3.5 ppm
+cest_7t_wm,noe,solute,k_exchange,21.0,16.0,30.0,1/s,assumed,10.1002/mrm.24560,rNOE cross-relaxation in white matter (Liu 2013: 27.5 s^-1); chosen in the multi-B1 calibration
+cest_7t_wm,noe,solute,t2,0.50,0.32,2.00,ms,assumed,10.1002/mrm.24560,rNOE T2 in white matter at 7T
+cest_7t_wm,macromolecules,bound,pool_ratio,0.105,0.060,0.200,fraction,assumed,10.1002/mrm.24560,Multi-B1 super-Lorentzian MT pool in white matter at 7T
+cest_7t_wm,macromolecules,bound,k_bound_to_water,16.0,8.0,65.0,1/s,assumed,10.1002/mrm.24560,MT exchange in white matter for multi-B1 CEST
+cest_7t_wm,macromolecules,bound,t2_bound,0.070,0.060,0.100,ms,assumed,10.1016/j.neuroimage.2015.12.032,Lorentzian T2 (for super-Lorentzian: 12 us)
+cest_7t_wm,macromolecules,bound,r1_bound,2.0,1.67,2.30,1/s,assumed,10.1016/j.neuroimage.2015.12.032,R1 of the macromolecular pool in white matter at 7T

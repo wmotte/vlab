@@ -1,0 +1,10 @@
+{
+  "name": "Preclinical 7T ex vivo volume/solenoid coil (30 mm)",
+  "source": "Geometry: 30 mm x 50 mm ex vivo coil at 7T (Papp et al. 2014, 10.1016/j.neuroimage.2014.04.001, sec. 2.2). No animal or human SAR limit; screened on heating of coil and specimen through peak B1+ (250 uT), B1+rms (20 uT) and RF duty cycle (20%), all three assumptions.",
+  "preclinical": true,
+  "transmit_channels": 1,
+  "b1_peak_max_ut": 250.0,
+  "b1_rms_max_ut": 20.0,
+  "rf_duty_cycle_max": 0.20,
+  "sar_head_w_per_kg_per_ut2": null
+}

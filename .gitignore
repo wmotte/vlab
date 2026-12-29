@@ -1,0 +1,14 @@
+/target
+/results/seq/
+/dist/
+/paper/build/
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+.hypothesis/
+.ipynb_checkpoints/
+.DS_Store
+*.log
+*.jsonl

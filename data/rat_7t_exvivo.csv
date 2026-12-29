@@ -1,0 +1,82 @@
+tissue,parameter,value,low,high,unit,evidence,lit_parameter,lit_tissue,source,note
+GM,m0,0.8,0.76,0.84,fraction,assumed,,,assumption,Water content of fixed rat cortex
+GM,t1,820,650,1050,ms,assumed,T1,GM,10.1002/mrm.21977,T1 shortened by 4% PFA fixation and room temperature (~21 C; Shepherd 2009)
+GM,t2,34.0,24.0,44.0,ms,assumed,T2,GM,10.1002/mrm.21977,PFA-fixed and rinsed in PBS (Shepherd 2009: washing partly restores the decrease caused by free formalin)
+GM,t2star,22.0,15.0,30.0,ms,assumed,T2star,GM,assumption,Intrinsic T2* of fixed cortex at 7T
+GM,bound_fraction,0.085,0.07,0.105,fraction,assumed,MT_bound_fraction,GM,10.1016/j.neuroimage.2010.10.065,Bound fraction raised relative to the in vivo 0.063 by protein cross-linking
+GM,k_bound_to_water,35.0,25.0,45.0,1/s,assumed,MT_k_bound_to_water,GM,assumption,Exchange rate at room temperature
+GM,r1_water,1.104758,0.994282,1.215234,1/s,derived,R1_water_pool,GM,10.1002/mrm.21977,Derived so that the slow eigenvalue of the two-pool model exactly equals T1
+GM,r1_bound,2.5,2.0,3.0,1/s,assumed,R1_bound,GM,assumption,Fixed relaxation rate of the bound pool as in the 7T two-pool model
+GM,t2_bound,0.07,0.01,0.1,ms,assumed,T2_bound,GM,assumption,"Effective Lorentzian line for vlab signal (super-Lorentzian: ~0.010 ms in Underhill 2011, 10.1016/j.neuroimage.2010.10.065)"
+WM,m0,0.7,0.65,0.75,fraction,assumed,,,assumption,Water content of fixed white matter
+WM,t1,680,550,850,ms,assumed,T1,WM,10.1002/mrm.21977,Shorter T1 in fixed corpus callosum at 7T
+WM,t2,28.0,20.0,36.0,ms,assumed,T2,WM,10.1002/mrm.21977,Fixed and rinsed in PBS
+WM,t2star,16.5,12.0,22.0,ms,assumed,T2star,WM,assumption,Shorter T2* from myelin susceptibility at 7T
+WM,bound_fraction,0.175,0.145,0.205,fraction,assumed,MT_bound_fraction,WM,10.1016/j.neuroimage.2010.10.065,Bound fraction raised relative to the in vivo 0.139 by fixation
+WM,k_bound_to_water,18.0,13.0,24.0,1/s,assumed,MT_k_bound_to_water,WM,assumption,Exchange rate at room temperature
+WM,r1_water,1.264041,1.137636,1.390445,1/s,derived,R1_water_pool,WM,10.1002/mrm.21977,Derived so that the slow eigenvalue of the two-pool model exactly equals T1
+WM,r1_bound,2.5,2.0,3.0,1/s,assumed,R1_bound,WM,assumption,Fixed relaxation rate of the bound pool as in the 7T two-pool model
+WM,t2_bound,0.07,0.01,0.1,ms,assumed,T2_bound,WM,assumption,"Effective Lorentzian line for vlab signal (super-Lorentzian: ~0.010 ms in Underhill 2011, 10.1016/j.neuroimage.2010.10.065)"
+STR,m0,0.78,0.74,0.82,fraction,assumed,,,assumption,Water content of fixed striatum
+STR,t1,770,620,950,ms,assumed,T1,STR,10.1002/mrm.21977,Fixed striatum at 7T
+STR,t2,32.5,23.0,42.0,ms,assumed,T2,STR,10.1002/mrm.21977,Fixed and rinsed in PBS
+STR,t2star,20.5,14.0,27.0,ms,assumed,T2star,STR,assumption,Assumption at 7T
+STR,bound_fraction,0.095,0.08,0.115,fraction,assumed,MT_bound_fraction,STR,10.1016/j.neuroimage.2010.10.065,Scaled relative to the in vivo 0.070
+STR,k_bound_to_water,27.0,20.0,35.0,1/s,assumed,MT_k_bound_to_water,STR,assumption,Assumption at room temperature
+STR,r1_water,1.17797,1.060173,1.295767,1/s,derived,R1_water_pool,STR,10.1002/mrm.21977,Derived so that the slow eigenvalue of the two-pool model exactly equals T1
+STR,r1_bound,2.5,2.0,3.0,1/s,assumed,R1_bound,STR,assumption,Fixed relaxation rate of the bound pool as in the 7T two-pool model
+STR,t2_bound,0.07,0.01,0.1,ms,assumed,T2_bound,STR,assumption,"Effective Lorentzian line for vlab signal (super-Lorentzian: ~0.010 ms in Underhill 2011, 10.1016/j.neuroimage.2010.10.065)"
+HIP,m0,0.81,0.77,0.85,fraction,assumed,,,assumption,Water content of fixed hippocampus
+HIP,t1,860,700,1080,ms,assumed,T1,HIP,10.1002/mrm.21977,Slightly longer T1 than cortex in fixed hippocampus
+HIP,t2,38.0,28.0,48.0,ms,assumed,T2,HIP,10.1002/mrm.21977,Longer T2 than cortex preserved after washing in PBS
+HIP,t2star,25.0,18.0,32.0,ms,assumed,T2star,HIP,assumption,Assumption at 7T
+HIP,bound_fraction,0.08,0.065,0.1,fraction,assumed,MT_bound_fraction,HIP,assumption,Assumption near fixed cortex
+HIP,k_bound_to_water,33.0,24.0,42.0,1/s,assumed,MT_k_bound_to_water,HIP,assumption,Assumption at room temperature
+HIP,r1_water,1.05104,0.945936,1.156144,1/s,derived,R1_water_pool,HIP,10.1002/mrm.21977,Derived so that the slow eigenvalue of the two-pool model exactly equals T1
+HIP,r1_bound,2.5,2.0,3.0,1/s,assumed,R1_bound,HIP,assumption,Fixed relaxation rate of the bound pool as in the 7T two-pool model
+HIP,t2_bound,0.07,0.01,0.1,ms,assumed,T2_bound,HIP,assumption,"Effective Lorentzian line for vlab signal (super-Lorentzian: ~0.010 ms in Underhill 2011, 10.1016/j.neuroimage.2010.10.065)"
+THAL,m0,0.77,0.73,0.81,fraction,assumed,,,assumption,Water content of fixed thalamus
+THAL,t1,740,600,920,ms,assumed,T1,THAL,10.1002/mrm.21977,Fixed thalamus at 7T
+THAL,t2,31.0,22.0,40.0,ms,assumed,T2,THAL,10.1002/mrm.21977,Fixed and rinsed in PBS
+THAL,t2star,19.5,14.0,26.0,ms,assumed,T2star,THAL,assumption,Assumption at 7T
+THAL,bound_fraction,0.09,0.075,0.11,fraction,assumed,MT_bound_fraction,THAL,10.1016/j.neuroimage.2010.10.065,Scaled relative to the in vivo 0.066
+THAL,k_bound_to_water,45.0,30.0,60.0,1/s,assumed,MT_k_bound_to_water,THAL,assumption,Assumption at room temperature
+THAL,r1_water,1.240576,1.116519,1.364634,1/s,derived,R1_water_pool,THAL,10.1002/mrm.21977,Derived so that the slow eigenvalue of the two-pool model exactly equals T1
+THAL,r1_bound,2.5,2.0,3.0,1/s,assumed,R1_bound,THAL,assumption,Fixed relaxation rate of the bound pool as in the 7T two-pool model
+THAL,t2_bound,0.07,0.01,0.1,ms,assumed,T2_bound,THAL,assumption,"Effective Lorentzian line for vlab signal (super-Lorentzian: ~0.010 ms in Underhill 2011, 10.1016/j.neuroimage.2010.10.065)"
+DGM,m0,0.75,0.71,0.79,fraction,assumed,,,assumption,Water content of fixed deep nuclei
+DGM,t1,700,560,880,ms,assumed,T1,DGM,10.1002/mrm.21977,Fixed iron-rich nuclei at 7T
+DGM,t2,27.0,19.0,35.0,ms,assumed,T2,DGM,10.1002/mrm.21977,Shorter T2 from iron and fixation
+DGM,t2star,15.0,10.0,21.0,ms,assumed,T2star,DGM,assumption,Strong T2* shortening in iron-rich nuclei
+DGM,bound_fraction,0.1,0.085,0.12,fraction,assumed,MT_bound_fraction,DGM,assumption,Scaled relative to the in vivo 0.073
+DGM,k_bound_to_water,40.0,28.0,52.0,1/s,assumed,MT_k_bound_to_water,DGM,assumption,Assumption at room temperature
+DGM,r1_water,1.312629,1.181366,1.443892,1/s,derived,R1_water_pool,DGM,10.1002/mrm.21977,Derived so that the slow eigenvalue of the two-pool model exactly equals T1
+DGM,r1_bound,2.5,2.0,3.0,1/s,assumed,R1_bound,DGM,assumption,Fixed relaxation rate of the bound pool as in the 7T two-pool model
+DGM,t2_bound,0.07,0.01,0.1,ms,assumed,T2_bound,DGM,assumption,"Effective Lorentzian line for vlab signal (super-Lorentzian: ~0.010 ms in Underhill 2011, 10.1016/j.neuroimage.2010.10.065)"
+CBL,m0,0.79,0.75,0.83,fraction,assumed,,,assumption,Water content of fixed cerebellum
+CBL,t1,800,640,1000,ms,assumed,T1,CBL,10.1002/mrm.21977,Fixed cerebellum at 7T
+CBL,t2,35.0,25.0,45.0,ms,assumed,T2,CBL,10.1002/mrm.21977,Fixed and rinsed in PBS
+CBL,t2star,22.0,16.0,29.0,ms,assumed,T2star,CBL,assumption,Assumption at 7T
+CBL,bound_fraction,0.078,0.064,0.095,fraction,assumed,MT_bound_fraction,CBL,10.1016/j.neuroimage.2010.10.065,Scaled relative to the in vivo 0.057
+CBL,k_bound_to_water,31.0,22.0,40.0,1/s,assumed,MT_k_bound_to_water,CBL,assumption,Assumption at room temperature
+CBL,r1_water,1.14835,1.033515,1.263185,1/s,derived,R1_water_pool,CBL,10.1002/mrm.21977,Derived so that the slow eigenvalue of the two-pool model exactly equals T1
+CBL,r1_bound,2.5,2.0,3.0,1/s,assumed,R1_bound,CBL,assumption,Fixed relaxation rate of the bound pool as in the 7T two-pool model
+CBL,t2_bound,0.07,0.01,0.1,ms,assumed,T2_bound,CBL,assumption,"Effective Lorentzian line for vlab signal (super-Lorentzian: ~0.010 ms in Underhill 2011, 10.1016/j.neuroimage.2010.10.065)"
+BSTEM,m0,0.73,0.69,0.77,fraction,assumed,,,assumption,Water content of fixed brainstem
+BSTEM,t1,710,570,890,ms,assumed,T1,BSTEM,10.1002/mrm.21977,Fixed brainstem at 7T
+BSTEM,t2,29.5,21.0,38.0,ms,assumed,T2,BSTEM,10.1002/mrm.21977,Fixed and rinsed in PBS
+BSTEM,t2star,17.5,12.0,24.0,ms,assumed,T2star,BSTEM,assumption,Assumption at 7T
+BSTEM,bound_fraction,0.145,0.12,0.175,fraction,assumed,MT_bound_fraction,BSTEM,10.1016/j.neuroimage.2010.10.065,Scaled relative to the in vivo 0.113
+BSTEM,k_bound_to_water,19.0,14.0,25.0,1/s,assumed,MT_k_bound_to_water,BSTEM,assumption,Assumption at room temperature
+BSTEM,r1_water,1.233391,1.110052,1.35673,1/s,derived,R1_water_pool,BSTEM,10.1002/mrm.21977,Derived so that the slow eigenvalue of the two-pool model exactly equals T1
+BSTEM,r1_bound,2.5,2.0,3.0,1/s,assumed,R1_bound,BSTEM,assumption,Fixed relaxation rate of the bound pool as in the 7T two-pool model
+BSTEM,t2_bound,0.07,0.01,0.1,ms,assumed,T2_bound,BSTEM,assumption,"Effective Lorentzian line for vlab signal (super-Lorentzian: ~0.010 ms in Underhill 2011, 10.1016/j.neuroimage.2010.10.065)"
+CSF,m0,1.0,1.0,1.0,fraction,assumed,,,definition,PBS/fluid in ventricles = 1.0
+CSF,t1,2600,2200,3200,ms,assumed,T1,CSF,assumption,PBS fluid at room temperature (~21 C) at 7T
+CSF,t2,120.0,80.0,400.0,ms,assumed,T2,CSF,assumption,PBS in ventricles
+CSF,t2star,80.0,45.0,120.0,ms,assumed,T2star,CSF,assumption,Shorter than T2
+CSF,bound_fraction,0.0,0.0,0.0,fraction,assumed,MT_bound_fraction,CSF,definition,No bound pool
+CSF,k_bound_to_water,0.0,0.0,0.0,1/s,assumed,MT_k_bound_to_water,CSF,definition,No exchange
+CSF,r1_water,0.384615,0.346154,0.423077,1/s,derived,R1_water_pool,CSF,assumption,Derived so that the slow eigenvalue of the two-pool model exactly equals T1
+CSF,r1_bound,0.384615,0.308,0.462,1/s,assumed,R1_bound,CSF,assumption,Fixed relaxation rate of the bound pool as in the 7T two-pool model
+CSF,t2_bound,0.07,0.01,0.1,ms,assumed,T2_bound,CSF,assumption,"Effective Lorentzian line for vlab signal (super-Lorentzian: ~0.010 ms in Underhill 2011, 10.1016/j.neuroimage.2010.10.065)"

@@ -1,0 +1,8 @@
+{
+  "name": "Bruker BioSpec 7T BGA-12S HP / BGA12S2 insert (ID 110-114 mm)",
+  "source": "Hardware peak: 660 mT/m and 4570 T/m/s from Deruelle et al. 2020 (10.3389/fninf.2020.00022, Table 1, Bruker BioSpec 7T with BGA12S2 110 mm insert). RMS limit (220 mT/m = 1/3 of peak) and maximum duty cycle (0.50) are assumptions for the load of a water-cooled insert. Human PNS is switched off (preclinical=true).",
+  "preclinical": true,
+  "x": {"gradient_mt_per_m": 660.0, "slew_t_per_m_per_s": 4570.0, "gradient_rms_mt_per_m": 220.0, "gradient_duty_cycle_max": 0.50},
+  "y": {"gradient_mt_per_m": 660.0, "slew_t_per_m_per_s": 4570.0, "gradient_rms_mt_per_m": 220.0, "gradient_duty_cycle_max": 0.50},
+  "z": {"gradient_mt_per_m": 660.0, "slew_t_per_m_per_s": 4570.0, "gradient_rms_mt_per_m": 220.0, "gradient_duty_cycle_max": 0.50}
+}

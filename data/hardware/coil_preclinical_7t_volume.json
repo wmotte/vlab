@@ -1,0 +1,11 @@
+{
+  "name": "Preclinical 7T volume transmit coil (72 mm, rat in vivo)",
+  "source": "Geometry: 72 mm volume transmit coil on a Bruker 7T (Deruelle et al. 2020, 10.3389/fninf.2020.00022, Table 1). Peak B1+ (150 uT), B1+rms limit (12 uT), RF duty cycle (15%), conversion to rodent SAR (0.08 W/kg per uT^2) and the 6-min mean SAR design limit (4.0 W/kg) are assumptions until a calibration of the coil itself is available.",
+  "preclinical": true,
+  "transmit_channels": 1,
+  "b1_peak_max_ut": 150.0,
+  "b1_rms_max_ut": 12.0,
+  "rf_duty_cycle_max": 0.15,
+  "sar_head_w_per_kg_per_ut2": 0.08,
+  "sar_head_limit_w_per_kg": 4.0
+}

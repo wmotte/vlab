@@ -1,0 +1,731 @@
+{
+  "draws": 445,
+  "screen": {
+    "eligible": 255,
+    "RF": 143,
+    "gradient": 47
+  },
+  "reproduction": {
+    "off": {
+      "different_at_saved_precision": [],
+      "largest_difference_from_table": 3.950079973703835e-08
+    },
+    "difference": {
+      "different_at_saved_precision": [],
+      "largest_difference_from_table": 4.87473158588235e-08
+    }
+  },
+  "selected_samples": 4384,
+  "selected_reference_spins": {
+    "32768": 60,
+    "262144": 40
+  },
+  "original_upper_95": 0.03621669264517641,
+  "groups": {
+    "counted": {
+      "original": {
+        "draws": 100,
+        "answer": 100,
+        "refused": 0,
+        "failed": 0,
+        "adjusted": {
+          "median": 0.0,
+          "maximum": 0.00602577236073417,
+          "seed_at_maximum": 2000370,
+          "pass_count": 100,
+          "above": 0,
+          "above_seeds": []
+        },
+        "scaled": {
+          "median": 0.0010678037347912834,
+          "maximum": 0.0073450298933674055,
+          "seed_at_maximum": 2000370,
+          "pass_count": 100,
+          "above": 0,
+          "above_seeds": []
+        },
+        "fixed": {
+          "median": 0.0013138703291533465,
+          "maximum": 0.007352177071632688,
+          "seed_at_maximum": 2000370,
+          "pass_count": 100,
+          "above": 0,
+          "above_seeds": []
+        },
+        "absolute": {
+          "median": 7.51965734494724e-05,
+          "maximum": 0.0019374377997302596,
+          "seed_at_maximum": 2000081
+        },
+        "fixed_absolute": {
+          "median": 9.828088808925077e-05,
+          "maximum": 0.002282450869917281,
+          "seed_at_maximum": 2000081
+        },
+        "phase_change_rad": {
+          "median": 0.00012867894063426657,
+          "maximum": 0.0028410069944828946,
+          "seed_at_maximum": 2000072
+        }
+      },
+      "larger_all": {
+        "draws": 100,
+        "answer": 100,
+        "refused": 0,
+        "failed": 0,
+        "adjusted": {
+          "median": 0.0002955736596802622,
+          "maximum": 0.006791113787898936,
+          "seed_at_maximum": 2000370,
+          "pass_count": 100,
+          "above": 0,
+          "above_seeds": []
+        },
+        "scaled": {
+          "median": 0.0006109412893822263,
+          "maximum": 0.006957491188416416,
+          "seed_at_maximum": 2000370,
+          "pass_count": 100,
+          "above": 0,
+          "above_seeds": []
+        },
+        "fixed": {
+          "median": 0.0007532477782357832,
+          "maximum": 0.006968180124610011,
+          "seed_at_maximum": 2000370,
+          "pass_count": 100,
+          "above": 0,
+          "above_seeds": []
+        },
+        "absolute": {
+          "median": 3.3263715937008194e-05,
+          "maximum": 0.0014739067397500439,
+          "seed_at_maximum": 2000081
+        },
+        "fixed_absolute": {
+          "median": 4.8654951479598844e-05,
+          "maximum": 0.0014740818639094066,
+          "seed_at_maximum": 2000081
+        },
+        "phase_change_rad": {
+          "median": 3.086459835615965e-05,
+          "maximum": 0.004164867576148086,
+          "seed_at_maximum": 2000316
+        }
+      },
+      "larger_by_group": {
+        "counted": {
+          "draws": 100,
+          "answer": 100,
+          "refused": 0,
+          "failed": 0,
+          "adjusted": {
+            "median": 0.0002955736596802622,
+            "maximum": 0.006791113787898936,
+            "seed_at_maximum": 2000370,
+            "pass_count": 100,
+            "above": 0,
+            "above_seeds": []
+          },
+          "scaled": {
+            "median": 0.0006109412893822263,
+            "maximum": 0.006957491188416416,
+            "seed_at_maximum": 2000370,
+            "pass_count": 100,
+            "above": 0,
+            "above_seeds": []
+          },
+          "fixed": {
+            "median": 0.0007532477782357832,
+            "maximum": 0.006968180124610011,
+            "seed_at_maximum": 2000370,
+            "pass_count": 100,
+            "above": 0,
+            "above_seeds": []
+          },
+          "absolute": {
+            "median": 3.3263715937008194e-05,
+            "maximum": 0.0014739067397500439,
+            "seed_at_maximum": 2000081
+          },
+          "fixed_absolute": {
+            "median": 4.8654951479598844e-05,
+            "maximum": 0.0014740818639094066,
+            "seed_at_maximum": 2000081
+          },
+          "phase_change_rad": {
+            "median": 3.086459835615965e-05,
+            "maximum": 0.004164867576148086,
+            "seed_at_maximum": 2000316
+          }
+        },
+        "reference uncertain": {
+          "draws": 0,
+          "answer": 0,
+          "refused": 0,
+          "failed": 0
+        },
+        "too weak": {
+          "draws": 0,
+          "answer": 0,
+          "refused": 0,
+          "failed": 0
+        }
+      }
+    },
+    "reference uncertain": {
+      "original": {
+        "draws": 112,
+        "answer": 88,
+        "refused": 24,
+        "failed": 0,
+        "adjusted": {
+          "median": 0.0,
+          "maximum": 1.6492418137470517e-05,
+          "seed_at_maximum": 2000244,
+          "pass_count": 88,
+          "above": 0,
+          "above_seeds": []
+        },
+        "scaled": {
+          "median": 0.017679257632246495,
+          "maximum": 0.7319427351282395,
+          "seed_at_maximum": 2000015,
+          "pass_count": 48,
+          "above": 40,
+          "above_seeds": [
+            2000002,
+            2000015,
+            2000017,
+            2000042,
+            2000044,
+            2000052,
+            2000059,
+            2000075,
+            2000079,
+            2000082,
+            2000110,
+            2000115,
+            2000126,
+            2000133,
+            2000163,
+            2000190,
+            2000195,
+            2000206,
+            2000209,
+            2000227,
+            2000230,
+            2000237,
+            2000249,
+            2000255,
+            2000263,
+            2000270,
+            2000280,
+            2000282,
+            2000289,
+            2000292,
+            2000299,
+            2000311,
+            2000320,
+            2000327,
+            2000356,
+            2000396,
+            2000414,
+            2000420,
+            2000421,
+            2000422
+          ]
+        },
+        "fixed": {
+          "median": 0.0184694707925147,
+          "maximum": 0.7319400524441853,
+          "seed_at_maximum": 2000015,
+          "pass_count": 48,
+          "above": 40,
+          "above_seeds": [
+            2000002,
+            2000015,
+            2000017,
+            2000044,
+            2000052,
+            2000059,
+            2000075,
+            2000082,
+            2000110,
+            2000115,
+            2000126,
+            2000133,
+            2000163,
+            2000190,
+            2000195,
+            2000206,
+            2000209,
+            2000225,
+            2000227,
+            2000230,
+            2000237,
+            2000249,
+            2000255,
+            2000263,
+            2000270,
+            2000280,
+            2000282,
+            2000289,
+            2000292,
+            2000299,
+            2000311,
+            2000313,
+            2000320,
+            2000327,
+            2000356,
+            2000396,
+            2000414,
+            2000420,
+            2000421,
+            2000422
+          ]
+        },
+        "absolute": {
+          "median": 0.000341085347031516,
+          "maximum": 0.003846854498182998,
+          "seed_at_maximum": 2000227
+        },
+        "fixed_absolute": {
+          "median": 0.00043179021045534134,
+          "maximum": 0.004483017163819407,
+          "seed_at_maximum": 2000227
+        },
+        "phase_change_rad": {
+          "median": 0.0011372194425020821,
+          "maximum": 0.14112068503129785,
+          "seed_at_maximum": 2000313
+        }
+      },
+      "larger_all": {
+        "draws": 112,
+        "answer": 88,
+        "refused": 24,
+        "failed": 0,
+        "adjusted": {
+          "median": 0.0,
+          "maximum": 0.0023762824221429013,
+          "seed_at_maximum": 2000163,
+          "pass_count": 88,
+          "above": 0,
+          "above_seeds": []
+        },
+        "scaled": {
+          "median": 0.006064322241579333,
+          "maximum": 0.3086636485117266,
+          "seed_at_maximum": 2000015,
+          "pass_count": 70,
+          "above": 18,
+          "above_seeds": [
+            2000002,
+            2000015,
+            2000044,
+            2000075,
+            2000082,
+            2000133,
+            2000249,
+            2000255,
+            2000263,
+            2000280,
+            2000289,
+            2000313,
+            2000320,
+            2000327,
+            2000414,
+            2000420,
+            2000421,
+            2000422
+          ]
+        },
+        "fixed": {
+          "median": 0.006865719553346677,
+          "maximum": 0.30866233981425945,
+          "seed_at_maximum": 2000015,
+          "pass_count": 71,
+          "above": 17,
+          "above_seeds": [
+            2000002,
+            2000015,
+            2000075,
+            2000082,
+            2000133,
+            2000249,
+            2000255,
+            2000263,
+            2000280,
+            2000289,
+            2000313,
+            2000320,
+            2000327,
+            2000414,
+            2000420,
+            2000421,
+            2000422
+          ]
+        },
+        "absolute": {
+          "median": 0.00014329156780087347,
+          "maximum": 0.0013452428222832575,
+          "seed_at_maximum": 2000380
+        },
+        "fixed_absolute": {
+          "median": 0.00016852379413738689,
+          "maximum": 0.0013452426986003262,
+          "seed_at_maximum": 2000380
+        },
+        "phase_change_rad": {
+          "median": 0.0007990018061874511,
+          "maximum": 0.03859149114618435,
+          "seed_at_maximum": 2000133
+        }
+      },
+      "larger_by_group": {
+        "counted": {
+          "draws": 28,
+          "answer": 27,
+          "refused": 1,
+          "failed": 0,
+          "adjusted": {
+            "median": 0.0,
+            "maximum": 0.0021968136391634662,
+            "seed_at_maximum": 2000141,
+            "pass_count": 27,
+            "above": 0,
+            "above_seeds": []
+          },
+          "scaled": {
+            "median": 0.003004853801034444,
+            "maximum": 0.007308493051282309,
+            "seed_at_maximum": 2000237,
+            "pass_count": 27,
+            "above": 0,
+            "above_seeds": []
+          },
+          "fixed": {
+            "median": 0.0034942591491471478,
+            "maximum": 0.007298544134303763,
+            "seed_at_maximum": 2000237,
+            "pass_count": 27,
+            "above": 0,
+            "above_seeds": []
+          },
+          "absolute": {
+            "median": 0.00010904812539180041,
+            "maximum": 0.000853173521643354,
+            "seed_at_maximum": 2000436
+          },
+          "fixed_absolute": {
+            "median": 0.00015164589960966283,
+            "maximum": 0.0008417190036159894,
+            "seed_at_maximum": 2000436
+          },
+          "phase_change_rad": {
+            "median": 0.0005423725791596744,
+            "maximum": 0.003820643029510029,
+            "seed_at_maximum": 2000322
+          }
+        },
+        "reference uncertain": {
+          "draws": 80,
+          "answer": 61,
+          "refused": 19,
+          "failed": 0,
+          "adjusted": {
+            "median": 0.0,
+            "maximum": 0.0023762824221429013,
+            "seed_at_maximum": 2000163,
+            "pass_count": 61,
+            "above": 0,
+            "above_seeds": []
+          },
+          "scaled": {
+            "median": 0.009868035933163594,
+            "maximum": 0.3086636485117266,
+            "seed_at_maximum": 2000015,
+            "pass_count": 43,
+            "above": 18,
+            "above_seeds": [
+              2000002,
+              2000015,
+              2000044,
+              2000075,
+              2000082,
+              2000133,
+              2000249,
+              2000255,
+              2000263,
+              2000280,
+              2000289,
+              2000313,
+              2000320,
+              2000327,
+              2000414,
+              2000420,
+              2000421,
+              2000422
+            ]
+          },
+          "fixed": {
+            "median": 0.009791592809817125,
+            "maximum": 0.30866233981425945,
+            "seed_at_maximum": 2000015,
+            "pass_count": 44,
+            "above": 17,
+            "above_seeds": [
+              2000002,
+              2000015,
+              2000075,
+              2000082,
+              2000133,
+              2000249,
+              2000255,
+              2000263,
+              2000280,
+              2000289,
+              2000313,
+              2000320,
+              2000327,
+              2000414,
+              2000420,
+              2000421,
+              2000422
+            ]
+          },
+          "absolute": {
+            "median": 0.00014590069929994824,
+            "maximum": 0.0013452428222832575,
+            "seed_at_maximum": 2000380
+          },
+          "fixed_absolute": {
+            "median": 0.00017023664507026897,
+            "maximum": 0.0013452426986003262,
+            "seed_at_maximum": 2000380
+          },
+          "phase_change_rad": {
+            "median": 0.0008273654015824813,
+            "maximum": 0.03859149114618435,
+            "seed_at_maximum": 2000133
+          }
+        },
+        "too weak": {
+          "draws": 4,
+          "answer": 0,
+          "refused": 4,
+          "failed": 0
+        }
+      }
+    },
+    "too weak": {
+      "original": {
+        "draws": 43,
+        "answer": 5,
+        "refused": 38,
+        "failed": 0,
+        "adjusted": {
+          "median": 0.0,
+          "maximum": 1.57385762066416e-05,
+          "seed_at_maximum": 2000368,
+          "pass_count": 5,
+          "above": 0,
+          "above_seeds": []
+        },
+        "scaled": {
+          "median": 0.004139154754394196,
+          "maximum": 0.7279315039256492,
+          "seed_at_maximum": 2000235,
+          "pass_count": 4,
+          "above": 1,
+          "above_seeds": [
+            2000235
+          ]
+        },
+        "fixed": {
+          "median": 0.0060458815825906375,
+          "maximum": 0.7279314917538824,
+          "seed_at_maximum": 2000235,
+          "pass_count": 4,
+          "above": 1,
+          "above_seeds": [
+            2000235
+          ]
+        },
+        "absolute": {
+          "median": 4.1391547543941965e-06,
+          "maximum": 0.0007279315039256492,
+          "seed_at_maximum": 2000235
+        },
+        "fixed_absolute": {
+          "median": 6.045881582590638e-06,
+          "maximum": 0.0007279314917538824,
+          "seed_at_maximum": 2000235
+        },
+        "phase_change_rad": {
+          "median": 0.00738219145931616,
+          "maximum": 0.12025675302126208,
+          "seed_at_maximum": 2000235
+        }
+      },
+      "larger_all": {
+        "draws": 43,
+        "answer": 5,
+        "refused": 38,
+        "failed": 0,
+        "adjusted": {
+          "median": 0.0,
+          "maximum": 1.5737703414013172e-05,
+          "seed_at_maximum": 2000368,
+          "pass_count": 5,
+          "above": 0,
+          "above_seeds": []
+        },
+        "scaled": {
+          "median": 0.00012335255156769898,
+          "maximum": 0.02773789306789234,
+          "seed_at_maximum": 2000235,
+          "pass_count": 4,
+          "above": 1,
+          "above_seeds": [
+            2000235
+          ]
+        },
+        "fixed": {
+          "median": 0.00012448803336812496,
+          "maximum": 0.027737589918924815,
+          "seed_at_maximum": 2000235,
+          "pass_count": 4,
+          "above": 1,
+          "above_seeds": [
+            2000235
+          ]
+        },
+        "absolute": {
+          "median": 1.2335255156769897e-07,
+          "maximum": 2.7737893067892342e-05,
+          "seed_at_maximum": 2000235
+        },
+        "fixed_absolute": {
+          "median": 1.2448803336812495e-07,
+          "maximum": 2.7737589918924815e-05,
+          "seed_at_maximum": 2000235
+        },
+        "phase_change_rad": {
+          "median": 2.4605015009140476e-06,
+          "maximum": 2.6344295182722655,
+          "seed_at_maximum": 2000235
+        }
+      },
+      "larger_by_group": {
+        "counted": {
+          "draws": 0,
+          "answer": 0,
+          "refused": 0,
+          "failed": 0
+        },
+        "reference uncertain": {
+          "draws": 2,
+          "answer": 0,
+          "refused": 2,
+          "failed": 0
+        },
+        "too weak": {
+          "draws": 41,
+          "answer": 5,
+          "refused": 36,
+          "failed": 0,
+          "adjusted": {
+            "median": 0.0,
+            "maximum": 1.5737703414013172e-05,
+            "seed_at_maximum": 2000368,
+            "pass_count": 5,
+            "above": 0,
+            "above_seeds": []
+          },
+          "scaled": {
+            "median": 0.00012335255156769898,
+            "maximum": 0.02773789306789234,
+            "seed_at_maximum": 2000235,
+            "pass_count": 4,
+            "above": 1,
+            "above_seeds": [
+              2000235
+            ]
+          },
+          "fixed": {
+            "median": 0.00012448803336812496,
+            "maximum": 0.027737589918924815,
+            "seed_at_maximum": 2000235,
+            "pass_count": 4,
+            "above": 1,
+            "above_seeds": [
+              2000235
+            ]
+          },
+          "absolute": {
+            "median": 1.2335255156769897e-07,
+            "maximum": 2.7737893067892342e-05,
+            "seed_at_maximum": 2000235
+          },
+          "fixed_absolute": {
+            "median": 1.2448803336812495e-07,
+            "maximum": 2.7737589918924815e-05,
+            "seed_at_maximum": 2000235
+          },
+          "phase_change_rad": {
+            "median": 2.4605015009140476e-06,
+            "maximum": 2.6344295182722655,
+            "seed_at_maximum": 2000235
+          }
+        }
+      }
+    }
+  },
+  "all_passing_larger_reference_checks": {
+    "draws": 128,
+    "answer": 127,
+    "refused": 1,
+    "failed": 0,
+    "adjusted": {
+      "median": 0.00017802350226178641,
+      "maximum": 0.006791113787898936,
+      "seed_at_maximum": 2000370,
+      "pass_count": 127,
+      "above": 0,
+      "above_seeds": []
+    },
+    "scaled": {
+      "median": 0.0008076740068503358,
+      "maximum": 0.007308493051282309,
+      "seed_at_maximum": 2000237,
+      "pass_count": 127,
+      "above": 0,
+      "above_seeds": []
+    },
+    "fixed": {
+      "median": 0.001026521057821044,
+      "maximum": 0.007298544134303763,
+      "seed_at_maximum": 2000237,
+      "pass_count": 127,
+      "above": 0,
+      "above_seeds": []
+    },
+    "absolute": {
+      "median": 6.890658496199142e-05,
+      "maximum": 0.0014739067397500439,
+      "seed_at_maximum": 2000081
+    },
+    "fixed_absolute": {
+      "median": 7.442519889339057e-05,
+      "maximum": 0.0014740818639094066,
+      "seed_at_maximum": 2000081
+    },
+    "phase_change_rad": {
+      "median": 6.002211956911309e-05,
+      "maximum": 0.004164867576148086,
+      "seed_at_maximum": 2000316
+    }
+  }
+}

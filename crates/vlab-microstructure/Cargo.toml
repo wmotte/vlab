@@ -1,0 +1,22 @@
+[package]
+name = "vlab-microstructure"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "3D Monte-Carlo diffusion and myelin susceptibility simulator for vlab"
+
+[lints]
+workspace = true
+
+[features]
+default = []
+metal = ["vlab-metal/metal"]
+
+[dependencies]
+rayon.workspace = true
+serde.workspace = true
+vlab-metal.workspace = true
+vlab-primitives.workspace = true
+vlab-pulseq.workspace = true

@@ -1,0 +1,18 @@
+{
+  "name": "Parametric 7T GIRF and eddy currents (assumption)",
+  "source": "Low-pass bandwidth of 19 kHz for the Philips Achieva 7T from Vannesjo 2010 (ISMRM #618); delays, linear eddy currents and B0 eddy currents are assumptions for virtual sensitivity tests (not a measurement of the Utrecht 7T).",
+  "raster_s": 1e-5,
+  "steady_state": false,
+  "model": "parametric",
+  "scale": [1.0, 1.0, 1.0],
+  "delay_s": [3e-6, 3e-6, 4e-6],
+  "lowpass_hz": [19000.0, 19000.0, 19000.0],
+  "eddy_linear": [
+    {"from_axis": 0, "to_axis": 0, "amplitude": 0.002, "tau_s": 0.005},
+    {"from_axis": 1, "to_axis": 1, "amplitude": 0.002, "tau_s": 0.005},
+    {"from_axis": 2, "to_axis": 2, "amplitude": 0.003, "tau_s": 0.010}
+  ],
+  "eddy_b0": [
+    {"from_axis": 2, "hz_per_t_per_m": 25.0, "tau_s": 0.010}
+  ]
+}

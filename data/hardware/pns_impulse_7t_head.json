@@ -1,0 +1,9 @@
+{
+  "name": "7T Impulse asymmetric head gradient (Feinberg 2023 / Dietz 2024; chronaxie measured, IEC scale assumed)",
+  "source": "7T NexGen Impulse head gradient (Feinberg et al. 2023, Nature Methods 10.1038/s41592-023-02068-7; 200 mT/m, 900 T/m/s). The experimentally reported chronaxie lies in 0.49-0.78 ms (median 0.635 ms used); the IEC-equivalent rheobase (20 T/s) and effective axis lengths (0.18/0.18/0.20 m) are assumptions for lack of published SAFE filter weights.",
+  "limit_percent": 80.0,
+  "model": "iec_hyperbolic",
+  "rheobase_t_per_s": 20.0,
+  "chronaxie_s": 0.000635,
+  "axis_scale_m": [0.18, 0.18, 0.20]
+}

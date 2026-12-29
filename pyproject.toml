@@ -1,0 +1,40 @@
+[project]
+name = "vlab"
+version = "0.1.0"
+description = "Python interface to vlab, a virtual MRI scanner for Pulseq files"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+license = "Apache-2.0"
+authors = [{ name = "Willem M. Otte" }]
+dependencies = ["numpy>=2"]
+
+[project.urls]
+Repository = "https://github.com/wmotte/vlab"
+
+[dependency-groups]
+dev = ["pytest>=8", "pytest-xdist>=3", "ruff>=0.9", "scipy>=1.15", "pypulseq>=1.5,<1.6", "h5py>=3"]
+mrzero = ["mrzerocore>=1.6.1"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["python/vlab"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests/python", "validation/reference"]
+pythonpath = ["validation/reference"]
+
+[tool.ruff]
+line-length = 110
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "B", "UP", "W", "I"]
+ignore = ["E402", "E702", "E731", "E741", "B007", "B905"]
+
+[tool.ruff.lint.isort]
+known-third-party = ["vlab"]
+
+[tool.ruff.lint.per-file-ignores]
+"validation/reference/*" = ["B023"]  # functions made in a loop are only called in that same pass

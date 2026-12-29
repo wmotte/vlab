@@ -1,0 +1,18 @@
+[package]
+name = "vlab-metal"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Metal GPU kernels and their safe Rust interface"
+
+[features]
+default = []
+metal = []
+
+[lints]
+workspace = true
+
+[dependencies]
+vlab-primitives.workspace = true

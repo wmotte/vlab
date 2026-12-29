@@ -1,0 +1,9 @@
+{
+  "name": "IEC 60601-2-33 standard reference for body gradients (assumed scale factor)",
+  "source": "Rheobase (20 T/s), chronaxie (0.36 ms) and normal mode (80%) from IEC 60601-2-33; the effective axis length of 0.33 m per axis is an assumption for an ordinary 7T body gradient coil until the hardware file of the scanner is available.",
+  "limit_percent": 80.0,
+  "model": "iec_hyperbolic",
+  "rheobase_t_per_s": 20.0,
+  "chronaxie_s": 0.00036,
+  "axis_scale_m": [0.33, 0.33, 0.33]
+}

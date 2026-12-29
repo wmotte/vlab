@@ -1,0 +1,28 @@
+tissue,parameter,value,low,high,unit,evidence,lit_parameter,lit_tissue,source,note
+GM,m0,0.81,0.79,0.83,fraction,measured,water_content,GM,10.1016/j.neuroimage.2005.12.063,Water content at 1.5T; does not depend on the field. CSF is 1.
+GM,t1,2033,1920,2163,ms,derived,,,10.1016/j.neuroimage.2020.116700,Slow T1 of the four MT values below; range is that of the 7T studies in the literature table
+GM,t2,55,50,70,ms,measured,T2,GM,10.1002/mrm.10433,Paired with white matter 46 ms; the range follows Bartha 2002
+GM,t2star,33.2,31.9,34.5,ms,measured,T2star,GM,10.1016/j.mri.2007.02.014,
+GM,bound_fraction,0.096,0.080,0.112,fraction,measured,MT_bound_fraction,GM,10.1016/j.neuroimage.2020.116700,Range is twice the standard deviation
+GM,k_bound_to_water,7.396,4.9,9.9,1/s,derived,,,10.1016/j.neuroimage.2020.116700,0.71 per second per total pool divided by 0.096
+GM,r1_water,0.37,0.35,0.39,1/s,measured,R1_water_pool,GM,10.1016/j.neuroimage.2020.116700,
+GM,r1_bound,1.85,1.67,2.03,1/s,assumed,,,10.1016/j.neuroimage.2020.116700,Measured by the authors in the splenium and adopted for the cortex
+GM,t2_bound,0.070,0.060,0.100,ms,assumed,,,10.1016/j.neuroimage.2015.12.032,Lorentzian line; value from the authors’ simulations
+WM,m0,0.71,0.66,0.73,fraction,measured,water_content,WM,10.1016/j.neuroimage.2005.12.063,Lower bound follows from the ratio 0.818 of MR-STAT at 3T (10.1002/mrm.30384)
+WM,t1,1292,1126,1394,ms,derived,,,10.1016/j.neuroimage.2015.12.032,Slow T1 of the four MT values below; range is that of the 7T studies in the literature table
+WM,t2,46,44,75,ms,measured,T2,WM,10.1002/mrm.10433,Paired with cortex 55 ms; the range follows Bartha 2002
+WM,t2star,26.8,25.6,32.0,ms,measured,T2star,WM,10.1016/j.mri.2007.02.014,
+WM,bound_fraction,0.268,0.242,0.294,fraction,measured,MT_bound_fraction,WM_corpus_callosum,10.1016/j.neuroimage.2015.12.032,Measured in the corpus callosum; assumption that white matter below the cortex is the same
+WM,k_bound_to_water,5.58,4.5,6.7,1/s,measured,MT_k_bound_to_water,WM_corpus_callosum,10.1016/j.neuroimage.2015.12.032,
+WM,r1_water,0.406,0.370,0.442,1/s,measured,R1_water_pool,WM_corpus_callosum,10.1016/j.neuroimage.2015.12.032,
+WM,r1_bound,2.0,1.67,2.3,1/s,assumed,,,10.1016/j.neuroimage.2015.12.032,
+WM,t2_bound,0.070,0.060,0.100,ms,assumed,,,10.1016/j.neuroimage.2015.12.032,Lorentzian line; value from the authors’ simulations
+CSF,m0,1.0,1.0,1.0,fraction,assumed,,,definition,Choice of scale: CSF is pure water
+CSF,t1,4425,4151,4699,ms,measured,T1,CSF,10.1002/mrm.21122,Range is twice the standard deviation
+CSF,t2,141,87,2000,ms,measured,T2app_long_tcp,CSF,10.1002/mrm.10112,Upper bound is the 2000 ms that Visser 2010 uses (10.1002/mrm.22397)
+CSF,t2star,100,50,141,ms,assumed,,,assumption,No measurement found; lower than T2
+CSF,bound_fraction,0.0,0.0,0.0,fraction,assumed,,,definition,CSF has no bound pool
+CSF,k_bound_to_water,0.0,0.0,0.0,1/s,assumed,,,definition,
+CSF,r1_water,0.22599,0.213,0.241,1/s,derived,,,10.1002/mrm.21122,1 divided by T1
+CSF,r1_bound,0.22599,0.213,0.241,1/s,assumed,,,definition,No effect as long as the bound fraction is zero
+CSF,t2_bound,0.070,0.060,0.100,ms,assumed,,,definition,No effect as long as the bound fraction is zero

@@ -1,0 +1,23 @@
+[package]
+name = "vlab-core"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Primitives, Pulseq, scanner models, fields, safety screening and Metal kernels under one name"
+
+[features]
+default = []
+metal = ["vlab-metal/metal", "vlab-em/metal"]
+
+[lints]
+workspace = true
+
+[dependencies]
+vlab-em.workspace = true
+vlab-hardware.workspace = true
+vlab-metal.workspace = true
+vlab-primitives.workspace = true
+vlab-pulseq.workspace = true
+vlab-safety.workspace = true
